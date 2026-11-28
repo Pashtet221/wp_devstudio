@@ -3570,6 +3570,15 @@ function wpds_bitrix_development_url() {
 }
 
 /**
+ * Categories are shared with cases, but their public archives list blog posts.
+ */
+add_action('pre_get_posts', static function (WP_Query $query) {
+	if (!is_admin() && $query->is_main_query() && $query->is_category() && !$query->is_feed()) {
+		$query->set('post_type', 'post');
+	}
+});
+
+/**
  * Allow case editors to assign the standard tags used by service landings.
  */
 add_action('init', static function () {
