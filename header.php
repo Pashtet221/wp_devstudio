@@ -10,6 +10,7 @@ defined('ABSPATH') || exit;
 $home = static function ($path = '/') {
     return esc_url(home_url($path));
 };
+$bitrix_url = esc_url(wpds_bitrix_development_url() ?: home_url('/#development-directions'));
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -94,6 +95,7 @@ $home = static function ($path = '/') {
         <a href="<?php echo $home('/services/razrabotka-sajta-vizitki-kotoryj-vyzyvaet-doverie-i-privodit-zayavki/'); ?>">Сайты для бизнеса</a>
         <a href="<?php echo $home('/services/razrabotka-marketplejsa-na-wordpress-pod-vashu-biznes-model/'); ?>">Маркетплейсы</a>
         <a href="<?php echo $home('/services/'); ?>">Кастомные темы WordPress</a>
+        <a class="wpds-mega__direction" href="<?php echo $bitrix_url; ?>">Разработка на 1С-Битрикс</a>
         <a href="<?php echo $home('/services/'); ?>">Личные кабинеты</a>
       </section>
       <section class="wpds-mega__column">
@@ -128,6 +130,7 @@ $home = static function ($path = '/') {
   <div class="wpds-mobile" id="wpds-mobile-menu" hidden>
     <nav aria-label="Мобильная навигация">
       <a href="<?php echo $home('/services/'); ?>">Услуги</a>
+      <a href="<?php echo $bitrix_url; ?>">Разработка на 1С-Битрикс</a>
       <a href="<?php echo $home('/services/razrabotka-internet-magazina-na-wordpress-i-woocommerce-pod-vash-biznes/'); ?>">Интернет-магазины</a>
       <a href="<?php echo $home('/services/dorabotka-sajta-na-wordpress-i-woocommerce-pravki-dorabotka-funkczionala/'); ?>">Доработка</a>
       <a href="<?php echo $home('/cases/'); ?>">Кейсы</a>

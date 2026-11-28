@@ -76,3 +76,13 @@
 @media(max-width:800px){.wpds-home .wh-hero-grid{grid-template-columns:1fr}.wpds-home .wh-featured{max-width:650px}.wpds-home .wh-projects,.wpds-home .wh-grid-three,.wpds-home .wh-reviews{grid-template-columns:1fr}.wpds-home .wh-project{display:grid;grid-template-columns:1fr 1fr}.wpds-home .wh-project-image img{height:100%}.wpds-home .wh-about,.wpds-home .wh-faq,.wpds-home .wh-contact-grid{grid-template-columns:1fr}.wpds-home .wh-section{padding:60px 0}}
 @media(max-width:550px){.wpds-home .wh-container{width:calc(100% - 36px)}.wpds-home .wh-hero{padding:40px 0}.wpds-home .wh-grid-two,.wpds-home .wh-project,.wpds-home .wh-steps{grid-template-columns:1fr}.wpds-home .wh-actions{align-items:stretch;flex-direction:column;gap:18px}.wpds-home .wh-actions .wh-link{text-align:center}.wpds-home .wh-facts{display:grid;gap:4px}.wpds-home :is(.wh-section,.wh-hero) h3{font-size:22px}.wpds-home .wh-project-image img{height:auto}}
 .wpds-home .wh-contact-form .TariffsWithForm_formPrivacy__DGmeL a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+
+.wpds-home .wh-directions .wh-direction {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-top: 4px solid #243754;
+}
+
+.wpds-home .wh-directions .wh-direction + .wh-direction { border-top-color: #b91c1c; }
+.wpds-home .wh-direction .wh-link { margin-top: auto; padding-top: 8px; }

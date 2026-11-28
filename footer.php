@@ -35,8 +35,8 @@ $max_url = 'https://max.ru/u/f9LHodD0cOJbdYFRJnINg9bi-nZNK5jaoRGHmt2DikMFZct5kLZ
         </a>
 
         <p class="wpds-footer__desc" itemprop="description">
-          Разработка сайтов, интернет-магазинов и кастомных решений на WordPress и WooCommerce.
-          Кастомные темы, плагины, интеграции, оптимизация скорости и техническая поддержка.
+          Разрабатываю сайты, интернет-магазины и кастомные решения на WordPress, WooCommerce и 1С-Битрикс.
+          Создаю темы, плагины и модули, настраиваю интеграции с API и 1С, ускоряю и поддерживаю действующие сайты.
         </p>
 
         <address class="wpds-footer__contacts">
@@ -93,7 +93,7 @@ $max_url = 'https://max.ru/u/f9LHodD0cOJbdYFRJnINg9bi-nZNK5jaoRGHmt2DikMFZct5kLZ
 		<a href="<?php echo esc_url(home_url('/sitemap/')); ?>">Карта сайта</a>
       </nav>
 
-      <nav class="wpds-footer__menu" aria-label="Услуги WordPress">
+      <nav class="wpds-footer__menu" aria-label="Услуги студии">
         <span class="wpds-footer__title">Услуги</span>
 
         <a href="<?php echo esc_url(home_url('/services/')); ?>">Все услуги</a>
@@ -105,6 +105,8 @@ $max_url = 'https://max.ru/u/f9LHodD0cOJbdYFRJnINg9bi-nZNK5jaoRGHmt2DikMFZct5kLZ
         <a href="<?php echo esc_url(home_url('/services/razrabotka-internet-magazina-na-wordpress-i-woocommerce-pod-vash-biznes/')); ?>">
           Интернет-магазины WooCommerce
         </a>
+
+        <a href="<?php echo esc_url(wpds_bitrix_development_url() ?: home_url('/#development-directions')); ?>">Разработка на 1С-Битрикс</a>
 
         <a href="<?php echo esc_url(home_url('/services/razrabotka-marketplejsa-na-wordpress-pod-vashu-biznes-model/')); ?>">
           Каталоги и маркетплейсы
