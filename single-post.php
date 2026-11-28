@@ -20,7 +20,7 @@
           <span class="postCrumbs__current"><?php the_title(); ?></span>
         </nav>
 
-        <div class="postHero__grid">
+        <div class="postHero__grid<?php echo has_post_thumbnail() ? ' postHero__grid--with-cover' : ''; ?>">
           <header class="postHero__head">
             <div class="postMeta">
               <time class="postMeta__item" datetime="<?php echo esc_attr(get_the_date('c')); ?>">
@@ -30,7 +30,6 @@
               <span class="postMeta__dot">•</span>
 
               <span class="postMeta__item">
-                <?php echo esc_html( wp_trim_words( wp_strip_all_tags(get_the_content()), 1, '' ) ? '' : '' ); ?>
                 <?php echo esc_html( mytheme_estimate_reading_time(get_the_content()) ); ?>
               </span>
 
@@ -56,22 +55,15 @@
             </div>
           </header>
 
-          <div class="postHero__cover">
-            <?php if (has_post_thumbnail()) : ?>
-              <figure class="postCover">
-                <?php the_post_thumbnail('large', [
-                  'class' => 'postCover__img',
-                  'loading' => 'eager',
-                  'fetchpriority' => 'high',
-                  'alt' => trim(strip_tags(get_the_title()))
-                ]); ?>
-              </figure>
-            <?php else: ?>
-              <figure class="postCover postCover--placeholder" aria-hidden="true">
-                <div class="postCover__ph"></div>
-              </figure>
-            <?php endif; ?>
-          </div>
+          <?php if (has_post_thumbnail()) : ?>
+            <figure class="postCover">
+              <?php the_post_thumbnail('large', [
+                'class' => 'postCover__img',
+                'loading' => 'eager',
+                'fetchpriority' => 'high',
+              ]); ?>
+            </figure>
+          <?php endif; ?>
         </div>
 
       </div>
@@ -102,21 +94,19 @@
 
           <!-- Content -->
           <article class="postContent" id="postContent">
-            <?php the_content(); ?>
+            <div class="postProse" id="postProse">
+              <?php the_content(); ?>
+            </div>
 
-            <!-- CTA -->
-            <section class="postCta" id="postCta" aria-label="Форма заявки">
+            <section class="postCta" id="postCta" aria-labelledby="postCtaTitle">
               <div class="postCta__inner">
                 <div class="postCta__text">
-                  <p class="postCta__title">Хотите обсудить проект?</p>
-                  <p class="postCta__desc">
-                    Напишите задачу — предложим решение, сроки и этапы. Без воды.
-                  </p>
+                  <h2 class="postCta__title" id="postCtaTitle">Расскажите, что нужно сделать</h2>
+                  <p class="postCta__desc">Пришлите ссылку на сайт, если он уже есть, и пару слов о задаче. Предложим решение и сориентируем по срокам и стоимости.</p>
+                  <a class="postCta__telegram" href="https://t.me/+79250404189">Написать в Telegram <span aria-hidden="true">↗</span></a>
                 </div>
 
-               <?php echo do_shortcode('[post_cta_form]'); ?>
-				  
-				  
+                <?php echo do_shortcode('[post_cta_form]'); ?>
               </div>
             </section>
 
@@ -156,7 +146,7 @@
 
 
 <style>
-:root{
+.postPage{
   --container: 1440px;
   --pad-desktop: 72px;
   --pad-tablet: 36px;
@@ -185,16 +175,16 @@
 }
 
 /* Container */
-.container{
+.postPage .container{
   margin-inline: auto;
   max-width: var(--container);
   padding-inline: var(--pad-desktop);
 }
 @media (max-width: 1199px){
-  .container{ max-width: 980px; padding-inline: var(--pad-tablet); }
+  .postPage .container{ max-width: 980px; padding-inline: var(--pad-tablet); }
 }
 @media (max-width: 767px){
-  .container{ max-width: 100%; padding-inline: var(--pad-mobile); }
+  .postPage .container{ max-width: 100%; padding-inline: var(--pad-mobile); }
 }
 
 /* Page */
@@ -237,20 +227,19 @@
 
 .postHero__grid{
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 26px;
   align-items: start;
 }
-@media (max-width: 1024px){
-  .postHero__grid{ grid-template-columns: 1fr; }
+@media (min-width: 1025px){
+  .postHero__grid--with-cover{ grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
 }
 
 .postHero__head{
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
-  padding: 28px;
+  padding: clamp(20px, 3vw, 40px);
 }
 @media (max-width: 767px){
   .postHero__head{ padding: 18px; border-radius: var(--radius-md); }
@@ -280,7 +269,9 @@
 .postTitle{
   margin: 0 0 10px;
   font: 600 clamp(28px, 3.2vw, 46px)/1.08 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .postLead{
   margin: 0 0 18px;
@@ -299,42 +290,32 @@
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
   background: var(--soft);
-  min-height: 260px;
+  min-width: 0;
 }
 @media (max-width: 1024px){
   .postCover{ border-radius: var(--radius-md); }
 }
 .postCover__img{
   width: 100%;
-  height: 100%;
+  height: auto;
   display: block;
-  object-fit: cover;
 }
-.postCover--placeholder .postCover__ph{
-  height: 100%;
-  min-height: 360px;
-  background:
-    radial-gradient(1200px 500px at 20% 10%, var(--accent-14), transparent 60%),
-    radial-gradient(900px 450px at 80% 30%, rgba(0,0,0,.08), transparent 55%),
-    linear-gradient(180deg, #f6f7fb, #fff);
-}
-
 /* Body layout */
 .postBody{ padding: 18px 0 70px; }
 
 .postLayout{
   display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
-  gap: 26px;
+  grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
   align-items: start;
 }
-@media (max-width: 1199px){
+@media (max-width: 1024px){
   .postLayout{ grid-template-columns: 1fr; }
 }
 
 /* Aside */
 .postAside{ position: sticky; top: 18px; }
-@media (max-width: 1199px){
+@media (max-width: 1024px){
   .postAside{ position: static; }
 }
 
@@ -389,52 +370,51 @@
   border-color: var(--accent-22);
 }
 
-/* Content */
-.postContent{
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
-  background: var(--card);
-  padding: 28px;
+/* Article */
+.postContent{ min-width: 0; }
+.postProse{
+  max-width: 74ch;
+  overflow-wrap: anywhere;
+  color: #172033;
+  font: 400 clamp(16px, 1.45vw, 18px)/1.75 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
 }
-@media (max-width: 767px){
-  .postContent{ padding: 18px; border-radius: var(--radius-md); }
-}
+.postProse :where(pre, .wp-block-table){ max-width: 100%; overflow-x: auto; }
+.postProse pre{ padding: 16px; border-radius: 12px; background: var(--soft); }
 
 /* Typography inside content */
-.postContent :where(h2,h3){ scroll-margin-top: 90px; }
-.postContent h2{
-  margin: 26px 0 12px;
-  font: 650 26px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+.postProse :where(h2,h3){ scroll-margin-top: 90px; }
+.postProse h2{
+  margin: 36px 0 14px;
+  font: 650 clamp(23px, 2.3vw, 30px)/1.22 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   letter-spacing: -0.01em;
 }
-.postContent h3{
+.postProse h3{
   margin: 18px 0 10px;
   font: 650 20px/1.25 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
 }
-.postContent p{
-  margin: 0 0 14px;
-  font: 400 16px/1.75 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  color: #111827;
+.postProse p{
+  margin: 0 0 1em;
+  font: inherit;
+  color: inherit;
 }
 
-.postContent a{
+.postProse a{
   color: #111827;
   text-decoration: underline;
   text-decoration-color: var(--accent-35);
   text-underline-offset: 3px;
 }
-.postContent a:hover{
+.postProse a:hover{
   text-decoration-color: var(--accent-90);
 }
 
-.postContent ul, .postContent ol{
+.postProse ul, .postProse ol{
   margin: 0 0 14px 18px;
   padding: 0;
 }
-.postContent li{ margin: 7px 0; }
+.postProse li{ margin: 7px 0; }
 
-.postContent blockquote{
+.postProse blockquote{
   margin: 18px 0;
   padding: 16px 16px;
   border-left: 3px solid var(--accent-45);
@@ -442,7 +422,7 @@
   border-radius: 14px;
 }
 
-.postContent img{
+.postProse img{
   max-width: 100%;
   height: auto;
   border-radius: 16px;
@@ -479,71 +459,87 @@
 .postBtn--ghost{ background: transparent; }
 .postBtn--block{ width: 100%; }
 
-/* CTA */
+/* Article enquiry */
 .postCta{
-  margin-top: 26px;
-  padding-top: 26px;
-  border-top: 1px solid var(--line);
+  margin-top: clamp(36px, 6vw, 68px);
+  scroll-margin-top: 28px;
 }
 .postCta__inner{
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 18px;
-  padding: 18px;
-  border-radius: 18px;
-  background:
-    radial-gradient(900px 400px at 10% 0%, var(--accent-10), transparent 60%),
-    linear-gradient(180deg, #fff, #fff);
-  border: 1px solid var(--line);
-}
-@media (max-width: 960px){
-  .postCta__inner{ grid-template-columns: 1fr; }
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 44px);
+  padding: clamp(18px, 4vw, 42px);
+  border-radius: var(--radius-lg);
+  background: #111c2e;
+  color: #fff;
 }
 .postCta__title{
-  margin: 0 0 8px;
-  font: 700 20px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  margin: 0 0 14px;
+  color: inherit;
+  font: 700 clamp(24px, 3.4vw, 38px)/1.12 system-ui, sans-serif;
+  text-wrap: balance;
 }
 .postCta__desc{
-  margin: 0;
-  color: var(--muted);
-  font: 400 14px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  margin: 0 0 18px;
+  color: #d5deec;
+  font: 400 16px/1.6 system-ui, sans-serif;
 }
-
+.postCta__telegram{
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .postCta__form{
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 12px;
-  align-content: start;
-}
-.postField{ display: grid; gap: 6px; }
-.postField--wide{ grid-column: 1 / -1; }
-
-.postField__label{
-  font: 600 12px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  color: #111827;
-  opacity: .8;
-}
-.postField__input{
-  width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 11px 12px;
-  font: 400 14px/1.2 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  outline: none;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(14px, 2.5vw, 24px);
+  border-radius: var(--radius-md);
   background: #fff;
+  color: #111827;
 }
-.postField__input:focus{
-  border-color: var(--accent-45);
-  box-shadow: 0 0 0 4px var(--accent-10);
+.postField{ display: grid; min-width: 0; gap: 6px; }
+.postField__label{ font: 600 14px/1.4 system-ui, sans-serif; }
+.postField__input{
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #a8b3c3;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #111827;
+  background: #fff;
+  font: 400 16px/1.4 system-ui, sans-serif;
 }
-.postField__textarea{
-  resize: vertical;
-  line-height: 1.45;
+.postField__textarea{ resize: vertical; }
+.postCta .postCta__submit{
+  min-height: 48px;
+  border-radius: 10px;
+  border-color: transparent;
+  background: #b91c25;
+  color: #fff;
 }
-.postCta__note{
-  grid-column: 1 / -1;
-  color: var(--muted);
-  font: 400 12px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+.postCta .postCta__submit:hover{ background: #991824; }
+.postCta .postCta__submit:disabled{ cursor: wait; opacity: .7; }
+.postPage :is(a, button, input, textarea):focus-visible{
+  outline: 2px solid #3574cc;
+  outline-offset: 3px;
+}
+.postCta__note, .postCta__response{ font: 400 13px/1.45 system-ui, sans-serif; }
+.postCta__note{ color: #4b5563; }
+.postCta__note a{ color: inherit; text-decoration: underline; }
+.postCta__response:empty{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.postCta__response[data-state="error"]{ color: #a31924; }
+.postCta__response[data-state="success"]{ color: #166534; }
+
+@media (max-width: 767px){
+  .postCta__inner{ grid-template-columns: minmax(0, 1fr); border-radius: var(--radius-md); }
 }
 
 /* Related */
@@ -616,7 +612,7 @@
 
 <script>
 (function(){
-  const content = document.getElementById('postContent');
+  const content = document.getElementById('postProse');
   const toc = document.getElementById('postToc');
   const bar = document.getElementById('postProgressBar');
   const copyBtn = document.getElementById('copyPostLink');
@@ -657,7 +653,7 @@
         let current = headings[0]?.id;
 
         for (const h of headings) {
-          if (h.offsetTop <= y) current = h.id;
+          if (h.getBoundingClientRect().top + window.scrollY <= y) current = h.id;
           else break;
         }
 
@@ -699,7 +695,7 @@
 
 function mytheme_estimate_reading_time($html) {
   $text = wp_strip_all_tags($html);
-  $words = str_word_count(mb_strtolower($text));
+  $words = preg_match_all('/[\p{L}\p{N}]+/u', $text);
   $min = max(1, (int) ceil($words / 180)); // 180 wpm
   return $min . ' мин чтения';
 }
