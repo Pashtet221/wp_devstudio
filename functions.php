@@ -504,7 +504,11 @@ function smart_contact_form_ajax_handle() {
 /* ===========================
  * 3) Shortcode: [smart_contact_form]
  * =========================== */
-add_shortcode('smart_contact_form', function () {
+add_shortcode('smart_contact_form', function ($atts) {
+    $atts = shortcode_atts([
+        'task_placeholder' => 'Расскажите о задаче. Например: нужен интернет-магазин на WooCommerce, доработка существующего сайта или новый функционал.',
+    ], $atts, 'smart_contact_form');
+
 
     static $assets_printed = false;
     ob_start();
@@ -953,7 +957,7 @@ add_shortcode('smart_contact_form', function () {
         <label class="field TariffsWithForm_formField__w5Pz5 scfTaskField">
             <span class="screen-reader-text">Расскажите о задаче</span>
             <textarea class="scfTask" name="task" minlength="20" maxlength="3000" required
-                      placeholder="Расскажите о задаче. Например: нужен интернет-магазин на WooCommerce, доработка существующего сайта или новый функционал."></textarea>
+                      placeholder="<?php echo esc_attr($atts['task_placeholder']); ?>"></textarea>
         </label>
 
         <button class="btnGrey TariffsWithForm_formBtn__rxSJF" type="submit">
@@ -3538,6 +3542,15 @@ function ps_register_service_post_type() {
 
 	register_post_type('service', $args);
 }
+
+/**
+ * Allow case editors to assign the standard tags used by service landings.
+ */
+add_action('init', static function () {
+	if (post_type_exists('case')) {
+		register_taxonomy_for_object_type('post_tag', 'case');
+	}
+}, 99);
 
 /**
  * Категории услуг

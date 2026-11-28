@@ -1,0 +1,142 @@
+.wpds-bitrix {
+	--bitrix-ink: #172033;
+	--bitrix-muted: #4b5668;
+	--bitrix-accent: #b91c1c;
+	--bitrix-line: #dde2eb;
+	background: #fff;
+	color: var(--bitrix-ink);
+	line-height: 1.65;
+}
+
+.wpds-bitrix .wpds-bitrix__wrap {
+	width: min(1160px, calc(100% - 40px));
+	margin-inline: auto;
+}
+
+.wpds-bitrix .wpds-bitrix__hero {
+	padding: clamp(56px, 9vw, 118px) 0;
+	background: #111827;
+	color: #fff;
+}
+
+.wpds-bitrix :is(h1, h2, h3) {
+	margin: 0;
+	color: inherit;
+	line-height: 1.15;
+	overflow-wrap: anywhere;
+}
+
+.wpds-bitrix h1 { font-size: clamp(36px, 6vw, 70px); }
+.wpds-bitrix h2 { font-size: clamp(28px, 4vw, 42px); }
+.wpds-bitrix h3 { font-size: 22px; }
+
+.wpds-bitrix p {
+	max-width: 70ch;
+	margin: 14px 0 0;
+	color: var(--bitrix-muted);
+}
+
+.wpds-bitrix .wpds-bitrix__hero p {
+	color: #dbe3ef;
+	font-size: clamp(17px, 2vw, 21px);
+}
+
+.wpds-bitrix .wpds-bitrix__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 18px 26px;
+	margin-top: 28px;
+}
+
+.wpds-bitrix .wpds-bitrix__actions a { color: #fff; }
+
+.wpds-bitrix .wpds-bitrix__button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 50px;
+	padding: 12px 22px;
+	border-radius: 10px;
+	background: var(--bitrix-accent);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.wpds-bitrix .wpds-bitrix__button:hover { background: #991b1b; }
+
+.wpds-bitrix a:focus-visible {
+	outline: 3px solid #3b82f6;
+	outline-offset: 4px;
+}
+
+.wpds-bitrix .wpds-bitrix__section {
+	padding-block: clamp(42px, 6vw, 76px);
+	scroll-margin-top: 110px;
+}
+
+.wpds-bitrix .wpds-bitrix__band { background: #f4f6fa; }
+
+.wpds-bitrix .wpds-bitrix__grid,
+.wpds-bitrix .wpds-bitrix__contact {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.wpds-bitrix .wpds-bitrix__grid { margin-top: 24px; }
+.wpds-bitrix .wpds-bitrix__grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wpds-bitrix .wpds-bitrix__contact { align-items: start; gap: 36px; }
+
+.wpds-bitrix .wpds-bitrix__card {
+	padding: clamp(18px, 3vw, 28px);
+	border: 1px solid var(--bitrix-line);
+	border-radius: 16px;
+	background: #fff;
+}
+
+.wpds-bitrix .wpds-bitrix__card img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	margin-bottom: 16px;
+	border-radius: 8px;
+}
+
+.wpds-bitrix .wpds-bitrix__card a { color: inherit; }
+.wpds-bitrix .wpds-bitrix__price { color: var(--bitrix-accent); font-size: 24px; font-weight: 700; }
+
+.wpds-bitrix .wpds-bitrix__standards {
+	max-width: 78ch;
+	margin: 20px 0 0;
+	padding-left: 22px;
+}
+
+.wpds-bitrix .wpds-bitrix__standards li + li { margin-top: 12px; }
+
+.wpds-bitrix .wpds-bitrix__request {
+	background: #111827;
+	color: #fff;
+}
+
+.wpds-bitrix .wpds-bitrix__request p { color: #dbe3ef; }
+.wpds-bitrix .wpds-bitrix__form { min-width: 0; }
+
+.wpds-bitrix .wpds-bitrix__form form,
+.wpds-bitrix .wpds-bitrix__form textarea {
+	width: 100%;
+	max-width: 100%;
+}
+
+.wpds-bitrix .wpds-bitrix__form .form-consent a {
+	color: #fff;
+	text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+	.wpds-bitrix .wpds-bitrix__grid,
+	.wpds-bitrix .wpds-bitrix__contact {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
