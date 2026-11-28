@@ -3315,28 +3315,28 @@ add_shortcode('post_cta_form', function () {
         <input type="text" name="pcf_website" value="" style="display:none!important">
 
         <label class="postField">
-            <span class="postField__label">Имя</span>
-            <input class="postField__input" type="text" name="name" placeholder="Как к вам обращаться" required>
+            <span class="postField__label">Имя (необязательно)</span>
+            <input class="postField__input" type="text" name="name" autocomplete="name" maxlength="100">
         </label>
 
         <label class="postField">
             <span class="postField__label">Телефон или Telegram</span>
-            <input class="postField__input" type="text" name="contact" placeholder="+7… / @username" required>
+            <input class="postField__input" type="text" name="contact" placeholder="+7… или @username" minlength="3" maxlength="120" required>
         </label>
 
         <label class="postField postField--wide">
             <span class="postField__label">Коротко о задаче</span>
-            <textarea class="postField__input postField__textarea" name="message" rows="3" placeholder="Что нужно сделать?" required></textarea>
+            <textarea class="postField__input postField__textarea" name="message" rows="3" placeholder="Например, нужно доработать каталог" minlength="5" maxlength="3000" required></textarea>
         </label>
 
-        <button class="postBtn postBtn--primary postBtn--block" type="submit">
-            Отправить
+        <button class="postBtn postBtn--primary postBtn--block postCta__submit" type="submit">
+            Отправить задачу
         </button>
 
-        <div class="postCta__response" style="margin-top:12px;"></div>
+        <div class="postCta__response" role="status" aria-live="polite"></div>
 
         <div class="postCta__note">
-            Нажимая “Отправить”, вы соглашаетесь с обработкой персональных данных.
+            Отправляя форму, вы принимаете <a href="<?php echo esc_url(home_url('/privacy/')); ?>">политику конфиденциальности</a>.
         </div>
     </form>
 
@@ -3363,15 +3363,15 @@ function post_cta_ajax_handler() {
         empty($_POST['post_cta_nonce']) ||
         !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['post_cta_nonce'])), 'post_cta_ajax_nonce')
     ) {
-        wp_send_json_error(['message' => 'Ошибка безопасности']);
+        wp_send_json_error(['message' => 'Обновите страницу и попробуйте отправить заявку ещё раз.']);
     }
 
     $name    = sanitize_text_field(wp_unslash($_POST['name'] ?? ''));
     $contact = sanitize_text_field(wp_unslash($_POST['contact'] ?? ''));
     $message = sanitize_textarea_field(wp_unslash($_POST['message'] ?? ''));
 
-    if (mb_strlen($name) < 2 || mb_strlen($contact) < 3 || mb_strlen($message) < 5) {
-        wp_send_json_error(['message' => 'Заполните все поля корректно']);
+    if (mb_strlen($name) > 100 || mb_strlen($contact) < 3 || mb_strlen($contact) > 120 || mb_strlen($message) < 5 || mb_strlen($message) > 3000) {
+        wp_send_json_error(['message' => 'Проверьте контакт и описание задачи.'], 422);
     }
 
     // антифлуд по IP (60 сек)
@@ -3406,7 +3406,7 @@ function post_cta_ajax_handler() {
     $sent = wp_mail($to, $subject, $body, $headers);
 
     if (!$sent) {
-        wp_send_json_error(['message' => 'wp_mail не отправил письмо. Проверьте SMTP/почту']);
+        wp_send_json_error(['message' => 'Не удалось отправить заявку. Попробуйте позже или напишите в Telegram.']);
     }
 
     wp_send_json_success(['message' => 'Спасибо! Сообщение отправлено']);
@@ -3422,8 +3422,6 @@ add_action('wp_enqueue_scripts', function () {
     wp_register_script('post-cta-ajax', '', [], null, true);
     wp_enqueue_script('post-cta-ajax');
 
-    $ajax_url = esc_url_raw(admin_url('admin-ajax.php'));
-
     $js = "
     document.addEventListener('DOMContentLoaded', function() {
 
@@ -3436,30 +3434,36 @@ add_action('wp_enqueue_scripts', function () {
             const responseBox = form.querySelector('.postCta__response');
             const button = form.querySelector('button[type=\"submit\"]');
 
-            if (responseBox) responseBox.innerHTML = '';
+            if (button && button.disabled) return;
+
+            const showResponse = (message, state) => {
+                if (!responseBox) return;
+                responseBox.dataset.state = state;
+                responseBox.textContent = message;
+            };
+
+            showResponse('Отправляем заявку…', 'pending');
             if (button) button.disabled = true;
 
             const data = new FormData(form);
 
-            fetch('{$ajax_url}', {
+            fetch(form.getAttribute('action'), {
                 method: 'POST',
                 body: data,
                 credentials: 'same-origin'
             })
             .then(res => res.json())
             .then(res => {
-                if (!responseBox) return;
-
                 if (res.success) {
-                    responseBox.innerHTML = '<div style=\"color:green\">' + res.data.message + '</div>';
+                    showResponse(res.data.message, 'success');
                     form.reset();
-                } else {
-                    const msg = (res.data && res.data.message) ? res.data.message : 'Ошибка отправки';
-                    responseBox.innerHTML = '<div style=\"color:red\">' + msg + '</div>';
+                    return;
                 }
+
+                showResponse(res.data?.message || 'Не удалось отправить заявку. Попробуйте ещё раз.', 'error');
             })
             .catch(() => {
-                if (responseBox) responseBox.innerHTML = '<div style=\"color:red\">Ошибка соединения</div>';
+                showResponse('Не удалось подключиться. Попробуйте ещё раз или напишите в Telegram.', 'error');
             })
             .finally(() => {
                 if (button) button.disabled = false;
