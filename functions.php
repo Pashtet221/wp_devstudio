@@ -189,7 +189,7 @@ function wpds_theme_get_meta_description() {
     }
 
     if (!$description) {
-        $description = 'Разработка, поддержка и доработка сайтов на WordPress и WooCommerce: лендинги, интернет-магазины, плагины, интеграции и SEO-структура.';
+        $description = 'Разработка и поддержка сайтов на WordPress, WooCommerce и 1С-Битрикс. Интернет-магазины, плагины, модули и интеграции с API и 1С.';
     }
 
     return wp_trim_words(wp_strip_all_tags($description), 28, '');
@@ -3541,6 +3541,28 @@ function ps_register_service_post_type() {
 	);
 
 	register_post_type('service', $args);
+}
+
+/**
+ * Prefer the published service over a standalone page using the same landing.
+ */
+function wpds_bitrix_development_url() {
+	static $url = null;
+
+	if ($url === null) {
+		$posts = get_posts([
+			'post_type'      => ['service', 'page'],
+			'post_status'    => 'publish',
+			'posts_per_page' => 1,
+			'orderby'        => ['type' => 'DESC', 'date' => 'DESC'],
+			'meta_key'       => '_wp_page_template',
+			'meta_value'     => 'services/template-service-bitrix-development.php',
+		]);
+
+		$url = $posts ? (string) get_permalink($posts[0]) : '';
+	}
+
+	return $url;
 }
 
 /**

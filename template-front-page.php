@@ -43,14 +43,15 @@ $service_url = static function ($template) {
 };
 $theme_url = $service_url('services/template-service-wordpress-theme-development.php');
 $plugin_url = $service_url('services/template-service-wordpress-plugin-development.php');
+$bitrix_url = wpds_bitrix_development_url();
 ?>
 <main class="wpds-home">
 <section class="wh-hero" aria-labelledby="home-title">
   <div class="wh-container wh-hero-grid">
     <div>
       <p class="wh-kicker">Разработка · доработка · поддержка</p>
-      <h1 id="home-title">Разработка и доработка сайтов на WordPress и WooCommerce</h1>
-      <p class="wh-lead">Создаём сайты и интернет-магазины, развиваем работающие проекты, подключаем интеграции и реализуем нестандартный функционал. Обсуждаете задачу напрямую с разработчиком.</p>
+      <h1 id="home-title">Разработка сайтов, интернет-магазинов и кастомных модулей на WordPress и 1С-Битрикс</h1>
+      <p class="wh-lead">Обсуждаете задачу напрямую с разработчиком. Быстро переходим от оценки к работе, заранее согласуем смету и запускаем проект по этапам.</p>
       <div class="wh-actions"><a class="wh-button" href="#form">Обсудить задачу</a><a class="wh-link" href="<?php echo $projects ? '#what-will-you-get' : esc_url(home_url('/cases/')); ?>">Смотреть проекты</a></div>
       <ul class="wh-facts"><li>Прямой контакт с разработчиком</li><li>Поэтапная оплата</li><li>Официальное сотрудничество</li></ul>
     </div>
@@ -60,6 +61,23 @@ $plugin_url = $service_url('services/template-service-wordpress-plugin-developme
       <figcaption><strong><?php echo esc_html($hero_project['spec'][1]); ?></strong><span><?php echo esc_html($hero_project['spec'][3]); ?></span></figcaption>
     </figure>
     <?php endif; ?>
+  </div>
+</section>
+<section class="wh-section wh-soft" id="development-directions" aria-labelledby="development-directions-title">
+  <div class="wh-container">
+    <h2 id="development-directions-title">Выберите направление разработки</h2>
+    <div class="wh-grid wh-grid-two wh-directions">
+      <article class="wh-card wh-direction">
+        <h3>Разработка на WordPress и WooCommerce</h3>
+        <p>Лендинги, корпоративные сайты, магазины с гибкой логикой и кастомные плагины под процессы вашего бизнеса.</p>
+        <a class="wh-link" href="#pricing">Услуги WordPress и WooCommerce <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="wh-card wh-direction">
+        <h3>Разработка на 1С-Битрикс</h3>
+        <p>Интернет-магазины с обменом с 1С, модули на D7, доработка и ускорение действующих проектов.</p>
+        <a class="wh-link" href="<?php echo $bitrix_url ? esc_url($bitrix_url) : '#form'; ?>"><?php echo $bitrix_url ? 'Услуги по 1С-Битрикс' : 'Обсудить проект на 1С-Битрикс'; ?> <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
   </div>
 </section>
 <?php if ($projects) : ?>
@@ -113,8 +131,8 @@ $plugin_url = $service_url('services/template-service-wordpress-plugin-developme
   </div>
 </div></section>
 <section class="wh-section" aria-labelledby="developer-title"><div class="wh-container wh-about">
-  <div><p class="wh-kicker">Павел · WPDevStudio</p><h2 id="developer-title">Прямое общение с разработчиком</h2><p class="wh-intro">WordPress, WooCommerce, кастомные темы, интеграции и нестандартный функционал.</p></div>
-  <div><p>Вы общаетесь напрямую с исполнителем: обсуждаете задачу, варианты решения и результат. При необходимости к проекту подключаются дополнительные специалисты.</p><ul class="wh-checks"><li>Объём, стоимость и этапы согласуются до начала работ.</li><li>Промежуточный результат показывается в процессе.</li><li>После запуска возможно дальнейшее развитие проекта.</li></ul><a class="wh-link" href="<?php echo esc_url(home_url('/about/')); ?>">Подробнее о студии</a></div>
+  <div><p class="wh-kicker">Павел · WPDevStudio</p><h2 id="developer-title">Почему напрямую со мной</h2><p class="wh-intro">Единый подход к проектам на WordPress, WooCommerce и 1С-Битрикс.</p></div>
+  <div><p>Задачу, варианты решения и результат обсуждаем напрямую. При необходимости подключаю специалистов и заранее согласую их участие.</p><ul class="wh-checks"><li>Заранее согласуем состав работ, этапы и прозрачную смету без агентской наценки.</li><li>Показываю промежуточный результат и проверяю основные сценарии перед запуском.</li><li>Пишу понятный код, который удобно поддерживать и развивать.</li></ul><a class="wh-link" href="<?php echo esc_url(home_url('/about/')); ?>">Подробнее о студии</a></div>
 </div></section>
 <section class="wh-section wh-soft" aria-labelledby="reviews-title"><div class="wh-container"><p class="wh-kicker">Опыт сотрудничества</p><h2 id="reviews-title">Отзывы клиентов</h2><div class="wh-reviews">
 <article class="review-slide">
