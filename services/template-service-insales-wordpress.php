@@ -7,10 +7,10 @@
 defined('ABSPATH') || exit;
 
 wp_enqueue_style(
-	'wpds-insales-migration',
-	get_theme_file_uri('assets/css/insales-migration.css'),
+	'wpds-store-migration',
+	get_theme_file_uri('assets/css/store-migration.css'),
 	[],
-	itb_company_asset_version('assets/css/insales-migration.css')
+	itb_company_asset_version('assets/css/store-migration.css')
 );
 
 $concerns = [
@@ -66,20 +66,20 @@ $faq = [
 get_header();
 ?>
 
-<main class="wpds-insales">
-	<section class="wpds-insales__hero" aria-labelledby="insales-title">
-		<div class="wpds-insales__wrap">
+<main class="wpds-migration">
+	<section class="wpds-migration__hero" aria-labelledby="insales-title">
+		<div class="wpds-migration__wrap">
 			<h1 id="insales-title">Перенос интернет-магазина с InSales на WordPress и WooCommerce</h1>
 			<p>Перенесём каталог, клиентов и историю заказов, сохраним важные ссылки и проверим оформление заказа до запуска. Магазин будет работать на вашем хостинге, с доступом к коду и возможностью развивать его под ваши процессы.</p>
-			<a class="wpds-insales__button" href="#insales-request">Рассчитать стоимость и сроки переезда</a>
+			<a class="wpds-migration__button" href="#insales-request">Рассчитать стоимость и сроки переезда</a>
 		</div>
 	</section>
 
-	<section class="wpds-insales__section wpds-insales__wrap" aria-labelledby="insales-risks">
+	<section class="wpds-migration__section wpds-migration__wrap" aria-labelledby="insales-risks">
 		<h2 id="insales-risks">Как защищаем данные, SEO и работу магазина</h2>
-		<div class="wpds-insales__grid wpds-insales__grid--three">
+		<div class="wpds-migration__grid wpds-migration__grid--three">
 			<?php foreach ($concerns as [$heading, $text]) : ?>
-				<article class="wpds-insales__card">
+				<article class="wpds-migration__card">
 					<h3><?php echo esc_html($heading); ?></h3>
 					<p><?php echo esc_html($text); ?></p>
 				</article>
@@ -87,12 +87,12 @@ get_header();
 		</div>
 	</section>
 
-	<section class="wpds-insales__section wpds-insales__soft" aria-labelledby="insales-scope">
-		<div class="wpds-insales__wrap">
+	<section class="wpds-migration__section wpds-migration__soft" aria-labelledby="insales-scope">
+		<div class="wpds-migration__wrap">
 			<h2 id="insales-scope">Что переносим из InSales</h2>
-			<div class="wpds-insales__grid">
+			<div class="wpds-migration__grid">
 				<?php foreach ($scope as [$heading, $text]) : ?>
-					<article class="wpds-insales__card">
+					<article class="wpds-migration__card">
 						<h3><?php echo esc_html($heading); ?></h3>
 						<p><?php echo esc_html($text); ?></p>
 					</article>
@@ -101,24 +101,24 @@ get_header();
 		</div>
 	</section>
 
-	<section class="wpds-insales__section wpds-insales__wrap" aria-labelledby="insales-process">
+	<section class="wpds-migration__section wpds-migration__wrap" aria-labelledby="insales-process">
 		<h2 id="insales-process">Как проходит переезд</h2>
 		<p>Основную работу выполняем на тестовой копии. Дату переключения согласуем после проверки данных и покупок.</p>
-		<ol class="wpds-insales__steps">
+		<ol class="wpds-migration__steps">
 			<?php foreach ($steps as [$heading, $duration, $text]) : ?>
 				<li>
 					<h3><?php echo esc_html($heading); ?></h3>
-					<p class="wpds-insales__duration"><?php echo esc_html($duration); ?></p>
+					<p class="wpds-migration__duration"><?php echo esc_html($duration); ?></p>
 					<p><?php echo esc_html($text); ?></p>
 				</li>
 			<?php endforeach; ?>
 		</ol>
 	</section>
 
-	<section class="wpds-insales__section wpds-insales__soft" aria-labelledby="insales-benefits">
-		<div class="wpds-insales__wrap">
+	<section class="wpds-migration__section wpds-migration__soft" aria-labelledby="insales-benefits">
+		<div class="wpds-migration__wrap">
 			<h2 id="insales-benefits">Что меняется после перехода на WooCommerce</h2>
-			<ul class="wpds-insales__benefits">
+			<ul class="wpds-migration__benefits">
 				<li><strong>Расходы под вашим контролем.</strong> Подписка на InSales больше не нужна после завершения переезда. В бюджете WooCommerce учитываем хостинг, домен, платные расширения и обслуживание, если они понадобятся.</li>
 				<li><strong>Возможность развивать магазин под свои задачи.</strong> Можно дорабатывать фильтры, скидки, калькуляторы и оформление заказа, учитывая совместимость с оплатой и другими интеграциями.</li>
 				<li><strong>Доступ к коду, файлам и базе.</strong> Вы управляете хостингом, можете хранить резервные копии и выбирать, кто будет поддерживать магазин.</li>
@@ -126,9 +126,9 @@ get_header();
 		</div>
 	</section>
 
-	<section class="wpds-insales__section wpds-insales__wrap" aria-labelledby="insales-faq">
+	<section class="wpds-migration__section wpds-migration__wrap" aria-labelledby="insales-faq">
 		<h2 id="insales-faq">Частые вопросы</h2>
-		<div class="wpds-insales__faq">
+		<div class="wpds-migration__faq">
 			<?php foreach ($faq as [$question, $answer]) : ?>
 				<details>
 					<summary><?php echo esc_html($question); ?></summary>
@@ -138,14 +138,14 @@ get_header();
 		</div>
 	</section>
 
-	<section class="wpds-insales__section wpds-insales__request" id="insales-request" aria-labelledby="insales-request-title">
-		<div class="wpds-insales__wrap wpds-insales__grid">
+	<section class="wpds-migration__section wpds-migration__request" id="insales-request" aria-labelledby="insales-request-title">
+		<div class="wpds-migration__wrap wpds-migration__grid">
 			<div>
 				<h2 id="insales-request-title">Обсудим ваш переезд с InSales?</h2>
 				<p>Пришлите ссылку на магазин, примерный размер каталога и список важных интеграций. Бесплатно оценю объём работ, сроки и стоимость.</p>
 				<a href="https://t.me/+79250404189">Написать в Telegram</a>
 			</div>
-			<div class="wpds-insales__form">
+			<div class="wpds-migration__form">
 				<?php echo do_shortcode('[smart_contact_form task_placeholder="Ссылка на магазин, число товаров и что важно сохранить при переезде."]'); ?>
 			</div>
 		</div>
