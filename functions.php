@@ -415,6 +415,17 @@ function scf_process_submission($post) {
         }
     }
 
+    $site_url = isset($post['site_url']) && is_string($post['site_url'])
+        ? trim(wp_unslash($post['site_url']))
+        : '';
+
+    if ($site_url !== '') {
+        $site_url = esc_url_raw($site_url, ['http', 'https']);
+        if (!$site_url || !wp_parse_url($site_url, PHP_URL_HOST)) {
+            return ['ok' => false, 'message' => 'Укажите ссылку на сайт с http:// или https://.'];
+        }
+    }
+
     // recipients
     $to = wpds_get_form_notification_recipients(get_option('admin_email'));
 
@@ -435,6 +446,9 @@ function scf_process_submission($post) {
     $message .= "Имя: " . ($name ?: '—') . "\n";
     $message .= "Тип контакта: " . ($type_labels[$contact_type] ?? $contact_type) . "\n";
     $message .= "Контакт: " . ($contact ?: '—') . "\n\n";
+    if ($site_url !== '') {
+        $message .= "Сайт: {$site_url}\n\n";
+    }
     $message .= "Описание задачи:\n{$task}\n\n";
     $message .= "Страница: " . ($referer ?: '—') . "\n";
     $message .= "IP: " . $ip . "\n";
@@ -508,6 +522,7 @@ function smart_contact_form_ajax_handle() {
  * =========================== */
 add_shortcode('smart_contact_form', function ($atts) {
     $atts = shortcode_atts([
+        'show_site_url' => 'no',
         'task_placeholder' => 'Расскажите о задаче. Например: нужен интернет-магазин на WooCommerce, доработка существующего сайта или новый функционал.',
     ], $atts, 'smart_contact_form');
 
@@ -609,6 +624,10 @@ add_shortcode('smart_contact_form', function ($atts) {
             line-height: 1.45;
             resize: vertical;
         }
+        input.scfTask {
+            min-height: 48px;
+        }
+
         .scfTask::placeholder { color: rgba(255,255,255,.5); }
         .scfTask:focus { outline: 2px solid rgba(255,255,255,.3); outline-offset: 2px; }
 
@@ -955,6 +974,14 @@ add_shortcode('smart_contact_form', function ($atts) {
                 </div>
             </div>
         </div>
+
+        <?php if ($atts['show_site_url'] === 'yes') : ?>
+            <label class="field TariffsWithForm_formField__w5Pz5 scfTaskField">
+                <span class="screen-reader-text">Ссылка на текущий магазин</span>
+                <input class="scfTask" type="url" inputmode="url" name="site_url" maxlength="2048"
+                       placeholder="Ссылка на магазин, например https://example.ru">
+            </label>
+        <?php endif; ?>
 
         <label class="field TariffsWithForm_formField__w5Pz5 scfTaskField">
             <span class="screen-reader-text">Расскажите о задаче</span>
