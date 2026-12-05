@@ -392,7 +392,18 @@ function scf_process_submission($post) {
         $contact_type = 'email';
     }
 
-    if (mb_strlen($task) < 20) {
+    $site_url = isset($post['site_url']) && is_string($post['site_url'])
+        ? trim(wp_unslash($post['site_url']))
+        : '';
+
+    if ($site_url !== '') {
+        $site_url = esc_url_raw($site_url, ['http', 'https']);
+        if (!$site_url || !wp_parse_url($site_url, PHP_URL_HOST)) {
+            return ['ok' => false, 'message' => 'Укажите ссылку на сайт с http:// или https://.'];
+        }
+    }
+
+    if (mb_strlen($task) < 20 && ($task !== '' || $site_url === '')) {
         return ['ok' => false, 'message' => 'Расскажите о задаче подробнее — минимум 20 символов.'];
     }
 
@@ -412,17 +423,6 @@ function scf_process_submission($post) {
     } else {
         if (mb_strlen($contact) < 3) {
             return ['ok' => false, 'message' => 'Контакт слишком короткий.'];
-        }
-    }
-
-    $site_url = isset($post['site_url']) && is_string($post['site_url'])
-        ? trim(wp_unslash($post['site_url']))
-        : '';
-
-    if ($site_url !== '') {
-        $site_url = esc_url_raw($site_url, ['http', 'https']);
-        if (!$site_url || !wp_parse_url($site_url, PHP_URL_HOST)) {
-            return ['ok' => false, 'message' => 'Укажите ссылку на сайт с http:// или https://.'];
         }
     }
 
@@ -449,7 +449,9 @@ function scf_process_submission($post) {
     if ($site_url !== '') {
         $message .= "Сайт: {$site_url}\n\n";
     }
-    $message .= "Описание задачи:\n{$task}\n\n";
+    if ($task !== '') {
+        $message .= "Описание задачи:\n{$task}\n\n";
+    }
     $message .= "Страница: " . ($referer ?: '—') . "\n";
     $message .= "IP: " . $ip . "\n";
     $message .= "User-Agent: " . $ua . "\n";
@@ -522,10 +524,13 @@ function smart_contact_form_ajax_handle() {
  * =========================== */
 add_shortcode('smart_contact_form', function ($atts) {
     $atts = shortcode_atts([
+        'compact' => 'no',
         'show_site_url' => 'no',
         'task_placeholder' => 'Расскажите о задаче. Например: нужен интернет-магазин на WooCommerce, доработка существующего сайта или новый функционал.',
     ], $atts, 'smart_contact_form');
 
+
+    $compact = $atts['compact'] === 'yes';
 
     static $assets_printed = false;
     ob_start();
@@ -935,6 +940,26 @@ add_shortcode('smart_contact_form', function ($atts) {
         <input type="text" name="website" value="" tabindex="-1" autocomplete="off"
                style="position:absolute;left:-9999px;opacity:0;height:0;width:0;">
 
+        <?php if ($compact) : ?>
+            <label class="scfCompactField">
+                <span>Ссылка на текущий магазин</span>
+                <input class="scfTask" type="url" name="site_url" inputmode="url" maxlength="2048"
+                       placeholder="https://example.ru" required>
+            </label>
+            <label class="scfCompactField">
+                <span>Куда ответить</span>
+                <select class="scfTask" name="contact_type">
+                    <option value="telegram">Telegram</option>
+                    <option value="whatsapp">WhatsApp</option>
+                    <option value="phone">Телефон</option>
+                </select>
+            </label>
+            <label class="scfCompactField">
+                <span>Контакт</span>
+                <input class="scfTask" type="text" name="contact" minlength="3" maxlength="120"
+                       placeholder="@username или +7…" required>
+            </label>
+        <?php else : ?>
         <div class="field TariffsWithForm_formField__w5Pz5">
             <div class="fieldInput fieldInput--v2 fieldInput--dark">
                 <input autocomplete="name" inputmode="text" name="name" placeholder="Ваше имя" type="text" required>
@@ -989,8 +1014,10 @@ add_shortcode('smart_contact_form', function ($atts) {
                       placeholder="<?php echo esc_attr($atts['task_placeholder']); ?>"></textarea>
         </label>
 
+        <?php endif; ?>
+
         <button class="btnGrey TariffsWithForm_formBtn__rxSJF" type="submit">
-            Оставить заявку
+            <?php echo $compact ? 'Получить расчёт и план переноса' : 'Оставить заявку'; ?>
         </button>
 
         <div class="TariffsWithForm_formPrivacy__DGmeL">
