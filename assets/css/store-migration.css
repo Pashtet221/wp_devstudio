@@ -118,3 +118,83 @@
 @media (max-width: 760px) {
 	.wpds-migration__grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.wpds-migration__case-card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	color: inherit;
+	text-decoration: none;
+}
+
+.wpds-migration__case-card:hover { border-color: #b91c1c; color: inherit; }
+
+.wpds-migration__case-card img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border-radius: 10px;
+	margin-bottom: 16px;
+}
+
+.wpds-migration__case-action {
+	margin-top: auto;
+	padding-top: 16px;
+	color: #a31822;
+	font-weight: 700;
+}
+
+.wpds-migration__case-dialog {
+	width: min(880px, calc(100% - 24px));
+	max-height: min(88vh, 900px);
+	max-height: min(88dvh, 900px);
+	padding: 0;
+	border: 1px solid var(--migration-line);
+	border-radius: 18px;
+	color: var(--migration-ink);
+	background: #fff;
+	overflow: hidden;
+}
+
+.wpds-migration__case-dialog[open] { display: flex; flex-direction: column; }
+.wpds-migration__case-dialog::backdrop { background: rgb(17 24 39 / 75%); }
+
+.wpds-migration__case-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 16px;
+	padding: clamp(14px, 3vw, 26px);
+	border-bottom: 1px solid var(--migration-line);
+}
+
+.wpds-migration__case-header h2 { font-size: clamp(20px, 3vw, 32px); }
+.wpds-migration__case-header form { flex: 0 0 auto; margin: 0; }
+
+.wpds-migration__case-close {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border: 1px solid var(--migration-line);
+	border-radius: 10px;
+	background: #f4f6fa;
+	color: var(--migration-ink);
+	font: 26px/1 system-ui, sans-serif;
+	cursor: pointer;
+}
+
+.wpds-migration__case-close:focus-visible { outline: 3px solid #3b82f6; outline-offset: 3px; }
+
+.wpds-migration__case-body {
+	overflow: auto;
+	overscroll-behavior: contain;
+	padding: clamp(16px, 4vw, 32px);
+}
+
+.wpds-migration__case-body :is(img, video) { max-width: 100%; height: auto; }
+.wpds-migration__case-body figure { margin-inline: 0; }
+.wpds-migration__case-body :is(h2, h3, h4) { margin-top: 24px; }
+.wpds-migration__case-body h2 { font-size: clamp(22px, 3vw, 30px); }

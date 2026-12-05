@@ -70,6 +70,27 @@ add_action('wp_head', static function () use ($schema) {
 ";
 });
 
+$cases = get_posts([
+	'post_type'      => 'case',
+	'post_status'    => 'publish',
+	'post_name__in'  => [
+		'redizajn-internet-magazina-gelikon-s-perenosom-s-opencart-na-woocommerce',
+		'by-home-perenos-mebelnogo-magazina-s-opencart',
+	],
+	'orderby'        => 'post_name__in',
+	'posts_per_page' => 2,
+]);
+
+if ($cases) {
+	wp_enqueue_script(
+		'wpds-migration-cases',
+		get_theme_file_uri('assets/js/migration-cases.js'),
+		[],
+		itb_company_asset_version('assets/js/migration-cases.js'),
+		true
+	);
+}
+
 $steps = [
 	['Аудит и смета', 'Проверяем каталог, выгрузку, расширения и интеграции. Составляем список данных и карту важных URL. Уточняем цену, сроки и критерии приёмки.'],
 	['Резервная копия и тестовый магазин', 'Перед началом сохраняем файлы и базу OpenCart. Разворачиваем WooCommerce на закрытом стенде, выполняем пробный импорт и проверяем категории, карточки, цены, атрибуты и остатки.'],
@@ -116,6 +137,45 @@ get_header();
 			<?php endforeach; ?>
 		</ol>
 	</section>
+
+	<?php if ($cases) : ?>
+		<section class="wpds-migration__section wpds-migration__wrap" aria-labelledby="opencart-redesigns">
+			<h2 id="opencart-redesigns">Примеры редизайна и переезда с OpenCart</h2>
+			<div class="wpds-migration__grid">
+				<?php foreach ($cases as $case) :
+					$dialog_id = 'opencart-case-' . $case->ID;
+					$case_title = get_the_title($case);
+					$case_content = get_the_content(null, false, $case);
+					$case_html = has_blocks($case_content) ? do_blocks($case_content) : wpautop($case_content);
+					$media = new WP_HTML_Tag_Processor($case_html);
+					while ($media->next_tag()) {
+						if ($media->get_tag() === 'VIDEO') {
+							$media->set_attribute('preload', 'none');
+							$media->remove_attribute('autoplay');
+						}
+					}
+					?>
+					<a class="wpds-migration__card wpds-migration__case-card" href="<?php echo esc_url(get_permalink($case)); ?>" data-migration-case="<?php echo esc_attr($dialog_id); ?>">
+						<?php echo get_the_post_thumbnail($case, 'medium_large', ['loading' => 'lazy', 'alt' => '']); ?>
+						<h3><?php echo esc_html($case_title); ?></h3>
+						<p><?php echo esc_html(get_the_excerpt($case)); ?></p>
+						<span class="wpds-migration__case-action">Смотреть проект <span aria-hidden="true">→</span></span>
+					</a>
+
+					<dialog class="wpds-migration__case-dialog" id="<?php echo esc_attr($dialog_id); ?>" aria-labelledby="<?php echo esc_attr($dialog_id . '-title'); ?>">
+						<header class="wpds-migration__case-header">
+							<h2 id="<?php echo esc_attr($dialog_id . '-title'); ?>"><?php echo esc_html($case_title); ?></h2>
+							<form method="dialog">
+								<button type="submit" class="wpds-migration__case-close" aria-label="Закрыть" autofocus>×</button>
+							</form>
+						</header>
+						<div class="wpds-migration__case-body"></div>
+						<template><?php echo wp_kses_post($media->get_updated_html()); ?></template>
+					</dialog>
+				<?php endforeach; ?>
+			</div>
+		</section>
+	<?php endif; ?>
 
 	<section class="wpds-migration__section wpds-migration__soft" id="service-faq" aria-labelledby="opencart-faq">
 		<div class="wpds-migration__wrap">
