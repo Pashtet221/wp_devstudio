@@ -294,6 +294,8 @@ add_filter('wp_robots', function ($robots) {
     return $robots;
 });
 
+const WPDS_METRIKA_COUNTER_ID = 105971907;
+
 add_action('wp_head', function () {
   ?>
   <!-- Yandex.Metrika counter -->
@@ -303,9 +305,9 @@ add_action('wp_head', function () {
       m[i].l=1*new Date();
       for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
       k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=105971907', 'ym');
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=<?php echo WPDS_METRIKA_COUNTER_ID; ?>', 'ym');
 
-    ym(105971907, 'init', {
+    ym(<?php echo WPDS_METRIKA_COUNTER_ID; ?>, 'init', {
       webvisor:true,
       clickmap:true,
       accurateTrackBounce:true,
@@ -313,7 +315,7 @@ add_action('wp_head', function () {
       accurateTrackBounce:true
     });
   </script>
-  <noscript><div><img src="https://mc.yandex.ru/watch/105971907" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <noscript><div><img src="https://mc.yandex.ru/watch/<?php echo WPDS_METRIKA_COUNTER_ID; ?>" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <!-- /Yandex.Metrika counter -->
   <?php
 }, 20);

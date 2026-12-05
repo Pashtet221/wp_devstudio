@@ -812,3 +812,19 @@
 		transition: none;
 	}
 }
+
+.wpds-prices__price-item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 14px;
+}
+
+.wpds-prices__price-item a {
+	color: #1d4ed8;
+	font-size: 13px;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+#prices-messengers { scroll-margin-top: 24px; }

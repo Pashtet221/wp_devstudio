@@ -163,7 +163,7 @@ $faq = array(
 );
 ?>
 
-<main class="wpds-prices">
+<main class="wpds-prices" data-metrika-counter="<?php echo esc_attr( WPDS_METRIKA_COUNTER_ID ); ?>">
 	<section class="wpds-prices__hero" aria-labelledby="prices-title">
 		<div class="wpds-prices__container">
 			<p class="wpds-prices__eyebrow">Стоимость разработки</p>
@@ -191,7 +191,7 @@ $faq = array(
 						<h3><?php echo esc_html( $service['title'] ); ?></h3>
 						<p class="wpds-prices__price"><?php echo esc_html( $service['price'] ); ?></p>
 						<p><?php echo esc_html( $service['description'] ); ?></p>
-						<a href="<?php echo esc_url( $service['url'] ); ?>">Подробнее <span aria-hidden="true">→</span></a>
+						<a href="<?php echo esc_url( $service['url'] ); ?>" data-price-service="<?php echo esc_attr( $service['title'] ); ?>" data-price-action="details">Подробнее <span aria-hidden="true">→</span></a>
 					</article>
 				<?php endforeach; ?>
 			</div>
@@ -211,12 +211,18 @@ $faq = array(
 			</nav>
 			<div class="wpds-prices__price-list">
 				<?php foreach ( $price_categories as $category_name => $rows ) : $category_index = array_search( $category_name, array_keys( $price_categories ), true ); ?>
-					<details class="wpds-prices__price-category" id="price-category-<?php echo esc_attr( $category_index + 1 ); ?>" <?php echo 1 === $category_index ? 'open' : ''; ?>>
+					<details class="wpds-prices__price-category" data-price-category="<?php echo esc_attr( $category_name ); ?>" id="price-category-<?php echo esc_attr( $category_index + 1 ); ?>" <?php echo 1 === $category_index ? 'open' : ''; ?>>
 						<summary><h3><?php echo esc_html( $category_name ); ?></h3><span><?php echo esc_html( count( $rows ) ); ?> услуг</span><i aria-hidden="true"></i></summary>
 						<div class="wpds-prices__price-table">
 							<div class="wpds-prices__price-head" aria-hidden="true"><span>Услуга</span><span>Стоимость</span></div>
 							<?php foreach ( $rows as $row ) : ?>
-								<div class="wpds-prices__price-row"><span><?php echo esc_html( $row[0] ); ?></span><strong><?php echo esc_html( $row[1] ); ?></strong></div>
+								<div class="wpds-prices__price-row">
+									<div class="wpds-prices__price-item">
+										<span><?php echo esc_html( $row[0] ); ?></span>
+										<a href="#prices-messengers" data-price-service="<?php echo esc_attr( $row[0] ); ?>" data-price-action="enquiry" aria-label="<?php echo esc_attr( 'Уточнить стоимость: ' . $row[0] ); ?>">Уточнить стоимость</a>
+									</div>
+									<strong><?php echo esc_html( $row[1] ); ?></strong>
+								</div>
 							<?php endforeach; ?>
 						</div>
 					</details>
@@ -226,6 +232,21 @@ $faq = array(
 				<div class="wpds-prices__notice-mark" aria-hidden="true">i</div>
 				<div><h3>Цены являются ориентировочными</h3><p>Каждый WordPress- и WooCommerce-проект отличается по архитектуре, количеству интеграций и состоянию существующего кода. Поэтому точная стоимость определяется после изучения задачи. Перед началом работ фиксируются объём, стоимость и этапы разработки.</p><p><strong>Небольшие задачи и технические доработки могут рассчитываться по фактическому объёму работ.</strong></p></div>
 			</aside>
+		</div>
+	</section>
+
+	<section class="wpds-prices__section" id="prices-messengers" aria-labelledby="prices-messengers-title">
+		<div class="wpds-prices__container">
+			<div class="wpds-prices__final-inner">
+				<div>
+					<h2 id="prices-messengers-title">Уточнить стоимость в мессенджере</h2>
+					<p data-price-selection aria-live="polite">Пришлите ссылку на сайт и коротко опишите задачу.</p>
+				</div>
+				<div class="wpds-prices__actions">
+					<a class="wpds-prices__button wpds-prices__button--primary" href="https://t.me/+79250404189" data-price-messenger="telegram">Telegram</a>
+					<a class="wpds-prices__button wpds-prices__button--secondary" href="https://wa.me/79250404189" data-price-messenger="whatsapp">WhatsApp</a>
+				</div>
+			</div>
 		</div>
 	</section>
 
@@ -262,7 +283,7 @@ $faq = array(
 		<div class="wpds-prices__container">
 			<div class="wpds-prices__calculator-inner">
 				<div><p class="wpds-prices__kicker">Онлайн-оценка</p><h2 id="calculation-title">Рассчитайте примерную стоимость проекта</h2><p>Ответьте на несколько вопросов, чтобы получить предварительную оценку бюджета.</p></div>
-				<a class="wpds-prices__button wpds-prices__button--light" href="<?php echo esc_url( $calculator_url ); ?>">Перейти к калькулятору <span aria-hidden="true">→</span></a>
+				<a class="wpds-prices__button wpds-prices__button--light" href="<?php echo esc_url( $calculator_url ); ?>" data-price-calculator>Перейти к калькулятору <span aria-hidden="true">→</span></a>
 			</div>
 			<p class="wpds-prices__calculator-note">Используется действующий калькулятор сайта — без повторного ввода данных и дублирования формы.</p>
 		</div>
