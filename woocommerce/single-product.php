@@ -47,6 +47,15 @@ foreach ($product->get_attributes() as $attribute) {
 	}
 }
 
+if ('category-discount' === $product->get_slug()) {
+	get_template_part('woocommerce/category-discount-landing', null, [
+		'product' => $product,
+		'image_ids' => $image_ids,
+		'demo_url' => $demo_url,
+	]);
+	return;
+}
+
 if ('hivepress-map-listings' === $product->get_slug()) {
 	get_template_part('woocommerce/hivepress-map-landing', null, [
 		'product' => $product,
