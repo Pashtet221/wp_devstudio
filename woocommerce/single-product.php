@@ -47,6 +47,15 @@ foreach ($product->get_attributes() as $attribute) {
 	}
 }
 
+if ('avtomaticheskie-maski-telefonov' === $product->get_slug()) {
+	get_template_part('woocommerce/phone-masks-landing', null, [
+		'product' => $product,
+		'image_ids' => $image_ids,
+		'demo_url' => $demo_url,
+	]);
+	return;
+}
+
 if ('acf-bulk-editor' === $product->get_slug()) {
 	get_template_part('woocommerce/acf-bulk-editor-landing', null, [
 		'product' => $product,
