@@ -1,0 +1,183 @@
+.acLanding {
+    --ac-navy: #111b2c;
+    --ac-tint: #f0f3f7;
+    --ac-accent: #bb2042;
+    padding: 0;
+    line-height: 1.55;
+}
+
+.acLanding :is(h1, h2, h3, h4) {
+    margin: 0 0 .65em;
+}
+
+.acLanding h1 {
+    font-size: clamp(32px, 4.4vw, 56px);
+}
+
+.acLanding h3 {
+    font-size: 1.15rem;
+}
+
+.acLanding p {
+    margin: 0 0 16px;
+}
+
+.acLanding ul {
+    padding-inline-start: 1.25em;
+}
+
+.acLanding .acBand {
+    padding-block: clamp(32px, 6vw, 76px);
+    scroll-margin-top: 110px;
+}
+
+.acTint,
+.acExample {
+    background: var(--ac-tint);
+}
+
+.acDark {
+    background: var(--ac-navy);
+    color: #c6d1de;
+}
+
+.acDark :is(h1, h2, h3, nav, nav a, .acPrice) {
+    color: #fff;
+}
+
+.acSplit {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(18px, 4vw, 48px);
+}
+
+.acGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 16px;
+}
+
+.acCard {
+    padding: clamp(14px, 2vw, 24px);
+    border: 1px solid var(--plugin-border);
+    border-radius: 12px;
+}
+
+.acCard:not(.acDark, .acExample) {
+    background: #fff;
+    color: var(--plugin-ink);
+}
+
+.acCard:not(.acDark) :is(h2, h3, .acPrice) {
+    color: var(--plugin-ink);
+}
+
+.acCard p:last-child {
+    margin-bottom: 0;
+}
+
+.acEyebrow,
+.acExample h4 {
+    color: var(--ac-accent);
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.acEyebrow {
+    text-transform: uppercase;
+}
+
+.acDark > .acSplit > div > .acEyebrow {
+    color: #fca6b7;
+}
+
+.acDemo {
+    display: grid;
+    gap: 12px;
+    padding: 18px;
+    border-radius: 16px;
+    background: #233149;
+}
+
+.acDemo h2 {
+    font-size: clamp(20px, 2.5vw, 28px);
+}
+
+.acPrice {
+    display: block;
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.acFeature,
+.acFaq {
+    margin-top: 14px;
+}
+
+.acExample {
+    border-radius: 8px;
+    padding: 14px;
+}
+
+.acExample dl {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+    gap: 5px 16px;
+    margin: 0;
+}
+
+.acExample dd {
+    margin: 0;
+}
+
+.acExample dl + p {
+    margin-top: 8px;
+    font-size: .85rem;
+}
+
+.acPlan {
+    display: flex;
+    flex-direction: column;
+}
+
+.acPlan .pluginButton {
+    margin-top: auto;
+}
+
+.acLanding .pluginButton,
+.acSampleButton {
+    background: var(--ac-accent);
+    color: #fff;
+}
+
+.acLanding .pluginButton:hover {
+    background: #a71c3a;
+}
+
+.acLanding .acSecondary {
+    background: #2b3d56;
+}
+
+.acLanding .acSecondary:hover {
+    background: #3a506e;
+}
+
+.acSampleButton {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: .9rem;
+}
+
+.acLanding .acGrid + .pluginTextLink {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+@media (max-width: 720px) {
+    .acSplit {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

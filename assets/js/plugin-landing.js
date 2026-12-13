@@ -23,6 +23,14 @@
 	const status = form.querySelector('.pluginOrderForm__status');
 	const submit = form.querySelector('[type="submit"]');
 
+	const comment = form.querySelector('[name="comment"]');
+	for (const plan of document.querySelectorAll('[data-plugin-plan]')) {
+		plan.addEventListener('click', () => {
+			comment.value = 'Вариант: ' + plan.dataset.pluginPlan + '\n' +
+				comment.value.replace(/^Вариант: [^\n]*\n/, '');
+		});
+	}
+
 	form.addEventListener('submit', async (event) => {
 		event.preventDefault();
 		if (submit.disabled) return;
