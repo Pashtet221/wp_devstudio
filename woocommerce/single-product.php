@@ -47,6 +47,15 @@ foreach ($product->get_attributes() as $attribute) {
 	}
 }
 
+if ('ds-product-composer-sostavnye-tovary-dlya-woocommerce' === $product->get_slug()) {
+	get_template_part('woocommerce/product-composer-landing', null, [
+		'product' => $product,
+		'image_ids' => $image_ids,
+		'demo_url' => $demo_url,
+	]);
+	return;
+}
+
 if ('category-discount' === $product->get_slug()) {
 	get_template_part('woocommerce/category-discount-landing', null, [
 		'product' => $product,
