@@ -2862,19 +2862,33 @@ add_filter('woocommerce_get_breadcrumb', function ($crumbs) {
 }, 20);
 
 /**
+ * Use the product's short description, or its opening paragraph, in the catalog and hero.
+ */
+function wpds_plugin_summary(WC_Product $product) {
+	$text = $product->get_short_description();
+	if (trim(wp_strip_all_tags($text)) === '') {
+		$text = $product->get_description();
+		if (preg_match('~<p\b[^>]*>(.*?)</p>~is', $text, $match)) {
+			$text = $match[1];
+		}
+	}
+
+	return wp_trim_words(wp_strip_all_tags(strip_shortcodes($text)), 42, '…');
+}
+
+/**
  * Assets and lead form for the product-as-a-service landing page.
  */
 add_action('wp_enqueue_scripts', function () {
-	if (!function_exists('is_product') || !is_product()) {
+	$is_product_page = function_exists('is_product') && is_product();
+	if (!$is_product_page && !is_page_template('page-plugins.php') && !is_page('plugins')) {
 		return;
 	}
 
-	$theme = wp_get_theme();
-	wp_enqueue_style('wpds-plugin-landing', get_stylesheet_directory_uri() . '/assets/css/plugin-landing.css', [], $theme->get('Version'));
-	wp_enqueue_script('wpds-plugin-landing', get_stylesheet_directory_uri() . '/assets/js/plugin-landing.js', [], $theme->get('Version'), true);
-	wp_localize_script('wpds-plugin-landing', 'wpdsPluginLanding', [
-		'ajaxUrl' => admin_url('admin-ajax.php'),
-	]);
+	wp_enqueue_style('wpds-plugin-landing', get_theme_file_uri('assets/css/plugin-landing.css'), [], itb_company_asset_version('assets/css/plugin-landing.css'));
+	if ($is_product_page) {
+		wp_enqueue_script('wpds-plugin-landing', get_theme_file_uri('assets/js/plugin-landing.js'), [], itb_company_asset_version('assets/js/plugin-landing.js'), true);
+	}
 }, 30);
 
 add_action('wp_ajax_wpds_plugin_request', 'wpds_plugin_request_handle');
@@ -2899,8 +2913,12 @@ function wpds_plugin_request_handle() {
 	$product_name = $product_id ? get_the_title($product_id) : '';
 	$page_url     = $product_id ? get_permalink($product_id) : '';
 
-	if (!$name || mb_strlen($contact) < 3 || !is_email($email) || 'product' !== get_post_type($product_id)) {
-		wp_send_json_error(['message' => 'Проверьте имя, контакт и email.'], 422);
+	if (mb_strlen($contact) < 3 || mb_strlen($contact) > 160 || 'product' !== get_post_type($product_id) || 'publish' !== get_post_status($product_id)) {
+		wp_send_json_error(['message' => 'Укажите контакт для ответа и проверьте, что плагин доступен.'], 422);
+	}
+
+	if (is_email($contact) && !$email) {
+		$email = $contact;
 	}
 
 	$subject = 'Новая заявка на плагин: ' . $product_name;
@@ -2913,10 +2931,11 @@ function wpds_plugin_request_handle() {
 	$message .= 'Сайт клиента: ' . ($website ?: '-') . "\n";
 	$message .= 'Комментарий: ' . ($comment ?: '-') . "\n";
 
-	$sent = wp_mail(wpds_get_form_notification_recipients(get_option('admin_email')), $subject, $message, [
-		'Content-Type: text/plain; charset=UTF-8',
-		'Reply-To: ' . $name . ' <' . $email . '>',
-	]);
+	$headers = ['Content-Type: text/plain; charset=UTF-8'];
+	if (is_email($email)) {
+		$headers[] = 'Reply-To: ' . $email;
+	}
+	$sent = wp_mail(wpds_get_form_notification_recipients(get_option('admin_email')), $subject, $message, $headers);
 
 	if (!$sent) {
 		wp_send_json_error(['message' => 'Не удалось отправить заявку. Напишите мне в мессенджер или попробуйте позже.'], 500);
@@ -4591,37 +4610,6 @@ add_action('after_setup_theme', function () {
 
 
 
-
-/**
- * WooCommerce: текст "Договорная" вместо пустой цены.
- */
-add_filter('woocommerce_empty_price_html', 'wpds_empty_price_contractual_text', 20, 2);
-
-function wpds_empty_price_contractual_text($price_html, $product) {
-	return '<span class="price price--contractual">Договорная</span>';
-}
-
-
-
-
-/**
- * WooCommerce: вместо пустой или нулевой цены выводим "Договорная".
- */
-add_filter('woocommerce_get_price_html', 'wpds_contractual_price_html', 20, 2);
-
-function wpds_contractual_price_html($price_html, $product) {
-	if (!$product instanceof WC_Product) {
-		return $price_html;
-	}
-
-	$price = $product->get_price();
-
-	if ($price === '' || (float) $price <= 0) {
-		return '<span class="price price--contractual">Договорная</span>';
-	}
-
-	return $price_html;
-}
 
 /**
  * ACF fields and helpers for VK videos on the front page and products.
