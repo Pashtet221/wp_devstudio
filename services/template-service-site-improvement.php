@@ -5,7 +5,7 @@ Template Post Type: service
 */
 defined('ABSPATH') || exit;
 wp_enqueue_style('wpds-site-improvement', get_template_directory_uri() . '/assets/css/site-improvement.css', [], filemtime(dirname(__DIR__) . '/assets/css/site-improvement.css'));
-get_header();
+get_header(null, ['breadcrumbs' => false]);
 
 $card_article_slug = 'kastomnaya-kartochka-tovara-woocommerce-kak-sozdavalas-stranicza-tovara-dlya-internet-magazina-gelikon';
 $card_article = get_page_by_path($card_article_slug, OBJECT, 'post');

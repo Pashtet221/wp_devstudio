@@ -141,3 +141,9 @@ $bitrix_url = esc_url(wpds_bitrix_development_url() ?: home_url('/#development-d
     <a href="tel:+79250404189">+7 (925) 040-41-89</a>
   </div>
 </header>
+
+<?php
+if ($args['breadcrumbs'] ?? true) {
+    get_template_part('includes/breadcrumbs');
+}
+?>

@@ -5,7 +5,7 @@
  * @package WPDevStudio
  */
 
-get_header();
+get_header(null, ['breadcrumbs' => false]);
 
 $post_id = get_the_ID();
 

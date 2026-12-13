@@ -5,3 +5,37 @@
 
 .wpds-mega__column > .wpds-mega__direction { color: #a31822; font-weight: 750; }
 .wpds-mega__column > .wpds-mega__direction:hover { text-decoration: underline; }
+
+.wpds-breadcrumbs {
+	background: #fff;
+	border-bottom: 1px solid #e4e9f0;
+	color: #4b5565;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.wpds-breadcrumbs ol {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 10px;
+	margin-block: 0;
+	padding: 12px 0;
+	list-style: none;
+}
+
+.wpds-breadcrumbs li {
+	max-width: 100%;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.wpds-breadcrumbs li + li::before {
+	content: "›" / "";
+	margin-inline-end: 10px;
+	color: #697789;
+}
+
+.wpds-breadcrumbs a { color: inherit; text-underline-offset: 3px; }
+.wpds-breadcrumbs a:hover { color: #a31822; }
+.wpds-breadcrumbs a:focus-visible { outline: 2px solid #3574cc; outline-offset: 3px; }
+.wpds-breadcrumbs [aria-current="page"] { color: #182337; font-weight: 600; }
