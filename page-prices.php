@@ -38,7 +38,7 @@ $featured_services = array(
 		'title'       => 'Разработка WordPress-плагина',
 		'price'       => 'от 45 000 ₽',
 		'description' => 'Разработка отдельного функционального модуля, интеграции или бизнес-инструмента под конкретную задачу.',
-		'url'         => home_url( '/uslugi/razrabotka-plaginov-pod-vashi-zadachi/' ),
+		'url'         => home_url( '/services/razrabotka-plaginov-dlya-wordpress/' ),
 	),
 );
 
