@@ -6,6 +6,11 @@ Template Post Type: service, page
 
 defined('ABSPATH') || exit;
 
+$woodmart_case = get_page_by_path('altertool-internet-magazin-instrumenta-na-woodmart', OBJECT, ['case']);
+if (!$woodmart_case || $woodmart_case->post_status !== 'publish') {
+	$woodmart_case = null;
+}
+
 get_header();
 
 ?>
@@ -451,6 +456,13 @@ get_header();
 		color: rgba(255,255,255,.78);
 	}
 
+	.wm-case { align-items: center; }
+	.wm-case img { display: block; width: 100%; height: auto; border-radius: 12px; }
+	#woodmart-case, #woodmart-request { scroll-margin-top: 24px; }
+	.wm-request a { color: #fff; text-underline-offset: 3px; }
+	.wm-request__form { min-width: 0; }
+	.wm-request__form :is(form, textarea) { width: 100%; max-width: 100%; }
+
 	@media (max-width: 1100px) {
 		.wm-hero__grid,
 		.wm-grid-3,
@@ -521,8 +533,12 @@ get_header();
 					</ul>
 
 					<div class="wm-actions">
-						<a class="wm-btn wm-btn--primary" href="/contacts/">Обсудить магазин</a>
-						<a class="wm-btn wm-btn--secondary" href="#woodmart-demos">Смотреть примеры</a>
+						<a class="wm-btn wm-btn--primary" href="#woodmart-request">Обсудить магазин</a>
+						<?php if ($woodmart_case) : ?>
+							<a class="wm-btn wm-btn--secondary" href="#woodmart-case">Смотреть кейс</a>
+						<?php else : ?>
+							<a class="wm-btn wm-btn--secondary" href="#woodmart-demos">Смотреть демо темы</a>
+						<?php endif; ?>
 					</div>
 				</div>
 
@@ -582,14 +598,31 @@ get_header();
 		</div>
 	</section>
 
+	<?php if ($woodmart_case) : ?>
+		<section class="wm-section" id="woodmart-case" aria-labelledby="woodmart-case-title">
+			<div class="wm-container">
+				<div class="wm-card wm-grid-2 wm-case">
+					<div>
+						<h2 id="woodmart-case-title">AlterTool — интернет-магазин инструмента на WoodMart</h2>
+						<p>Настроил каталог и поиск, фильтры по характеристикам и карточки с ценой, наличием и параметрами инструмента. Адаптировал оформление заказа и проверил путь покупки с телефона.</p>
+						<div class="wm-actions">
+							<a class="wm-btn wm-btn--primary" href="#woodmart-request">Оценить запуск или доработку моего магазина</a>
+							<a class="wm-btn wm-btn--secondary" href="<?php echo esc_url(get_permalink($woodmart_case)); ?>">Читать кейс AlterTool</a>
+						</div>
+					</div>
+					<?php echo get_the_post_thumbnail($woodmart_case, 'large', ['loading' => 'lazy']); ?>
+				</div>
+			</div>
+		</section>
+	<?php endif; ?>
+
 	<section class="wm-section" id="woodmart-demos">
 		<div class="wm-container">
 			<div class="wm-head">
 				<div class="wm-eyebrow">Примеры шаблонов</div>
 				<h2>Можно выбрать подходящий шаблон Woodmart и адаптировать его под ваш магазин</h2>
 				<p>
-					Ниже можно разместить изображения понравившихся демо Woodmart, ссылки на оригинальные примеры
-					и короткое описание, для какой ниши подходит каждый вариант.
+					Откройте демо WoodMart, чтобы посмотреть варианты витрины. Понравившуюся основу можно адаптировать под ваш ассортимент, фирменный стиль и процесс покупки.
 				</p>
 			</div>
 
@@ -2832,16 +2865,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
 	<section class="wm-section">
 		<div class="wm-container">
-			<div class="wm-cta">
-				<h2>Хотите запустить интернет-магазин на Woodmart без лишней сложности?</h2>
-				<p>
-					Напишите, какая у вас ниша, сколько примерно товаров, нужна ли оплата, доставка,
-					фильтры и дополнительные функции. Я предложу подходящий вариант реализации и примерную стоимость.
-				</p>
-
-				<div class="wm-actions">
-					<a class="wm-btn wm-btn--primary" href="/contacts/">Рассчитать стоимость</a>
-					<a class="wm-btn wm-btn--secondary" href="/services/">Все услуги</a>
+			<div class="wm-cta wm-grid-2 wm-request" id="woodmart-request">
+				<div>
+					<h2>Оценим запуск или доработку магазина на WoodMart</h2>
+					<p>Расскажите, что нужно запустить или изменить. Если магазин уже работает, добавьте ссылку и пример проблемного сценария. Предложу состав работ и предварительную стоимость.</p>
+					<a href="https://t.me/+79250404189">Написать в Telegram</a>
+				</div>
+				<div class="wm-request__form">
+					<?php echo do_shortcode('[smart_contact_form show_site_url="yes" task_placeholder="Например, нужно запустить магазин или доработать фильтры и оформление заказа."]'); ?>
 				</div>
 			</div>
 
