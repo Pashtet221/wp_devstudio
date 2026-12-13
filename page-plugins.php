@@ -29,7 +29,7 @@ $plugins_query = new WP_Query([
 					if (!$item || !$item->is_visible()) {
 						continue;
 					}
-					$summary = wpds_plugin_summary($item);
+					$summary = wp_trim_words(wpds_plugin_summary($item), 24, '…');
 					$price_html = $item->get_price_html();
 					?>
 					<article class="pluginCatalog__card">
@@ -41,8 +41,10 @@ $plugins_query = new WP_Query([
 						<div class="pluginCatalog__body">
 							<h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
 							<?php if ($summary) : ?><p><?php echo esc_html($summary); ?></p><?php endif; ?>
-							<?php if ($price_html !== '') : ?><div class="pluginPrice"><?php echo wp_kses_post($price_html); ?></div><?php endif; ?>
-							<a class="pluginTextLink" href="<?php the_permalink(); ?>">Подробнее<span class="screen-reader-text">: <?php the_title(); ?></span> <span aria-hidden="true">→</span></a>
+							<div class="pluginCatalog__footer">
+								<?php if ($price_html !== '') : ?><div class="pluginPrice"><?php echo wp_kses_post($price_html); ?></div><?php endif; ?>
+								<a class="pluginTextLink" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr('Подробнее: ' . get_the_title()); ?>">Подробнее <span aria-hidden="true">→</span></a>
+							</div>
 						</div>
 					</article>
 				<?php endwhile; wp_reset_postdata(); ?>
