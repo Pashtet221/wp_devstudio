@@ -70,6 +70,7 @@ $bitrix_url = esc_url(wpds_bitrix_development_url() ?: home_url('/#development-d
         </button>
         <a href="<?php echo $home('/services/razrabotka-internet-magazina-na-wordpress-i-woocommerce-pod-vash-biznes/'); ?>">Интернет-магазины</a>
         <a href="<?php echo $home('/services/dorabotka-sajta-na-wordpress-i-woocommerce-pravki-dorabotka-funkczionala/'); ?>">Доработка</a>
+        <a href="<?php echo $home('/plugins/'); ?>">Готовые решения</a>
         <a href="<?php echo $home('/cases/'); ?>">Кейсы</a>
         <a href="<?php echo $home('/prices/'); ?>">Цены</a>
         <a href="<?php echo $home('/about/'); ?>">О студии</a>
@@ -133,6 +134,7 @@ $bitrix_url = esc_url(wpds_bitrix_development_url() ?: home_url('/#development-d
       <a href="<?php echo $bitrix_url; ?>">Разработка на 1С-Битрикс</a>
       <a href="<?php echo $home('/services/razrabotka-internet-magazina-na-wordpress-i-woocommerce-pod-vash-biznes/'); ?>">Интернет-магазины</a>
       <a href="<?php echo $home('/services/dorabotka-sajta-na-wordpress-i-woocommerce-pravki-dorabotka-funkczionala/'); ?>">Доработка</a>
+      <a href="<?php echo $home('/plugins/'); ?>">Готовые решения</a>
       <a href="<?php echo $home('/cases/'); ?>">Кейсы</a>
       <a href="<?php echo $home('/about/'); ?>">О студии</a>
       <a href="<?php echo $home('/contacts/'); ?>">Контакты</a>
