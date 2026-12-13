@@ -47,6 +47,15 @@ foreach ($product->get_attributes() as $attribute) {
 	}
 }
 
+if ('avtozapolnenie-adresov-i-rekvizitov' === $product->get_slug()) {
+	get_template_part('woocommerce/dadata-checkout-landing', null, [
+		'product' => $product,
+		'image_ids' => $image_ids,
+		'demo_url' => $demo_url,
+	]);
+	return;
+}
+
 if ('ds-product-composer-sostavnye-tovary-dlya-woocommerce' === $product->get_slug()) {
 	get_template_part('woocommerce/product-composer-landing', null, [
 		'product' => $product,
