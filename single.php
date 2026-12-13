@@ -1,4 +1,4 @@
-<?php get_header(); ?>
+<?php get_header(null, ['breadcrumbs' => false]); ?>
 
 <?php
 $post_id = get_the_ID();

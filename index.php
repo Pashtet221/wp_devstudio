@@ -18,34 +18,6 @@ get_header();
     <?php if ( have_posts() ) : ?>
       <?php while ( have_posts() ) : the_post(); ?>
 
-        <!-- Хлебные крошки -->
-        <!-- Хлебные крошки -->
-<nav class="breadcrumbs" aria-label="Хлебные крошки">
-  <a href="<?php echo esc_url( home_url('/') ); ?>" class="breadcrumbs__link">Главная</a>
-
-  <?php
-  // Показываем цепочку родителей для страниц
-  if (is_page()) {
-    $ancestors = get_post_ancestors(get_the_ID());
-
-    if (!empty($ancestors)) {
-      $ancestors = array_reverse($ancestors);
-
-      foreach ($ancestors as $parent_id) {
-        echo '<span class="breadcrumbs__sep">/</span>';
-        echo '<a class="breadcrumbs__link" href="' . esc_url(get_permalink($parent_id)) . '">';
-        echo esc_html(get_the_title($parent_id));
-        echo '</a>';
-      }
-    }
-  }
-  ?>
-
-  <span class="breadcrumbs__sep">/</span>
-  <span class="breadcrumbs__current"><?php the_title(); ?></span>
-</nav>
-
-
         <article id="post-<?php the_ID(); ?>" <?php post_class('page'); ?>>
 
           <header class="page__header">
@@ -84,34 +56,6 @@ get_header();
 /* Узкий контейнер для текстовых страниц */
 .container--narrow {
   max-width: 1290px;
-}
-
-/* Хлебные крошки */
-.breadcrumbs {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 32px;
-  font-size: 14px;
-  opacity: 0.8;
-}
-
-.breadcrumbs__link {
-  color: inherit;
-  text-decoration: none;
-}
-
-.breadcrumbs__link:hover {
-  text-decoration: underline;
-}
-
-.breadcrumbs__sep {
-  opacity: 0.5;
-}
-
-.breadcrumbs__current {
-  opacity: 0.6;
-  cursor: default;
 }
 
 /* Контент политики / страниц */

@@ -5,7 +5,7 @@ Template Post Type: service
 */
 defined('ABSPATH') || exit;
 wp_enqueue_style('wpds-online-store', get_template_directory_uri() . '/assets/css/online-store.css', [], filemtime(dirname(__DIR__) . '/assets/css/online-store.css'));
-get_header();
+get_header(null, ['breadcrumbs' => false]);
 
 $project_details = [
     'redizajn-internet-magazina-gelikon-s-perenosom-s-opencart-na-woocommerce' => [

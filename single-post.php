@@ -1,4 +1,4 @@
-<?php get_header(); ?>
+<?php get_header(null, ['breadcrumbs' => false]); ?>
 
 <main class="postPage" id="postPage">
   <?php while ( have_posts() ) : the_post(); ?>

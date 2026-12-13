@@ -2,7 +2,7 @@
 /*
 Template Name: Объявление
 */
-get_header();
+get_header(null, ['breadcrumbs' => false]);
 ?>
 
 
