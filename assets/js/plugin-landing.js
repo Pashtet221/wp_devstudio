@@ -18,6 +18,21 @@
 		}
 	}
 
+	const planPicker = document.querySelector('[data-map-plans]');
+	if (planPicker) {
+		const options = planPicker.querySelector('fieldset');
+		const plans = planPicker.querySelectorAll('[data-map-plan]');
+		const showPlan = () => {
+			const selected = options.querySelector('input:checked').value;
+			for (const plan of plans) {
+				plan.hidden = plan.dataset.mapPlan !== selected;
+			}
+		};
+		options.addEventListener('change', showPlan);
+		showPlan();
+		options.hidden = false;
+	}
+
 	const form = document.querySelector('[data-plugin-order-form]');
 	if (!form) return;
 	const status = form.querySelector('.pluginOrderForm__status');

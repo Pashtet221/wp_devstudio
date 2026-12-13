@@ -181,3 +181,39 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+.mapPlanOptions {
+    border: 0;
+    padding: 0;
+    margin: 0 0 16px;
+}
+
+.mapPlanOptions legend {
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.mapPlanOptions label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    margin: 0 6px 6px 0;
+    border: 1px solid var(--plugin-border);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.mapPlanOptions label:has(input:checked) {
+    border-color: #38648e;
+    background: var(--ac-tint);
+}
+
+.mapPlan + .mapPlan {
+    margin-top: 12px;
+}
+
+.mapPlan[hidden],
+.mapPlanOptions[hidden] {
+    display: none;
+}
