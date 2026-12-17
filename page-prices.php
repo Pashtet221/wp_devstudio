@@ -44,7 +44,7 @@ $featured_services = array(
 
 $price_categories = array(
 	'Разработка сайтов'                 => array(
-		array( 'Лендинг на WordPress', 'от 45 000 ₽' ),
+		array( 'Лендинг на WordPress', 'от 30 000 ₽' ),
 		array( 'Корпоративный сайт', 'от 70 000 ₽' ),
 		array( 'Каталог товаров без онлайн-оплаты', 'от 80 000 ₽' ),
 		array( 'Интернет-магазин WooCommerce', 'от 120 000 ₽' ),
