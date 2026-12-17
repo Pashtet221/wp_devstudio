@@ -54,12 +54,7 @@
 		status.textContent = 'Отправляю заявку…';
 
 		try {
-			const response = await fetch(form.getAttribute('action'), {
-				method: 'POST',
-				body: new FormData(form),
-				credentials: 'same-origin'
-			});
-			const result = await response.json();
+			const result = await window.wpdsSubmitLead(form, form.getAttribute('action'));
 			if (!result.success) {
 				status.dataset.state = 'error';
 				status.textContent = result.data?.message || 'Не удалось отправить заявку. Попробуйте ещё раз.';

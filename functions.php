@@ -359,60 +359,18 @@ require_once get_stylesheet_directory() . '/includes/form-antispam.php';
  * =========================== */
 function scf_process_submission($post) {
 
-    // nonce
-    if (empty($post['_scf_nonce']) || !wp_verify_nonce($post['_scf_nonce'], 'smart_contact_form_submit')) {
-        return ['ok' => false, 'message' => 'Ошибка безопасности. Обновите страницу и попробуйте снова.'];
-    }
-
-    // Honeypot: imitate a successful submission so bots do not learn how the trap works.
-    if (!empty($post['website'])) {
-        return ['ok' => true, 'message' => 'Заявка отправлена! Я скоро свяжусь с вами.'];
-    }
-
-    $time_token = isset($post['_scf_time']) ? sanitize_text_field(wp_unslash($post['_scf_time'])) : '';
-    $token_age = wpds_form_time_token_age($time_token, 'smart_contact_form');
-    if (false === $token_age || $token_age < 3) {
-        wpds_form_log_block('smart_contact_time_trap', 100, wpds_form_client_ip());
-        return ['ok' => true, 'message' => 'Заявка отправлена! Я скоро свяжусь с вами.'];
-    }
-
-    // agree
-    if (empty($post['agree'])) {
-        return ['ok' => false, 'message' => 'Нужно дать согласие на обработку данных.'];
-    }
-
+    wpds_form_guard('smart_contact_form', $post);
     // data
     $name         = isset($post['name']) ? sanitize_text_field(wp_unslash($post['name'])) : '';
     $contact      = isset($post['contact']) ? sanitize_text_field(wp_unslash($post['contact'])) : '';
     $task         = isset($post['task']) ? sanitize_textarea_field(wp_unslash($post['task'])) : '';
     $contact_type = isset($post['contact_type']) ? sanitize_key(wp_unslash($post['contact_type'])) : 'email';
 
-    $allowed_types = ['phone', 'email', 'telegram', 'whatsapp'];
-    if (!in_array($contact_type, $allowed_types, true)) {
-        $contact_type = 'email';
+    if ($name === '') {
+        wpds_form_reject('name', 'Укажите имя.', 422);
     }
-
     if (mb_strlen($task) < 20) {
-        return ['ok' => false, 'message' => 'Расскажите о задаче подробнее — минимум 20 символов.'];
-    }
-
-    // validate contact
-    if ($contact_type === 'email') {
-        $email = sanitize_email($contact);
-        if (!is_email($email)) {
-            return ['ok' => false, 'message' => 'Некорректный e-mail.'];
-        }
-        $contact = $email;
-    } elseif ($contact_type === 'phone') {
-        $phone_digits = preg_replace('/\D+/', '', $contact);
-
-        if (!preg_match('/^[0-9+()\-\s.]+$/u', $contact) || strlen($phone_digits) < 10 || strlen($phone_digits) > 15) {
-            return ['ok' => false, 'message' => 'Введите корректный номер телефона.'];
-        }
-    } else {
-        if (mb_strlen($contact) < 3) {
-            return ['ok' => false, 'message' => 'Контакт слишком короткий.'];
-        }
+        wpds_form_reject('required_text', 'Расскажите о задаче подробнее — минимум 20 символов.', 422);
     }
 
     $site_url = isset($post['site_url']) && is_string($post['site_url'])
@@ -463,7 +421,7 @@ function scf_process_submission($post) {
         $headers[] = 'Reply-To: ' . $contact;
     }
 
-    $sent = wp_mail($to, $subject, $message, $headers);
+    $sent = wpds_form_mail([$name, $contact, $task, $site_url], $to, $subject, $message, $headers);
 
     if ($sent) {
         return ['ok' => true, 'message' => 'Заявка отправлена! Я скоро свяжусь с вами.'];
@@ -510,7 +468,7 @@ function smart_contact_form_ajax_handle() {
     $result = scf_process_submission($_POST);
 
     if ($result['ok']) {
-        wp_send_json_success(['message' => $result['message']]);
+        wpds_form_success(['message' => $result['message']]);
     } else {
         wp_send_json_error(['message' => $result['message']], 400);
     }
@@ -692,7 +650,7 @@ add_shortcode('smart_contact_form', function ($atts) {
         .scfNotice--fail    { border-color: rgba(239,68,68,.35); color: #ef4444; }
         </style>
 
-        <script src="https://www.google.com/recaptcha/api.js?render=6LdWgEcsAAAAAGSKvVf_ZHIWBHHf5Q5C8mA2ILiP"></script>
+
 <script>
 (function () {
   "use strict";
@@ -700,9 +658,6 @@ add_shortcode('smart_contact_form', function ($atts) {
   // === WP ajax url (ты уже выводишь его через PHP, оставь как есть) ===
   var AJAX_URL = <?php echo wp_json_encode($ajax_url); ?>;
 
-  // === reCAPTCHA config ===
-  var RECAPTCHA_SITE_KEY = '6LdWgEcsAAAAAGSKvVf_ZHIWBHHf5Q5C8mA2ILiP';
-  var RECAPTCHA_ACTION   = 'smart_contact_form';
 
   function qs(root, sel) { return (root || document).querySelector(sel); }
   function qsa(root, sel) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -835,21 +790,6 @@ add_shortcode('smart_contact_form', function ($atts) {
     setType('email');
   }
 
-  async function getRecaptchaToken() {
-    if (!window.grecaptcha || !grecaptcha.ready) {
-      throw new Error('reCAPTCHA не загрузилась. Проверь подключение скрипта Google.');
-    }
-
-    return await new Promise(function (resolve, reject) {
-      grecaptcha.ready(function () {
-        grecaptcha.execute(RECAPTCHA_SITE_KEY, { action: RECAPTCHA_ACTION })
-          .then(resolve)
-          .catch(function () {
-            reject(new Error('Не удалось получить токен reCAPTCHA.'));
-          });
-      });
-    });
-  }
 
   function initForm(form) {
     qsa(form, '.contactField').forEach(initContactField);
@@ -870,28 +810,7 @@ add_shortcode('smart_contact_form', function ($atts) {
       }
 
       try {
-        // 1) токен рекапчи
-        var token = await getRecaptchaToken();
-
-        // 2) формируем данные
-        var fd = new FormData(form);
-        fd.set('action', 'smart_contact_form_submit');
-        fd.set('g-recaptcha-response', token);
-
-        // 3) отправляем
-        var resp = await fetch(AJAX_URL, {
-          method: 'POST',
-          body: fd,
-          credentials: 'same-origin',
-          headers: { 'X-Requested-With': 'XMLHttpRequest' }
-        });
-
-        var data = null;
-        try { data = await resp.json(); } catch (_) {}
-
-        if (!data) {
-          throw new Error('Ошибка отправки: сервер вернул некорректный ответ.');
-        }
+        var data = await window.wpdsSubmitLead(form, AJAX_URL);
 
         if (data.success) {
           setNotice(notice, true, (data.data && data.data.message) ? data.data.message : 'Заявка отправлена!');
@@ -1760,53 +1679,11 @@ function wpds_contact_submit() {
         wp_send_json_error(['message' => 'Invalid request.'], 400);
     }
 
-    $form_id = 'wpds_contact';
+    wpds_form_guard('wpds_contact', $_POST);
     $ip = wpds_form_client_ip();
-    $spam_score = 0;
-
-    // Nonce
-    $nonce = isset($_POST['_wpds_nonce']) ? sanitize_text_field(wp_unslash($_POST['_wpds_nonce'])) : '';
-    if (!$nonce || !wp_verify_nonce($nonce, 'wpds_contact_submit')) {
-        wpds_form_log_block('invalid_nonce', 100, $ip);
-        wp_send_json_error(['message' => 'Не удалось отправить заявку. Обновите страницу и попробуйте ещё раз.'], 403);
-    }
-
-    // Honeypot
-    $company = isset($_POST['company']) ? trim((string) wp_unslash($_POST['company'])) : '';
-    if ($company !== '') {
-        wpds_form_log_block('honeypot', 100, $ip);
-        wp_send_json_success(['message' => 'Заявка отправлена! Мы свяжемся с вами в ближайшее время.']);
-    }
-
-    $time_token = isset($_POST['_wpds_time']) ? sanitize_text_field(wp_unslash($_POST['_wpds_time'])) : '';
-    $token_age = wpds_form_time_token_age($time_token, $form_id);
-    if (false === $token_age || $token_age < 2) {
-        $spam_score += 50;
-    }
-
-    if ($spam_score >= 50) {
-        wpds_form_log_block('time_trap', $spam_score, $ip);
-        wp_send_json_error(['message' => 'Не удалось отправить заявку. Попробуйте ещё раз.'], 400);
-    }
-
-    if (!wpds_form_rate_limit($form_id, $ip)) {
-        wpds_form_log_block('rate_limit', 100, $ip);
-        wp_send_json_error(['message' => 'Слишком много попыток. Попробуйте немного позже.'], 429);
-    }
-
-    // Согласие
-    $agree = isset($_POST['agree']) ? (string) wp_unslash($_POST['agree']) : '';
-    if ($agree !== '1') {
-        wp_send_json_error(['message' => 'Подтвердите согласие на обработку персональных данных.'], 422);
-    }
-
     // Поля
     $phone   = isset($_POST['phone']) ? sanitize_text_field(wp_unslash($_POST['phone'])) : '';
     $website = isset($_POST['website']) ? esc_url_raw(wp_unslash($_POST['website'])) : '';
-
-    if ($phone === '' || mb_strlen($phone) > 40 || !preg_match('/^[0-9+()\-\s.]{6,40}$/u', $phone)) {
-        wp_send_json_error(['message' => 'Введите корректный номер телефона.'], 422);
-    }
 
     // Приведём website к URL (если заполнено)
     if ($website !== '' && !preg_match('~^https?://~i', $website)) {
@@ -1816,11 +1693,6 @@ function wpds_contact_submit() {
         wp_send_json_error(['message' => 'Укажите корректный адрес сайта.'], 422);
     }
 
-    $fingerprint = wpds_form_fingerprint($form_id, [$phone, $website]);
-    if (get_transient($fingerprint)) {
-        wpds_form_log_block('duplicate', 30, $ip);
-        wp_send_json_success(['message' => 'Заявка отправлена! Мы свяжемся с вами в ближайшее время.']);
-    }
 
     $to = wpds_get_form_notification_recipients(get_option('admin_email'));
 
@@ -1837,15 +1709,14 @@ function wpds_contact_submit() {
 
     $headers = ['Content-Type: text/plain; charset=UTF-8'];
 
-    $sent = wp_mail($to, $subject, $message, $headers);
+    $sent = wpds_form_mail([$phone, $website], $to, $subject, $message, $headers);
 
     if (!$sent) {
         wp_send_json_error(['message' => 'Не удалось отправить заявку. Попробуйте позже.'], 500);
     }
 
-    set_transient($fingerprint, 1, 5 * MINUTE_IN_SECONDS);
 
-    wp_send_json_success(['message' => 'Заявка отправлена! Мы свяжемся с вами в ближайшее время.']);
+    wpds_form_success(['message' => 'Заявка отправлена! Мы свяжемся с вами в ближайшее время.']);
 }
 
 
@@ -2469,7 +2340,7 @@ add_shortcode('ds_bottom_form', function($atts){
                 </div>
 
                 <form class="ContactForm__form ContactForm_form__ZgtPw" method="post" action="#">
-                    <!-- технические поля для ajax (не ломают верстку) -->
+                    <div hidden><input type="text" name="company" tabindex="-1" autocomplete="off"></div>
                     <input type="hidden" name="action" value="ds_bottom_form_send">
                     <input type="hidden" name="nonce" value="<?php echo esc_attr($nonce); ?>">
 
@@ -2517,7 +2388,7 @@ add_shortcode('ds_bottom_form', function($atts){
                         <div class="col-12">
                             <div class="field ContactForm__field ContactForm_field__f3xBQ">
                                 <div class="fieldInput fieldInput--v2 fieldInput--dark">
-                                    <input autocomplete="url" inputmode="url" name="website" placeholder="Кратко о задаче" type="text" value="">
+                                    <input name="task" placeholder="Кратко о задаче" type="text" value="">
                                     <label class="fieldPlaceholder">Кратко о задаче</label>
                                     <fieldset aria-hidden="true" class="fieldOutline">
                                         <legend><span>Кратко о задаче</span></legend>
@@ -2586,10 +2457,7 @@ add_shortcode('ds_bottom_form', function($atts){
 
 
 /**
- * BottomForm: JS (AJAX + reCAPTCHA v3) + PHP handler
- * reCAPTCHA v3 keys:
- * SITE_KEY  = 6LdWgEcsAAAAAGSKvVf_ZHIWBHHf5Q5C8mA2ILiP
- * SECRET    = 6LdWgEcsAAAAAN3WpoewpSsFdQtY7BBTySXs737d
+ * Shared lead submission and BottomForm events.
  */
 
 add_action('wp_enqueue_scripts', function () {
@@ -2603,24 +2471,20 @@ add_action('wp_enqueue_scripts', function () {
     true
   );
 
-  // 2) Пустой хэндл под инлайн JS
-  wp_register_script('ds-bottom-form-js', '', [], '1.1.0', true);
-  wp_enqueue_script('ds-bottom-form-js');
-
-  // 3) Глобальные настройки
-  wp_add_inline_script('ds-bottom-form-js', 'window.DS_BF = ' . wp_json_encode([
-    'ajaxurl'   => admin_url('admin-ajax.php'),
+  wp_enqueue_script('ds-bottom-form-js', get_theme_file_uri('assets/js/lead-forms.js'),
+    ['google-recaptcha-v3'], itb_company_asset_version('assets/js/lead-forms.js'), true);
+  wp_add_inline_script('ds-bottom-form-js', 'window.wpdsLeadConfig = ' . wp_json_encode([
+    'ajaxurl' => admin_url('admin-ajax.php'),
+    'counter' => WPDS_METRIKA_COUNTER_ID,
+    'goal' => apply_filters('wpds_lead_goal', 'wpds_lead_success'),
     'site_key'  => '6LdWgEcsAAAAAGSKvVf_ZHIWBHHf5Q5C8mA2ILiP',
-    'action'    => 'ds_bottom_form',
   ]) . ';', 'before');
-
-  // 4) Основной JS
+  // BottomForm
   wp_add_inline_script('ds-bottom-form-js', <<<JS
 (function(){
   "use strict";
 
   function q(root, sel){ return root ? root.querySelector(sel) : null; }
-  function qa(root, sel){ return root ? Array.prototype.slice.call(root.querySelectorAll(sel)) : []; }
 
   function setMsg(form, text){
     var box = q(form, '.ds-bottom-form-msg');
@@ -2630,29 +2494,6 @@ add_action('wp_enqueue_scripts', function () {
     box.style.opacity = text ? '1' : '';
   }
 
-  function getByPlaceholder(form, ph){
-    var els = qa(form, 'input, textarea');
-    for(var i=0;i<els.length;i++){
-      var p = (els[i].getAttribute('placeholder') || '').trim();
-      if(p === ph) return els[i];
-    }
-    return null;
-  }
-
-  function getRecaptchaToken(){
-    return new Promise(function(resolve, reject){
-      var cfg = window.DS_BF || {};
-      if(!window.grecaptcha || !grecaptcha.ready){
-        reject(new Error('reCAPTCHA не загрузилась (возможен блокировщик/кэш/дефер).'));
-        return;
-      }
-      grecaptcha.ready(function(){
-        grecaptcha.execute(cfg.site_key, { action: cfg.action })
-          .then(resolve)
-          .catch(function(){ reject(new Error('Не удалось получить токен reCAPTCHA.')); });
-      });
-    });
-  }
 
   function isThisBottomForm(form){
     // Фильтр: у формы должны быть hidden action=ds_bottom_form_send и nonce
@@ -2673,16 +2514,8 @@ add_action('wp_enqueue_scripts', function () {
     e.preventDefault();
     setMsg(form, '');
 
-    var phoneEl = q(form, 'input[name="phone"]');
-    var agreeEl = q(form, 'input[name="agree"]');
-    var nonceEl = q(form, 'input[name="nonce"]');
-
-    var websiteEl = getByPlaceholder(form, 'Сайт (если уже есть)');
-    var taskEl    = getByPlaceholder(form, 'Кратко о задаче');
-
-    var phone   = phoneEl ? (phoneEl.value || '').trim() : '';
-    var website = websiteEl ? (websiteEl.value || '').trim() : '';
-    var task    = taskEl ? (taskEl.value || '').trim() : '';
+    var phone = form.elements.phone.value.trim();
+    var agreeEl = form.elements.agree;
 
     if(!agreeEl || !agreeEl.checked){
       setMsg(form, 'Нужно подтвердить согласие.');
@@ -2697,28 +2530,7 @@ add_action('wp_enqueue_scripts', function () {
     var old = btn ? btn.textContent : '';
     if(btn){ btn.disabled = true; btn.textContent = 'Отправляю...'; }
 
-    getRecaptchaToken()
-      .then(function(token){
-        var fd = new FormData();
-        fd.append('action', 'ds_bottom_form_send');
-        fd.append('nonce', nonceEl ? nonceEl.value : '');
-        fd.append('phone', phone);
-        fd.append('website', website);
-        fd.append('task', task);
-
-        // reCAPTCHA token
-        fd.append('g-recaptcha-response', token);
-
-        var ajaxurl = (window.DS_BF && DS_BF.ajaxurl) ? DS_BF.ajaxurl : '/wp-admin/admin-ajax.php';
-
-        return fetch(ajaxurl, {
-          method: 'POST',
-          body: fd,
-          credentials: 'same-origin',
-          headers: { 'X-Requested-With': 'XMLHttpRequest' }
-        });
-      })
-      .then(function(r){ return r.json().catch(function(){ return null; }); })
+    window.wpdsSubmitLead(form, window.wpdsLeadConfig.ajaxurl)
       .then(function(data){
         if(data && data.success){
           setMsg(form, (data.data && data.data.message) ? data.data.message : 'Отправлено!');
@@ -2748,52 +2560,20 @@ JS
 add_action('wp_ajax_ds_bottom_form_send', 'ds_bottom_form_send');
 add_action('wp_ajax_nopriv_ds_bottom_form_send', 'ds_bottom_form_send');
 
-function ds_bottom_form_send(){
-
-  // 1) nonce
-  $nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
-  if (!wp_verify_nonce($nonce, 'ds_bottom_form_nonce')) {
-    wp_send_json_error(['message' => 'Ошибка безопасности (nonce). Обновите страницу.'], 403);
+function wpds_recaptcha_secret() {
+  if (defined('WPDS_RECAPTCHA_SECRET')) {
+    return WPDS_RECAPTCHA_SECRET;
   }
-
-  // 2) reCAPTCHA v3
-  $token = isset($_POST['g-recaptcha-response']) ? sanitize_text_field(wp_unslash($_POST['g-recaptcha-response'])) : '';
-  if ($token === '') {
-    wp_send_json_error(['message' => 'Подтвердите, что вы не робот (reCAPTCHA).'], 400);
-  }
-
   $secret = '6LdWgEcsAAAAAN3WpoewpSsFdQtY7BBTySXs737d';
-  $verify = wp_remote_post('https://www.google.com/recaptcha/api/siteverify', [
-    'timeout' => 8,
-    'body' => [
-      'secret'   => $secret,
-      'response' => $token,
-      'remoteip' => $_SERVER['REMOTE_ADDR'] ?? '',
-    ],
-  ]);
+  return $secret;
+}
 
-  if (is_wp_error($verify)) {
-    wp_send_json_error(['message' => 'Ошибка проверки reCAPTCHA.'], 500);
-  }
-
-  $body = json_decode(wp_remote_retrieve_body($verify), true);
-  $score  = isset($body['score']) ? (float)$body['score'] : 0.0;
-  $action = $body['action'] ?? '';
-
-  // action должен совпадать с JS: ds_bottom_form
-  if (empty($body['success']) || $action !== 'ds_bottom_form' || $score < 0.5) {
-    // если будут ложные срабатывания — опусти порог до 0.3
-    wp_send_json_error(['message' => 'reCAPTCHA не пройдена. Попробуйте ещё раз.'], 400);
-  }
-
+function ds_bottom_form_send(){
+  wpds_form_guard('ds_bottom_form', $_POST);
   // 3) data
   $phone   = isset($_POST['phone']) ? sanitize_text_field(wp_unslash($_POST['phone'])) : '';
   $website = isset($_POST['website']) ? sanitize_text_field(wp_unslash($_POST['website'])) : '';
   $task    = isset($_POST['task']) ? sanitize_text_field(wp_unslash($_POST['task'])) : '';
-
-  if (mb_strlen($phone) < 6) {
-    wp_send_json_error(['message' => 'Укажите корректный номер телефона.'], 422);
-  }
 
   // 4) mail
   $to = wpds_get_form_notification_recipients(get_option('admin_email'));
@@ -2814,12 +2594,12 @@ function ds_bottom_form_send(){
 
   $headers = ['Content-Type: text/plain; charset=UTF-8'];
 
-  $sent = wp_mail($to, $subject, $message, $headers);
+  $sent = wpds_form_mail([$phone, $website, $task], $to, $subject, $message, $headers);
   if (!$sent) {
-    wp_send_json_error(['message' => 'wp_mail не отправил письмо. Проверь SMTP/хостинг.'], 500);
+    wp_send_json_error(['message' => 'Не удалось отправить заявку. Попробуйте позже.'], 500);
   }
 
-  wp_send_json_success(['message' => 'Заявка отправлена! Скоро свяжусь с вами.']);
+  wpds_form_success(['message' => 'Заявка отправлена! Скоро свяжусь с вами.']);
 }
 
 
@@ -2895,15 +2675,10 @@ add_action('wp_ajax_wpds_plugin_request', 'wpds_plugin_request_handle');
 add_action('wp_ajax_nopriv_wpds_plugin_request', 'wpds_plugin_request_handle');
 
 function wpds_plugin_request_handle() {
-	$nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
-	if (!wp_verify_nonce($nonce, 'wpds_plugin_request')) {
-		wp_send_json_error(['message' => 'Страница устарела. Обновите её и попробуйте снова.'], 403);
+	wpds_form_guard('wpds_plugin_request', $_POST);
+	if (!preg_match('/^[1-9][0-9]*$/D', $_POST['product_id'] ?? '')) {
+		wpds_form_reject('product');
 	}
-
-	if (!empty($_POST['company'])) {
-		wp_send_json_success(['message' => 'Спасибо! Заявка отправлена.']);
-	}
-
 	$name         = isset($_POST['name']) ? sanitize_text_field(wp_unslash($_POST['name'])) : '';
 	$contact      = isset($_POST['contact']) ? sanitize_text_field(wp_unslash($_POST['contact'])) : '';
 	$email        = isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '';
@@ -2913,8 +2688,8 @@ function wpds_plugin_request_handle() {
 	$product_name = $product_id ? get_the_title($product_id) : '';
 	$page_url     = $product_id ? get_permalink($product_id) : '';
 
-	if (mb_strlen($contact) < 3 || mb_strlen($contact) > 160 || 'product' !== get_post_type($product_id) || 'publish' !== get_post_status($product_id)) {
-		wp_send_json_error(['message' => 'Укажите контакт для ответа и проверьте, что плагин доступен.'], 422);
+	if ('product' !== get_post_type($product_id) || 'publish' !== get_post_status($product_id)) {
+		wpds_form_reject('product', 'Укажите контакт для ответа и проверьте, что плагин доступен.', 422);
 	}
 
 	if (is_email($contact) && !$email) {
@@ -2935,13 +2710,13 @@ function wpds_plugin_request_handle() {
 	if (is_email($email)) {
 		$headers[] = 'Reply-To: ' . $email;
 	}
-	$sent = wp_mail(wpds_get_form_notification_recipients(get_option('admin_email')), $subject, $message, $headers);
+	$sent = wpds_form_mail([$product_id, $name, $contact, $email, $website, $comment], wpds_get_form_notification_recipients(get_option('admin_email')), $subject, $message, $headers);
 
 	if (!$sent) {
 		wp_send_json_error(['message' => 'Не удалось отправить заявку. Напишите мне в мессенджер или попробуйте позже.'], 500);
 	}
 
-	wp_send_json_success(['message' => 'Спасибо! Заявка отправлена. Скоро свяжусь с вами.']);
+	wpds_form_success(['message' => 'Спасибо! Заявка отправлена. Скоро свяжусь с вами.']);
 }
 
 
@@ -3401,43 +3176,16 @@ add_action('wp_ajax_nopriv_post_cta_submit', 'post_cta_ajax_handler');
 
 function post_cta_ajax_handler() {
 
-    // honeypot
-    if (!empty($_POST['pcf_website'])) {
-        wp_send_json_success(['message' => 'OK']);
-    }
-
-    // nonce
-    if (
-        empty($_POST['post_cta_nonce']) ||
-        !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['post_cta_nonce'])), 'post_cta_ajax_nonce')
-    ) {
-        wp_send_json_error(['message' => 'Обновите страницу и попробуйте отправить заявку ещё раз.']);
-    }
-
+    wpds_form_guard('post_cta_submit', $_POST);
     $name    = sanitize_text_field(wp_unslash($_POST['name'] ?? ''));
     $contact = sanitize_text_field(wp_unslash($_POST['contact'] ?? ''));
     $message = sanitize_textarea_field(wp_unslash($_POST['message'] ?? ''));
 
-    if (mb_strlen($name) > 100 || mb_strlen($contact) < 3 || mb_strlen($contact) > 120 || mb_strlen($message) < 5 || mb_strlen($message) > 3000) {
-        wp_send_json_error(['message' => 'Проверьте контакт и описание задачи.'], 422);
+    if (mb_strlen($contact) > 120 || mb_strlen($message) < 5) {
+        wpds_form_reject('post_fields', 'Проверьте контакт и описание задачи.', 422);
     }
 
-    // антифлуд по IP (60 сек)
-    $ip = '';
-    if (!empty($_SERVER['HTTP_CF_CONNECTING_IP'])) {
-        $ip = sanitize_text_field(wp_unslash($_SERVER['HTTP_CF_CONNECTING_IP']));
-    } elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-        $tmp = sanitize_text_field(wp_unslash($_SERVER['HTTP_X_FORWARDED_FOR']));
-        $ip = trim(explode(',', $tmp)[0]);
-    } elseif (!empty($_SERVER['REMOTE_ADDR'])) {
-        $ip = sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR']));
-    }
-
-    $rate_key = 'pcf_rate_' . md5($ip ?: 'noip');
-    if (get_transient($rate_key)) {
-        wp_send_json_error(['message' => 'Слишком часто. Попробуйте через минуту']);
-    }
-    set_transient($rate_key, 1, 60);
+    $ip = wpds_form_client_ip();
 
     // отправка письма
     $to = wpds_get_form_notification_recipients(get_option('admin_email'));
@@ -3451,13 +3199,13 @@ function post_cta_ajax_handler() {
 
     $headers = ['Content-Type: text/plain; charset=UTF-8'];
 
-    $sent = wp_mail($to, $subject, $body, $headers);
+    $sent = wpds_form_mail([$name, $contact, $message], $to, $subject, $body, $headers);
 
     if (!$sent) {
         wp_send_json_error(['message' => 'Не удалось отправить заявку. Попробуйте позже или напишите в Telegram.']);
     }
 
-    wp_send_json_success(['message' => 'Спасибо! Сообщение отправлено']);
+    wpds_form_success(['message' => 'Спасибо! Сообщение отправлено']);
 }
 
 
@@ -3493,14 +3241,7 @@ add_action('wp_enqueue_scripts', function () {
             showResponse('Отправляем заявку…', 'pending');
             if (button) button.disabled = true;
 
-            const data = new FormData(form);
-
-            fetch(form.getAttribute('action'), {
-                method: 'POST',
-                body: data,
-                credentials: 'same-origin'
-            })
-            .then(res => res.json())
+            window.wpdsSubmitLead(form, form.getAttribute('action'))
             .then(res => {
                 if (res.success) {
                     showResponse(res.data.message, 'success');
@@ -4909,66 +4650,56 @@ function wpds_home_calculator_get_content($post_id = 0) {
 }
 
 function wpds_home_calculator_process_submission($post) {
-	if (empty($post['_wpds_calc_nonce']) || !wp_verify_nonce($post['_wpds_calc_nonce'], 'wpds_home_calculator_submit')) {
-		return ['ok' => false, 'message' => 'Ошибка безопасности. Обновите страницу и попробуйте снова.'];
-	}
-
-	if (!empty($post['company_site'])) {
-		return ['ok' => true, 'message' => 'Заявка отправлена! Я свяжусь с вами и уточню детали проекта.'];
-	}
-
-	$time_token = isset($post['_wpds_calc_time']) ? sanitize_text_field(wp_unslash($post['_wpds_calc_time'])) : '';
-	$token_age = wpds_form_time_token_age($time_token, 'wpds_home_calculator');
-	if (false === $token_age || $token_age < 3) {
-		wpds_form_log_block('home_calculator_time_trap', 100, wpds_form_client_ip());
-		return ['ok' => true, 'message' => 'Заявка отправлена! Я свяжусь с вами и уточню детали проекта.'];
-	}
-
+	wpds_form_guard('wpds_home_calculator', $post);
 	$name = isset($post['calc_name']) ? sanitize_text_field(wp_unslash($post['calc_name'])) : '';
 	$phone = isset($post['calc_phone']) ? sanitize_text_field(wp_unslash($post['calc_phone'])) : '';
 	$task = isset($post['calc_task']) ? sanitize_textarea_field(wp_unslash($post['calc_task'])) : '';
 	$payload_raw = isset($post['calc_payload']) ? wp_unslash($post['calc_payload']) : '';
-	$post_id = isset($post['calc_post_id']) ? absint($post['calc_post_id']) : 0;
+	$post_id = absint($post['calc_post_id'] ?? 0);
+	if (!$post_id || (string) $post_id !== $post['calc_post_id'] || get_post_status($post_id) !== 'publish'
+		|| get_page_template_slug($post_id) !== 'template-front-page.php') {
+		wpds_form_reject('calculator_page');
+	}
 	$calculator_content = wpds_home_calculator_get_content($post_id);
 	$recipient = sanitize_email($calculator_content['email'] ?? '');
 
 	if ($name === '' || mb_strlen($name) < 2) {
-		return ['ok' => false, 'message' => 'Введите имя.'];
-	}
-
-	if ($phone === '' || mb_strlen($phone) < 5) {
-		return ['ok' => false, 'message' => 'Введите номер телефона.'];
+		wpds_form_reject('required_text', 'Введите имя.', 422);
 	}
 
 	if (mb_strlen($task) < 20) {
-		return ['ok' => false, 'message' => 'Расскажите о задаче подробнее — минимум 20 символов.'];
+		wpds_form_reject('required_text', 'Расскажите о задаче подробнее — минимум 20 символов.', 422);
 	}
 
-	if (empty($post['calc_agree'])) {
-		return ['ok' => false, 'message' => 'Нужно дать согласие на обработку данных.'];
-	}
-
-	$payload = json_decode($payload_raw, true);
-	if (!is_array($payload)) {
-		$payload = [];
-	}
-
-	$service_title = isset($payload['serviceTitle']) ? sanitize_text_field($payload['serviceTitle']) : 'Не выбран';
-	$base_price = wpds_home_calculator_normalize_price($payload['basePrice'] ?? 0);
-	$total = wpds_home_calculator_normalize_price($payload['total'] ?? $base_price);
-	$options = [];
-
-	if (!empty($payload['options']) && is_array($payload['options'])) {
-		foreach ($payload['options'] as $option) {
-			$option_title = isset($option['title']) ? sanitize_text_field($option['title']) : '';
-			if ($option_title === '') {
-				continue;
-			}
-			$options[] = [
-				'title' => $option_title,
-				'price' => wpds_home_calculator_normalize_price($option['price'] ?? 0),
-			];
+	// Trust only services and prices configured on the calculator page.
+	$payload = json_decode($payload_raw, true, 8);
+	$service = null;
+	foreach ($calculator_content['services'] as $candidate) {
+		if ($candidate['key'] === ($payload['serviceKey'] ?? null)) {
+			$service = $candidate;
+			break;
 		}
+	}
+	if (!$service || !is_array($payload['options'] ?? null) || count($payload['options']) > count($service['options'])) {
+		wpds_form_reject('calculator_service');
+	}
+	$service_title = $service['title'];
+	$base_price = $service['base_price'];
+	$total = $base_price;
+	$options = [];
+	$available = $service['options'];
+	foreach ($payload['options'] as $option) {
+		$index = array_search($option, $available, true);
+		if ($index === false) {
+			wpds_form_reject('calculator_option');
+		}
+		$options[] = $available[$index];
+		$total += $available[$index]['price'];
+		unset($available[$index]);
+	}
+	if (($payload['serviceTitle'] ?? null) !== $service_title || ($payload['basePrice'] ?? null) != $base_price
+		|| ($payload['total'] ?? null) != $total || !is_numeric($payload['total'] ?? null) || !is_numeric($payload['basePrice'] ?? null)) {
+		wpds_form_reject('calculator_price', 'Стоимость изменилась. Обновите страницу и повторите расчёт.');
 	}
 
 	$primary_recipient = is_email($recipient) ? $recipient : get_option('admin_email');
@@ -4996,7 +4727,7 @@ function wpds_home_calculator_process_submission($post) {
 	$message .= "Страница: " . ($referer ?: '—') . "\n";
 	$message .= "Дата: " . current_time('Y-m-d H:i:s') . "\n";
 
-	$sent = wp_mail($to, $subject, $message, ['Content-Type: text/plain; charset=UTF-8']);
+	$sent = wpds_form_mail([$name, $phone, $task, $service_title, wp_json_encode($options)], $to, $subject, $message, ['Content-Type: text/plain; charset=UTF-8']);
 
 	if (!$sent) {
 		return ['ok' => false, 'message' => 'Не удалось отправить заявку. Напишите мне в мессенджер или попробуйте позже.'];
@@ -5030,7 +4761,7 @@ function wpds_home_calculator_ajax_handle() {
 	$result = wpds_home_calculator_process_submission($_POST);
 
 	if ($result['ok']) {
-		wp_send_json_success(['message' => $result['message']]);
+		wpds_form_success(['message' => $result['message']]);
 	}
 
 	wp_send_json_error(['message' => $result['message']], 400);

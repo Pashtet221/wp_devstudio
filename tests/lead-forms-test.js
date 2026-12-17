@@ -1,0 +1,53 @@
+// Run with node --test tests/lead-forms-test.js. No network or browser globals required.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const fs = require('node:fs');
+const source = fs.readFileSync(require.resolve('../assets/js/lead-forms.js'), 'utf8');
+
+function fixture() {
+	const goals = [], requests = [], actions = [];
+	const window = {
+		wpdsLeadConfig: { goal: 'wpds_lead_success', counter: 1, site_key: 'fixture' },
+		grecaptcha: {
+			ready: callback => callback(),
+			execute: (_, { action }) => 'token-' + actions.push(action)
+		},
+		ym: (...args) => goals.push(args)
+	};
+	const form = new Map([['action', 'smart_contact_form_submit']]);
+	async function fetch(_, { body }) {
+		requests.push(body.get('g-recaptcha-response'));
+		return { ok: true, json: () => window.reply };
+	}
+	vm.runInNewContext(source, { window, fetch, FormData: Map, setTimeout, clearTimeout });
+	return { window, actions, goals, requests, send: () => window.wpdsSubmitLead(form, '/ajax') };
+}
+
+test('fresh token on every attempt, one conversion per successful receipt', async () => {
+	const { window, actions, goals, requests, send } = fixture();
+	window.reply = { success: false, data: { message: 'Rejected' } };
+	await send();
+	window.reply = { success: true, data: {} };
+	await assert.rejects(send());
+	assert.equal(goals.length, 0);
+	window.reply.data.lead_id = 'one';
+	await send();
+	await send();
+	assert.equal(goals.length, 1);
+	assert.deepEqual(goals[0].slice(0, 3), [1, 'reachGoal', 'wpds_lead_success']);
+	assert.deepEqual(requests, ['token-1', 'token-2', 'token-3', 'token-4']);
+	assert.deepEqual(actions, Array(4).fill('smart_contact_form'));
+});
+
+test('missing Google API and double click cannot generate extra submissions', async () => {
+	const { window, goals, requests, send } = fixture();
+	window.reply = { success: true, data: { lead_id: 'two' } };
+	const first = send();
+	await assert.rejects(send());
+	await first;
+	delete window.grecaptcha;
+	await assert.rejects(send());
+	assert.equal(requests.length, 1);
+	assert.equal(goals.length, 1);
+});

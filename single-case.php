@@ -1145,8 +1145,7 @@ if (!function_exists('wpds_case_terms')) {
 			notice.textContent = 'Отправляем заявку…';
 			submit.disabled = true;
 
-			fetch(form.dataset.ajaxUrl, { method: 'POST', body: new FormData(form), credentials: 'same-origin' })
-				.then(function (response) { return response.json(); })
+			window.wpdsSubmitLead(form, form.dataset.ajaxUrl)
 				.then(function (data) {
 					if (!data.success) throw new Error(data.data && data.data.message ? data.data.message : 'Не удалось отправить заявку.');
 					notice.textContent = data.data.message;

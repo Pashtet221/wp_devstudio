@@ -1,0 +1,144 @@
+<?php
+// CLI integration of the theme handlers with isolated WordPress, Google and mail doubles.
+if (PHP_SAPI !== 'cli') exit;
+const ABSPATH = '/tmp/';
+const HOUR_IN_SECONDS = 3600;
+const DOING_AJAX = true;
+const WPDS_RECAPTCHA_SECRET = 'fixture';
+class Walker_Nav_Menu {}
+function add_action($name, $call) { $GLOBALS['hooks'][$name] = $call; }
+function add_shortcode($name, $call) { $GLOBALS["shortcodes"][$name] = $call; }
+function add_filter() {}
+function remove_action() {}
+function remove_filter() {}
+function get_stylesheet_directory() { return dirname(__DIR__); }
+function wp_salt($name) { return $name; }
+function wp_unslash($value) { return $value; }
+function apply_filters($name, $value) { return $value; }
+function wp_verify_nonce($value, $action) { return $value === $action; }
+function wp_json_encode($value) { return json_encode($value); }
+function wp_doing_ajax() { return $GLOBALS['ajax']; }
+function get_transient($key) { return $GLOBALS['cache'][$key] ?? false; }
+function set_transient($key, $value, $ttl) { $GLOBALS['cache'][$key] = $value; return true; }
+function delete_transient($key) { unset($GLOBALS['cache'][$key]); }
+$wpdb = new class {
+	function prepare($sql, $key) { return $sql; }
+	function get_var($sql) { return 1; }
+};
+function wp_remote_post($url, $args) {
+	if (!$args['body']['response'] || $args['body']['secret'] !== 'fixture') throw new Exception('bad verification request');
+	return $GLOBALS['google'];
+}
+function is_wp_error($r) { return $r === false; }
+function wp_remote_retrieve_response_code($r) { return $r['status'] ?? 200; }
+function wp_remote_retrieve_body($r) { return json_encode($r); }
+function wp_parse_url($url, $part) { return parse_url($url, $part); }
+function home_url() { return 'https://wpdevstudio.ru'; }
+function is_email($s) { return filter_var($s, FILTER_VALIDATE_EMAIL); }
+function sanitize_email($s) { return trim($s); }
+function sanitize_text_field($s) { return trim(strip_tags($s)); }
+function sanitize_textarea_field($s) { return sanitize_text_field($s); }
+function sanitize_key($s) { return $s; }
+function get_option() { return 'test@example.org'; }
+function get_bloginfo() { return 'Test'; }
+function wp_specialchars_decode($s) { return $s; }
+function wp_get_referer() { return ''; }
+function current_time() { return 'now'; }
+function absint($n) { return abs((int)$n); }
+function get_post_type() { return 'product'; }
+function get_post_status() { return 'publish'; }
+function get_page_template_slug() { return 'template-front-page.php'; }
+function get_permalink() { return home_url(); }
+function get_the_title() { return 'Product'; }
+function number_format_i18n($n) { return (string)$n; }
+function esc_html($s) { return $s; }
+function wp_mail(...$args) { $GLOBALS['calls']++; return $GLOBALS['deliver']; }
+function wp_generate_uuid4() { return 'id'; }
+class Reply extends Exception {}
+function wp_send_json_success($data) { throw new Reply(isset($data['lead_id']) ? 'accepted' : 'missing receipt'); }
+function wp_send_json_error($data, $status=400) { throw new Reply((string)$status); }
+function wp_die($message, $title, $args) { throw new Reply((string)$args['response']); }
+require dirname(__DIR__) . '/functions.php';
+
+function signed_age($action) {
+	$t = time()-5;
+	return $t.'.'.hash_hmac('sha256', $action.'|'.$t, wp_salt('nonce'));
+}
+function attempt($action, $fields, $expected, $overrides=[], $ip=null, $is_ajax=true) {
+	global $hooks, $google, $calls, $ajax;
+	static $n = 0;
+	$n++;
+	$ajax = $is_ajax;
+	$_SERVER['REQUEST_METHOD'] = 'POST';
+	$_SERVER['REMOTE_ADDR'] = $ip ?: '192.0.2.'.$n;
+	$_POST = $fields + ['action'=>$action, 'g-recaptcha-response'=>'token'.$n];
+	$google = $overrides === false ? false : $overrides + [
+		'success'=>true, 'score'=>0.7, 'action'=>str_replace(['smart_contact_form_submit','ds_bottom_form_send','wpds_contact_submit','wpds_home_calculator_submit'],
+			['smart_contact_form','ds_bottom_form','wpds_contact','wpds_home_calculator'], $action),
+		'hostname'=>'wpdevstudio.ru', 'challenge_ts'=>gmdate('c')
+	];
+	$before = $calls;
+	try {
+		$hooks[($ajax ? 'wp_ajax_nopriv_' : 'admin_post_nopriv_').$action]();
+		throw new Exception('No response');
+	} catch (Reply $reply) {
+		if ($reply->getMessage() !== $expected || $calls-$before !== (int)in_array($expected, ['accepted','500'], true)) {
+			throw new Exception("Test $n $action expected $expected got ".$reply->getMessage());
+		}
+	}
+	return $n;
+}
+$deliver = true;
+$calls = 0;
+$phone = ['phone'=>'+7 (999) 111-22-33', 'agree'=>'1', 'company'=>''];
+$bottom = 'ds_bottom_form_send';
+$b = ['nonce'=>'ds_bottom_form_nonce'] + $phone;
+$task = 'Разработать проект на WordPress';
+$service = wpds_home_calculator_default_services()[0];
+$payload = ['serviceKey'=>$service['key'], 'serviceTitle'=>$service['title'], 'options'=>[],
+	'basePrice'=>$service['base_price'], 'total'=>$service['base_price']];
+$forms = [
+	$bottom => $b,
+	'wpds_contact_submit'=> $phone + ['_wpds_nonce'=>'wpds_contact_submit','_wpds_time'=>signed_age('wpds_contact')],
+	'post_cta_submit'=> ['post_cta_nonce'=>'post_cta_ajax_nonce','pcf_website'=>'','message'=>$task,'contact'=>'@tester'],
+	'wpds_plugin_request'=> ['nonce'=>'wpds_plugin_request','company'=>'','contact'=>'user@example.org','product_id'=>'1'],
+	'smart_contact_form_submit'=> ['_scf_nonce'=>'smart_contact_form_submit','_scf_time'=>signed_age('smart_contact_form'),
+		'name'=>'Иван','task'=>$task,'agree'=>'1','contact_type'=>'email','contact'=>'user@example.org','website'=>''],
+	'wpds_home_calculator_submit'=> ['_wpds_calc_nonce'=>'wpds_home_calculator_submit','_wpds_calc_time'=>signed_age('wpds_home_calculator'),
+		'company_site'=>'','calc_post_id'=>'1','calc_agree'=>'1','calc_name'=>'Иван','calc_phone'=>$phone['phone'],'calc_task'=>$task,'calc_payload'=>json_encode($payload)],
+];
+foreach ($forms as $action=>$fields) {
+	attempt($action, $fields, 'accepted');
+	$fields['g-recaptcha-response'] = '';
+	attempt($action, $fields, '400');
+	if (isset($hooks['admin_post_nopriv_'.$action])) attempt($action, $fields, '400', [], null, false);
+}
+foreach ([['success'=>false],['score'=>0.69],['score'=>'1'],['hostname'=>'other.example'],['action'=>'other'],['challenge_ts'=>gmdate('c',time()-125)]] as $bad) {
+	attempt($bottom, $b, '400', $bad);
+}
+attempt($bottom, $b, '503', false);
+attempt($bottom, $b, '503', ['status'=>503]);
+attempt($bottom, ['company'=>'bot']+$b, '400');
+attempt($bottom, ['phone'=>[]]+$b, '400');
+attempt($bottom, ['phone'=>'......']+$b, '422');
+attempt($bottom, ['agree'=>'0']+$b, '422');
+attempt($bottom, ['g-recaptcha-response'=>'token1','task'=>'different']+$b, '400');
+attempt($bottom, $b, '409');
+attempt($bottom, ['nonce'=>'wrong']+$b, '400');
+attempt($bottom, ['website'=>'ftp://example.org']+$b, '422');
+$calc = 'wpds_home_calculator_submit';
+attempt($calc, ['calc_payload'=>'{}']+$forms[$calc], '400');
+$payload['total']++;
+attempt($calc, ['calc_payload'=>json_encode($payload)]+$forms[$calc], '400');
+$smart = 'smart_contact_form_submit';
+attempt($smart, ['_scf_time'=>'']+$forms[$smart], '400');
+attempt($smart, ['contact'=>'not-email']+$forms[$smart], '422');
+attempt($smart, ['contact_type'=>'phone','contact'=>$phone['phone']]+$forms[$smart], 'accepted');
+$deliver = false;
+attempt($bottom, ['task'=>'retry']+$b, '500');
+$deliver = true;
+attempt($bottom, ['task'=>'retry']+$b, 'accepted');
+foreach (array_slice($forms,0,4,true) as $action=>$fields) {
+	$n = attempt($action, ['g-recaptcha-response'=>'']+$fields, $action==='wpds_plugin_request'?'429':'400', [], '203.0.113.1');
+}
+echo "PASS $n handler requests\n";
