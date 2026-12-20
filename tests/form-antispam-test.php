@@ -22,7 +22,14 @@ function get_transient($key) { return $GLOBALS['cache'][$key] ?? false; }
 function set_transient($key, $value, $ttl) { $GLOBALS['cache'][$key] = $value; return true; }
 function delete_transient($key) { unset($GLOBALS['cache'][$key]); }
 $wpdb = new class {
-	function prepare($sql, $key) { return $sql; }
+	public $prefix = 'test_';
+	public $writes = [];
+	function suppress_errors($flag=true) { return false; }
+	function prepare($sql, ...$args) {
+		if (str_starts_with($sql, 'INSERT')) $this->writes[] = $args;
+		return $sql;
+	}
+	function query($sql) { return 1; }
 	function get_var($sql) { return 1; }
 };
 function wp_remote_post($url, $args) {
@@ -39,7 +46,7 @@ function sanitize_email($s) { return trim($s); }
 function sanitize_text_field($s) { return trim(strip_tags($s)); }
 function sanitize_textarea_field($s) { return sanitize_text_field($s); }
 function sanitize_key($s) { return $s; }
-function get_option() { return 'test@example.org'; }
+function get_option($key) { if ($key === 'wpds_lead_schema') return '1'; return 'test@example.org'; }
 function get_bloginfo() { return 'Test'; }
 function wp_specialchars_decode($s) { return $s; }
 function wp_get_referer() { return ''; }
@@ -55,7 +62,13 @@ function esc_html($s) { return $s; }
 function wp_mail(...$args) { $GLOBALS['calls']++; return $GLOBALS['deliver']; }
 function wp_generate_uuid4() { return 'id'; }
 class Reply extends Exception {}
-function wp_send_json_success($data) { throw new Reply(isset($data['lead_id']) ? 'accepted' : 'missing receipt'); }
+function wp_create_nonce($action) { return $action; }
+function nocache_headers() {}
+function wp_send_json_success($data) {
+	$GLOBALS['response_data'] = $data;
+	if (isset($data['fields'])) throw new Reply('prepared');
+	if (isset($data['saved'])) throw new Reply('saved');
+ throw new Reply(isset($data['lead_id']) ? 'accepted' : 'missing receipt'); }
 function wp_send_json_error($data, $status=400) { throw new Reply((string)$status); }
 function wp_die($message, $title, $args) { throw new Reply((string)$args['response']); }
 require dirname(__DIR__) . '/functions.php';
@@ -141,4 +154,40 @@ attempt($bottom, ['task'=>'retry']+$b, 'accepted');
 foreach (array_slice($forms,0,4,true) as $action=>$fields) {
 	$n = attempt($action, ['g-recaptcha-response'=>'']+$fields, $action==='wpds_plugin_request'?'429':'400', [], '203.0.113.1');
 }
+$states = array_column($wpdb->writes, 5);
+foreach (['sent', 'mail_error', 'rejected', 'checking'] as $state) {
+	if (!in_array($state, $states, true)) throw new Exception("Missing state $state");
+}
+if (count(array_keys($states, 'sent', true)) !== $calls-1) throw new Exception('Unexpected mail status');
 echo "PASS $n handler requests\n";
+
+function inbox_request($fields, $expected) {
+	global $hooks, $ajax;
+	$ajax = true;
+	$_POST = $fields;
+	try {
+		$hooks['wp_ajax_nopriv_' . $fields['action']]();
+		throw new Exception('No inbox response');
+	} catch (Reply $reply) {
+		if ($reply->getMessage() !== $expected) throw $reply;
+	}
+}
+$before = $calls;
+$_SERVER['REMOTE_ADDR'] = '192.0.2.201';
+$draft = [
+	'action'=>'wpds_lead_save', 'lead_form'=>'smart_contact_form', 'lead_key'=>str_repeat('f',64),
+	'lead_revision'=>'1', 'lead_path'=>'/services/example/?etext=redacted#form',
+	'_scf_nonce'=>$smart, 'scf_extra'=>'', 'name'=>'Иван', 'agree'=>'1', 'contact'=>'user@example.org',
+	'g-recaptcha-response'=>'do-not-store',
+];
+inbox_request(['agree'=>'0']+$draft, '403');
+inbox_request(['scf_extra'=>'bot']+$draft, '403');
+inbox_request(['_scf_nonce'=>'expired']+$draft, '403');
+inbox_request($draft, 'saved');
+$row = end($wpdb->writes);
+if ($row[3] !== '/services/example/' || $row[5] !== 'draft' || $calls !== $before
+	|| array_keys(json_decode($row[4], true)) !== ['name','contact']) throw new Exception('Invalid draft');
+inbox_request(['action'=>'wpds_lead_prepare', '_scf_time'=>'expired']+$draft, 'prepared');
+if (wpds_form_time_token_age($response_data['fields']['_scf_time'], 'smart_contact_form') === false
+	|| $response_data['delay'] !== 3) throw new Exception('Invalid clock refresh');
+echo "PASS consent, draft, source, field isolation, cached form refresh\n";

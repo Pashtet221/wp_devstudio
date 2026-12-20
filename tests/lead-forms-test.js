@@ -51,3 +51,47 @@ test('missing Google API and double click cannot generate extra submissions', as
 	assert.equal(requests.length, 1);
 	assert.equal(goals.length, 1);
 });
+
+test('draft uses the refreshed nonce, precedes Google and shares the final key without counting a goal', async () => {
+	const events = [];
+	const consent = { name: 'agree', checked: true, closest: () => ({ after() {} }) };
+	const form = new Map([['action', 'smart_contact_form_submit'], ['name', 'Тест'], ['agree', '1'], ['_scf_nonce', 'stale']]);
+	form.elements = { namedItem: name => name === 'agree' ? consent : { value: form.get(name) } };
+	const window = {
+		wpdsLeadConfig: { goal: 'lead', counter: 1, site_key: 'fixture', ajaxurl: '/ajax', inbox: true },
+		location: { pathname: '/services/opencart/' },
+		crypto: require('node:crypto').webcrypto,
+		grecaptcha: {
+			ready: callback => callback(),
+			execute: () => { events.push('captcha'); return 'new-token'; }
+		},
+		ym: () => events.push('goal')
+	};
+	const document = {
+		forms: [],
+		createElement: () => ({ style: {}, setAttribute() {}, remove() {} })
+	};
+	let key;
+	const fetch = async (_, { body }) => {
+		const action = body.get('action');
+		events.push(action);
+		const success = data => ({ok:true, json:async () => ({success:true,data})});
+		if (action === 'wpds_lead_prepare') {
+			assert.equal(body.has('name'), false);
+			return success({fields:{_scf_nonce:'fresh'},delay:0});
+		}
+		assert.equal(body.get('_scf_nonce'), 'fresh');
+		assert.equal(body.get('lead_path'), '/services/opencart/');
+		if (action === 'wpds_lead_save') {
+			key = body.get('lead_key');
+			assert.equal(body.has('g-recaptcha-response'), false);
+			return success({saved:true});
+		}
+		assert.match(key, /^[a-f0-9]{64}$/);
+		assert.equal(body.get('lead_key'), key);
+		return success({lead_id:'receipt'});
+	};
+	vm.runInNewContext(source, { window, document, fetch, FormData:Map, setTimeout, clearTimeout, AbortController });
+	await window.wpdsSubmitLead(form, '/ajax');
+	assert.deepEqual(events, ['wpds_lead_prepare','wpds_lead_save','captcha','smart_contact_form_submit','goal']);
+});

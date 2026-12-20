@@ -326,7 +326,7 @@ if (!function_exists('wpds_case_terms')) {
 				<input type="hidden" name="_scf_time" value="<?php echo esc_attr(wpds_form_time_token('smart_contact_form')); ?>">
 				<input type="hidden" name="contact_type" value="phone">
 				<input type="hidden" name="task" value="<?php echo esc_attr(sprintf('Заявка со страницы кейса «%s»', get_the_title($post_id))); ?>">
-				<input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="wpds-case-cta__hp">
+				<input type="text" name="scf_extra" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="wpds-case-cta__hp">
 
 				<label class="wpds-case-cta__field">
 					<span class="wpds-case-cta__label">Ваше имя</span>

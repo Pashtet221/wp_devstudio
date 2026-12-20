@@ -353,6 +353,7 @@ function wpds_get_form_notification_recipients($primary = '') {
 }
 
 require_once get_stylesheet_directory() . '/includes/form-antispam.php';
+require_once get_stylesheet_directory() . '/includes/lead-inbox.php';
 
 /* ===========================
  * 0) ОБЩАЯ ЛОГИКА: валидация + отправка письма
@@ -380,7 +381,7 @@ function scf_process_submission($post) {
     if ($site_url !== '') {
         $site_url = esc_url_raw($site_url, ['http', 'https']);
         if (!$site_url || !wp_parse_url($site_url, PHP_URL_HOST)) {
-            return ['ok' => false, 'message' => 'Укажите ссылку на сайт с http:// или https://.'];
+            wpds_form_reject('url', 'Укажите ссылку на сайт с http:// или https://.', 422);
         }
     }
 
@@ -769,6 +770,7 @@ add_shortcode('smart_contact_form', function ($atts) {
       var btn = e.target.closest('button[data-type]');
       if (!btn) return;
       setType(btn.getAttribute('data-type'));
+      hiddenType.dispatchEvent(new Event('change', { bubbles: true }));
       field.classList.remove('contactField--open');
       typeBtn.setAttribute('aria-expanded', 'false');
     });
@@ -851,7 +853,7 @@ add_shortcode('smart_contact_form', function ($atts) {
         <input type="hidden" name="_scf_time" value="<?php echo esc_attr(wpds_form_time_token('smart_contact_form')); ?>">
 
         <!-- honeypot -->
-        <input type="text" name="website" value="" tabindex="-1" autocomplete="off"
+        <input type="text" name="scf_extra" value="" tabindex="-1" autocomplete="off"
                style="position:absolute;left:-9999px;opacity:0;height:0;width:0;">
 
         <div class="field TariffsWithForm_formField__w5Pz5">
@@ -1690,7 +1692,7 @@ function wpds_contact_submit() {
         $website = 'https://' . $website;
     }
     if ($website !== '' && (!filter_var($website, FILTER_VALIDATE_URL) || mb_strlen($website) > 2048)) {
-        wp_send_json_error(['message' => 'Укажите корректный адрес сайта.'], 422);
+        wpds_form_reject('url', 'Укажите корректный адрес сайта.', 422);
     }
 
 
@@ -2476,6 +2478,7 @@ add_action('wp_enqueue_scripts', function () {
   wp_add_inline_script('ds-bottom-form-js', 'window.wpdsLeadConfig = ' . wp_json_encode([
     'ajaxurl' => admin_url('admin-ajax.php'),
     'counter' => WPDS_METRIKA_COUNTER_ID,
+    'inbox' => true,
     'goal' => apply_filters('wpds_lead_goal', 'wpds_lead_success'),
     'site_key'  => '6LdWgEcsAAAAAGSKvVf_ZHIWBHHf5Q5C8mA2ILiP',
   ]) . ';', 'before');
