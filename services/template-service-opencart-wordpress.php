@@ -104,7 +104,7 @@ get_header();
 <main class="wpds-migration">
 	<section class="wpds-migration__hero" aria-labelledby="opencart-title">
 		<div class="wpds-migration__wrap">
-			<h1 id="opencart-title"><?php the_title(); ?></h1>
+			<h1 id="opencart-title"><?php wpds_service_heading('Перенос', ' с OpenCart на ', 'WooCommerce'); ?></h1>
 			<p><?php echo esc_html($intro); ?></p>
 			<p><strong><?php echo esc_html($price_label); ?> · ориентир 2–4 недели</strong></p>
 			<a class="wpds-migration__button" href="#opencart-request">Рассчитать стоимость и сроки</a>

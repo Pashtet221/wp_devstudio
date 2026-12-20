@@ -31,7 +31,7 @@ $faq = [
 		<div class="transfer-service__container transfer-service__hero-grid">
 			<div>
 				<p class="transfer-service__eyebrow">WordPress + WooCommerce</p>
-				<h1>Перенос готовой HTML-вёрстки на WordPress и WooCommerce</h1>
+				<h1>Перенос<span class="wpds-heading-detail"> готовой</span> HTML-вёрстки на WordPress<span class="wpds-heading-detail"> и WooCommerce</span></h1>
 				<p class="transfer-service__lead">Вёрстка уже готова? Превращу её в полноценный интернет-магазин: сохраню дизайн и адаптив, разработаю кастомную тему и подключу каталог, корзину, оформление заказа, оплату и доставку.</p>
 				<div class="transfer-service__actions">
 					<a class="transfer-service__button transfer-service__button--primary" href="#transfer-estimate">Получить оценку <span aria-hidden="true">→</span></a>

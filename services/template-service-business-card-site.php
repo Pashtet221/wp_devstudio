@@ -22,7 +22,7 @@ get_header();
 			<div class="gl-service-hero__grid">
 				<div class="gl-service-hero__main">
 					<div class="gl-service-pill">Сайты на WordPress</div>
-					<h1 class="gl-service-title"><?php the_title(); ?></h1>
+					<h1 class="gl-service-title"><?php wpds_service_heading('Разработка сайта-визитки'); ?></h1>
 					<p class="gl-service-subtitle">
 						Создание сайта-визитки на WordPress для бизнеса, услуг, личного бренда или компании.
 						Делаю аккуратные и современные сайты, которые помогают представить компанию, показать преимущества,

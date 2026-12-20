@@ -59,7 +59,7 @@ $woodmart_url = $woodmart && $woodmart->post_status === 'publish' ? get_permalin
     <nav class="ws-breadcrumbs" aria-label="Хлебные крошки"><a href="<?php echo esc_url(home_url('/')); ?>">Главная</a><span aria-hidden="true">/</span><a href="<?php echo esc_url(home_url('/services/')); ?>">Услуги</a><span aria-hidden="true">/</span><span aria-current="page">Разработка интернет-магазина</span></nav>
     <div class="ws-hero-grid"><div>
         <p class="ws-kicker">WordPress · WooCommerce</p>
-        <h1 id="shop-title">Разработка интернет-магазинов на WordPress и WooCommerce</h1>
+        <h1 id="shop-title">Разработка интернет-магазинов на WordPress<span class="wpds-heading-detail"> и WooCommerce</span></h1>
         <p class="ws-lead">Создаём магазины с удобным каталогом, понятными карточками товаров и оформлением заказа. Подключаем оплату, доставку и необходимые интеграции, настраиваем управление товарами и заказами.</p>
         <p class="ws-price">от 120 000 ₽</p>
         <p class="ws-price-note">Точная стоимость зависит от дизайна, состава страниц, каталога и интеграций. Объём работ и смета согласуются до начала разработки.</p>

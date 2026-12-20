@@ -476,7 +476,7 @@ get_header();
 			<div class="gl-service-hero__grid">
 				<div class="gl-service-hero__main">
 					<div class="gl-service-pill">Поддержка WordPress</div>
-					<h1 class="gl-service-title"><?php the_title(); ?></h1>
+					<h1 class="gl-service-title"><?php wpds_service_heading('Техническая поддержка сайта на WordPress'); ?></h1>
 					<p class="gl-service-subtitle">
 						Техническая поддержка сайта на WordPress и WooCommerce: исправление ошибок, обновления,
 						контроль работоспособности, резервные копии, доработки и помощь по текущим задачам.

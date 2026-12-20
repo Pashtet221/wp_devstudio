@@ -89,7 +89,7 @@ require __DIR__ . '/service-page-styles.php';
 			<div class="gl-service-hero__grid">
 				<div class="gl-service-hero__main">
 					<div class="gl-service-pill">Лендинги на WordPress</div>
-					<h1 class="gl-service-title"><?php the_title(); ?></h1>
+					<h1 class="gl-service-title"><?php wpds_service_heading('Разработка', ' лендингов на WordPress'); ?></h1>
 					<p class="gl-service-subtitle">Создаю быстрые одностраничные сайты для Яндекс Директа и SEO. Продумываю путь от первого экрана до заявки на смартфоне и компьютере. Пишу лёгкую тему WordPress без Elementor и готовых шаблонов.</p>
 					<ul class="gl-service-points">
 						<li>Цель по скорости — загрузка менее чем за секунду</li>

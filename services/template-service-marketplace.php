@@ -476,7 +476,7 @@ get_header();
 			<div class="gl-service-hero__grid">
 				<div class="gl-service-hero__main">
 					<div class="gl-service-pill">Маркетплейсы и платформы</div>
-					<h1 class="gl-service-title"><?php the_title(); ?></h1>
+					<h1 class="gl-service-title"><?php wpds_service_heading('Создание маркетплейса на WordPress'); ?></h1>
 					<p class="gl-service-subtitle">
 						Разработка маркетплейса на WordPress под ваш сценарий работы: объявления, товары, заказы,
 						отклики, роли пользователей, личные кабинеты, оплата, баланс и кастомная логика платформы.

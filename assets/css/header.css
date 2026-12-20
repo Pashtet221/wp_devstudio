@@ -54,3 +54,64 @@
 	.wpds-header__services-toggle,
 	.wpds-header__main-inner > .wpds-header__cta { flex-shrink: 0; }
 }
+
+/* The H1 immediately below the trail already names the current service. */
+@media (max-width: 767px) {
+	body.single-service .wpds-breadcrumbs li:last-child,
+	body.single-service :is(.wi-breadcrumbs, .ws-breadcrumbs, .redesign__crumbs) > span:nth-last-child(-n+2),
+	body.single-service .gl-landing .gl-service-pill,
+	body.single-service main h1 .wpds-heading-detail {
+		display: none;
+	}
+
+	body.single-service .wpds-breadcrumbs ol {
+		padding-block: 0;
+		align-items: center;
+	}
+
+	body.single-service .wpds-breadcrumbs a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+
+	body.single-service :is(.wi-breadcrumbs, .ws-breadcrumbs, .redesign__crumbs) {
+		align-items: center;
+		margin-bottom: 20px;
+		padding-block: 0;
+		min-height: 44px;
+	}
+
+	body.single-service main[class] h1 {
+		font-size: clamp(23px, 6.7vw, 32px);
+		line-height: 1.13;
+		letter-spacing: -0.025em;
+		text-wrap: balance;
+		overflow-wrap: anywhere;
+		margin-bottom: 14px;
+	}
+
+	body.single-service .gl-service-hero,
+	body.single-service .wpds-service-lite,
+	body.single-service .wpds-migration__hero {
+		padding-top: 20px;
+	}
+
+	body.single-service .gl-service-hero__main,
+	body.single-service .wpds-service-lite__hero {
+		padding: clamp(16px, 5vw, 24px);
+		border-radius: 22px;
+	}
+
+	body.single-service .gl-service-pill {
+		font-size: 11px;
+		min-height: 28px;
+		margin-bottom: 12px;
+	}
+
+	body.single-service .gl-service-subtitle,
+	body.single-service .wpds-service-lite__lead {
+		font-size: 16px;
+		line-height: 1.5;
+	}
+}

@@ -465,7 +465,7 @@ get_header();
 			<div class="gl-service-hero__grid">
 				<div class="gl-service-hero__main">
 					<div class="gl-service-pill">Миграция на WooCommerce</div>
-					<h1 class="gl-service-title"><?php the_title(); ?></h1>
+					<h1 class="gl-service-title"><?php wpds_service_heading('Перенос', ' с Joomla на ', 'WooCommerce'); ?></h1>
 
 					<p class="gl-service-subtitle">
 						Перенос интернет-магазина с Joomla на WordPress и WooCommerce с сохранением структуры,

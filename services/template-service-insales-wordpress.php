@@ -69,7 +69,7 @@ get_header();
 <main class="wpds-migration">
 	<section class="wpds-migration__hero" aria-labelledby="insales-title">
 		<div class="wpds-migration__wrap">
-			<h1 id="insales-title">Перенос интернет-магазина с InSales на WordPress и WooCommerce</h1>
+			<h1 id="insales-title">Перенос<span class="wpds-heading-detail"> интернет-магазина</span> с InSales на<span class="wpds-heading-detail"> WordPress и</span> WooCommerce</h1>
 			<p>Перенесём каталог, клиентов и историю заказов, сохраним важные ссылки и проверим оформление заказа до запуска. Магазин будет работать на вашем хостинге, с доступом к коду и возможностью развивать его под ваши процессы.</p>
 			<a class="wpds-migration__button" href="#insales-request">Рассчитать стоимость и сроки переезда</a>
 		</div>

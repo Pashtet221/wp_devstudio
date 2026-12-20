@@ -465,7 +465,7 @@ get_header();
 			<div class="gl-service-hero__grid">
 				<div class="gl-service-hero__main">
 					<div class="gl-service-pill">Миграция Tilda → WordPress</div>
-					<h1 class="gl-service-title"><?php the_title(); ?></h1>
+					<h1 class="gl-service-title"><?php wpds_service_heading('Перенос сайта с Tilda на WordPress'); ?></h1>
 
 					<p class="gl-service-subtitle">
 						Перенос сайта с Tilda на WordPress с сохранением структуры, страниц, контента,

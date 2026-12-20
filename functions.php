@@ -3,6 +3,33 @@
  * Общие стили и скрипты темы WPDevStudio.
  */
 
+/**
+ * Keep a single service heading. Only mark optional phrases in the H1,
+ * leaving the title used in menus, metadata and breadcrumbs untouched.
+ */
+function wpds_service_heading(...$mobile_parts) {
+    $title = get_the_title();
+    $offset = 0;
+    $html = '';
+    foreach ($mobile_parts as $part) {
+        $start = strpos($title, $part, $offset);
+        // Keep the full title if the editor changed the wording.
+        if ($start === false || ($offset === 0 && $start !== 0)) {
+            echo esc_html($title);
+            return;
+        }
+        if ($start > $offset) {
+            $html .= '<span class="wpds-heading-detail">' . esc_html(substr($title, $offset, $start - $offset)) . '</span>';
+        }
+        $html .= esc_html($part);
+        $offset = $start + strlen($part);
+    }
+    if ($offset < strlen($title)) {
+        $html .= '<span class="wpds-heading-detail">' . esc_html(substr($title, $offset)) . '</span>';
+    }
+    echo $html;
+}
+
 function itb_company_asset_version($relative_path) {
     $file_path = get_stylesheet_directory() . '/' . ltrim($relative_path, '/');
 
