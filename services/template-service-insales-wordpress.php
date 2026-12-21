@@ -143,7 +143,7 @@ get_header();
 			<div>
 				<h2 id="insales-request-title">Обсудим ваш переезд с InSales?</h2>
 				<p>Пришлите ссылку на магазин, примерный размер каталога и список важных интеграций. Бесплатно оценю объём работ, сроки и стоимость.</p>
-				<a href="https://t.me/+79250404189">Написать в Telegram</a>
+				<a href="<?php echo esc_url(wpds_telegram_url()); ?>">Написать в Telegram</a>
 			</div>
 			<div class="wpds-migration__form">
 				<?php echo do_shortcode('[smart_contact_form task_placeholder="Ссылка на магазин, число товаров и что важно сохранить при переезде."]'); ?>

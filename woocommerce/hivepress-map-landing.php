@@ -23,7 +23,7 @@ $faq = [
 	'Как карта работает на мобильных телефонах?' => 'Карта поддерживает масштабирование жестами. Карточка объявления адаптируется под ширину экрана.',
 	'Что с лицензией, обновлениями и поддержкой?' => 'Покупка даёт право пользоваться плагином на одном сайте. Для карты нужен отдельный API-ключ Яндекса, который оформляется на ваш аккаунт. Совместимость с вашей версией WordPress и HivePress, объём поддержки и условия обновления согласуем до заказа.',
 ];
-$telegram = add_query_arg('text', rawurlencode('Здравствуйте! Интересует подключение HivePress Map Listings.'), 'https://t.me/+79250404189');
+$telegram = wpds_telegram_url('Здравствуйте! Интересует подключение HivePress Map Listings.');
 
 wp_enqueue_style('wpds-abandoned-cart', get_theme_file_uri('assets/css/abandoned-cart.css'), ['wpds-plugin-landing'], itb_company_asset_version('assets/css/abandoned-cart.css'));
 get_header('shop');

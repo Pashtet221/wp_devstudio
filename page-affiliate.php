@@ -14,7 +14,7 @@ $cookie_days       = 90; // срок фиксации (текстом)
 $claim_days        = 7;  // в течение скольких дней партнёр может заявить продажу
 $payout_period     = 'раз в неделю'; // как платишь
 
-$telegram_url  = 'https://t.me/+79250404189'; // <-- замени
+$telegram_url  = wpds_telegram_url();
 $email         = 'paveldamut4@gmail.com';       // <-- замени
 
 // Список плагинов (можешь добавить/убрать)

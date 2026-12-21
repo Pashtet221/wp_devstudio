@@ -196,7 +196,7 @@ get_header();
 			<div>
 				<h2 id="opencart-request-title">Рассчитаем перенос вашего магазина</h2>
 				<p>Оставьте ссылку на OpenCart и опишите, что важно сохранить. Подготовлю предварительную оценку стоимости и сроков.</p>
-				<a href="https://t.me/+79250404189">Написать в Telegram</a>
+				<a href="<?php echo esc_url(wpds_telegram_url()); ?>">Написать в Telegram</a>
 			</div>
 			<div class="wpds-migration__form">
 				<?php echo do_shortcode('[smart_contact_form show_site_url="yes" task_placeholder="Например, нужно перенести каталог, заказы и обмен с 1С."]'); ?>

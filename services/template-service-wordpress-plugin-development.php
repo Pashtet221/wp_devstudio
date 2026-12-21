@@ -74,7 +74,7 @@ get_header();
 			<div>
 				<h2 id="plugin-request-title">Расскажите, какой плагин нужен</h2>
 				<p>Пришлите ссылку на сайт, если он уже есть, и опишите пример задачи. Предложу решение и сориентирую по срокам и стоимости.</p>
-				<a href="https://t.me/+79250404189">Написать в Telegram</a>
+				<a href="<?php echo esc_url(wpds_telegram_url()); ?>">Написать в Telegram</a>
 			</div>
 			<div class="wpds-migration__form">
 				<?php echo do_shortcode('[smart_contact_form show_site_url="yes" task_placeholder="Например, нужно настроить скидки по правилам вашего магазина."]'); ?>

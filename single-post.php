@@ -103,7 +103,7 @@
                 <div class="postCta__text">
                   <h2 class="postCta__title" id="postCtaTitle">Расскажите, что нужно сделать</h2>
                   <p class="postCta__desc">Пришлите ссылку на сайт, если он уже есть, и пару слов о задаче. Предложим решение и сориентируем по срокам и стоимости.</p>
-                  <a class="postCta__telegram" href="https://t.me/+79250404189">Написать в Telegram <span aria-hidden="true">↗</span></a>
+                  <a class="postCta__telegram" href="<?php echo esc_url(wpds_telegram_url()); ?>">Написать в Telegram <span aria-hidden="true">↗</span></a>
                 </div>
 
                 <?php echo do_shortcode('[post_cta_form]'); ?>

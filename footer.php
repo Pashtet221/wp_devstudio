@@ -9,7 +9,7 @@ $phone_raw   = '+79250404189';
 $phone_human = '+7 (925) 040-41-89';
 $email       = 'info@wpdevstudio.ru';
 
-$tg_url = 'https://t.me/+79250404189';
+$tg_url = wpds_telegram_url();
 $wa_url = 'https://wa.me/79250404189';
 $li_url = 'https://www.linkedin.com/in/pavel-damut-142181288';
 $max_url = 'https://max.ru/u/f9LHodD0cOJbdYFRJnINg9bi-nZNK5jaoRGHmt2DikMFZct5kLZUEm0ZkIA';

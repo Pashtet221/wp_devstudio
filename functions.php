@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/includes/telegram.php';
+
+
 /**
  * Общие стили и скрипты темы WPDevStudio.
  */
@@ -299,7 +302,7 @@ function wpds_theme_output_seo_meta() {
             'telephone' => '+7 925 040-41-89',
             'areaServed' => 'RU',
             'sameAs' => [
-                'https://t.me/+79250404189',
+                WPDS_TELEGRAM_URL,
                 'https://wa.me/79250404189',
             ],
         ];

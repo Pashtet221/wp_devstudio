@@ -29,7 +29,7 @@ $cta_text   = (string) wpds_get_meta('service_cta_text', 'Обсудить за�
 $cta_link   = (string) wpds_get_meta('service_cta_link', '#bottom-form', $post_id);
 
 
-$tg_url     = (string) wpds_get_meta('service_tg_url', 'https://t.me/+79250404189'); // поменяй/заполни в ACF
+$tg_url     = wpds_telegram_url();
 $contacts_url = home_url('/contacts/');
 
 $bullets = (string) wpds_get_meta('service_bullets',
@@ -298,15 +298,9 @@ if ($featured) {
             Оставить заявку <span aria-hidden="true">→</span>
           </a>
 
-          <?php if (!empty($tg_url) && $tg_url !== 'https://t.me/'): ?>
-            <a class="wpds-service__btn" href="<?php echo esc_url($tg_url); ?>" target="_blank" rel="noopener noreferrer">
-              Написать в Telegram
-            </a>
-          <?php else: ?>
-            <a class="wpds-service__btn" href="<?php echo esc_url($contacts_url); ?>">
-              Написать сообщение
-            </a>
-          <?php endif; ?>
+          <a class="wpds-service__btn" href="<?php echo esc_url($tg_url); ?>" target="_blank" rel="noopener noreferrer">
+            Написать в Telegram
+          </a>
         </div>
       </div>
     </div>

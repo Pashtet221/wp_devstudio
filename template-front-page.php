@@ -399,7 +399,7 @@ $calculator_services = $calculator['services'];
 ] as $faq) : ?><details><summary><?php echo esc_html($faq[0]); ?></summary><p><?php echo esc_html($faq[1]); ?></p></details><?php endforeach; ?>
 </div></div></section>
 <section class="wh-section wh-contact" id="form" aria-labelledby="contact-title"><div class="wh-container wh-contact-grid">
-<div><p class="wh-kicker">Следующий шаг</p><h2 id="contact-title">Обсудим вашу задачу</h2><p class="wh-intro">Пришлите ссылку на сайт, макет или короткое описание. Уточним детали и предложим следующий шаг.</p><div class="wh-contact-links"><a href="https://t.me/+79250404189">Написать в Telegram</a><a href="mailto:info@wpdevstudio.ru">info@wpdevstudio.ru</a></div></div>
+<div><p class="wh-kicker">Следующий шаг</p><h2 id="contact-title">Обсудим вашу задачу</h2><p class="wh-intro">Пришлите ссылку на сайт, макет или короткое описание. Уточним детали и предложим следующий шаг.</p><div class="wh-contact-links"><a href="<?php echo esc_url(wpds_telegram_url()); ?>">Написать в Telegram</a><a href="mailto:info@wpdevstudio.ru">info@wpdevstudio.ru</a></div></div>
 <div class="wh-contact-form"><?php echo do_shortcode('[smart_contact_form]'); ?></div>
 </div></section>
 </main>

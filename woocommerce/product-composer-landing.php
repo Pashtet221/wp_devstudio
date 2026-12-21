@@ -32,7 +32,7 @@ $faq = [
 	'Будут ли отображаться выбранные позиции в заказе?' => 'Да. Состав сохраняется в корзине и передаётся в заказ, поэтому его видят покупатель и менеджер магазина.',
 	'Подойдёт ли для сложного конструктора?' => 'Плагин поддерживает группы выбора и ограничения. Если нужны зависимости между опциями, особый расчёт или отдельная вёрстка, сначала разберём сценарий и согласуем объём доработок.',
 ];
-$telegram_url = add_query_arg('text', rawurlencode('Здравствуйте! Интересует DS Product Composer для WooCommerce.'), 'https://t.me/+79250404189');
+$telegram_url = wpds_telegram_url('Здравствуйте! Интересует DS Product Composer для WooCommerce.');
 
 wp_enqueue_style('wpds-abandoned-cart', get_theme_file_uri('assets/css/abandoned-cart.css'), ['wpds-plugin-landing'], itb_company_asset_version('assets/css/abandoned-cart.css'));
 get_header('shop');

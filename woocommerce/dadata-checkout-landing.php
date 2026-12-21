@@ -26,7 +26,7 @@ $faq = [
 	'Как это помогает сократить ошибки в заказах?' => 'Покупатель может выбрать адрес или организацию из подсказок, поэтому ему приходится меньше вводить вручную. Менеджер получает данные в отдельных полях заказа, и их проще проверить или передать дальше.',
 	'Можно ли учесть особые правила B2B или обмен с 1С?' => 'Да, на старте зафиксируем условия. Для отдельной логики B2B, CRM или 1С сначала проверю, какие данные ожидает ваша интеграция, и согласую объём доработки.',
 ];
-$telegram_url = add_query_arg('text', rawurlencode('Здравствуйте! Интересует подключение DaData к WooCommerce.'), 'https://t.me/+79250404189');
+$telegram_url = wpds_telegram_url('Здравствуйте! Интересует подключение DaData к WooCommerce.');
 
 wp_enqueue_style('wpds-abandoned-cart', get_theme_file_uri('assets/css/abandoned-cart.css'), ['wpds-plugin-landing'], itb_company_asset_version('assets/css/abandoned-cart.css'));
 get_header('shop');

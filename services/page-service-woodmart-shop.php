@@ -2869,7 +2869,7 @@ document.addEventListener('DOMContentLoaded', function () {
 				<div>
 					<h2>Оценим запуск или доработку магазина на WoodMart</h2>
 					<p>Расскажите, что нужно запустить или изменить. Если магазин уже работает, добавьте ссылку и пример проблемного сценария. Предложу состав работ и предварительную стоимость.</p>
-					<a href="https://t.me/+79250404189">Написать в Telegram</a>
+					<a href="<?php echo esc_url(wpds_telegram_url()); ?>">Написать в Telegram</a>
 				</div>
 				<div class="wm-request__form">
 					<?php echo do_shortcode('[smart_contact_form show_site_url="yes" task_placeholder="Например, нужно запустить магазин или доработать фильтры и оформление заказа."]'); ?>

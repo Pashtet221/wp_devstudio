@@ -164,7 +164,7 @@ do_action('woocommerce_before_single_product');
 			<div>
 				<h2 id="plugin-request-title">Подойдёт ли плагин вашему сайту?</h2>
 				<p>Оставьте контакт. Если добавите адрес сайта и опишете задачу, я смогу точнее оценить совместимость, установку и стоимость.</p>
-				<?php $telegram = add_query_arg('text', rawurlencode('Здравствуйте! Интересует плагин «' . $product_name . '».'), 'https://t.me/+79250404189'); ?>
+				<?php $telegram = wpds_telegram_url('Здравствуйте! Интересует плагин «' . $product_name . '».'); ?>
 				<a class="pluginTextLink" href="<?php echo esc_url($telegram); ?>">Написать в Telegram</a>
 			</div>
 			<?php get_template_part("woocommerce/plugin-request-form", null, ["product_id" => $product_id]); ?>

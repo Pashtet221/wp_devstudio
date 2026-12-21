@@ -14,7 +14,7 @@ $theme_uri = get_template_directory_uri();
 $ds_email   = 'info@wpdevstudio.ru';
 $ds_phone_e164 = '+79250404189'; // телефон в международном формате
 $ds_phone_raw  = '79250404189';  // телефон только цифры (для wa.me)
-$ds_tg      = 'https://t.me/+79250404189';     // замени на корректный tg username/link
+$ds_tg      = wpds_telegram_url();
 $ds_whats   = 'https://wa.me/79250404189';     // замени при необходимости
 $ds_site    = home_url('/');
 

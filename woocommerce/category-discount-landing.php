@@ -27,7 +27,7 @@ $faq = [
 	'Подойдёт ли плагин для WoodMart или кастомной темы?' => 'Плагин рассчитан на стандартный вывод цен WooCommerce. В пакете «Под ключ» проверю каталог, вариации и корзину на вашей теме, включая нестандартные шаблоны.',
 	'Как плагин поведёт себя на каталоге из 10 000 товаров?' => 'Скидка рассчитывается при работе с выбранными товарами, поэтому массовая перезапись каталога не требуется. На крупном магазине скорость стоит проверить с его темой, фильтрами и правилами.',
 ];
-$telegram_url = add_query_arg('text', rawurlencode('Здравствуйте! Интересует Category Discount для WooCommerce.'), 'https://t.me/+79250404189');
+$telegram_url = wpds_telegram_url('Здравствуйте! Интересует Category Discount для WooCommerce.');
 $catalog_url = home_url('/plugins/');
 
 wp_enqueue_style('wpds-abandoned-cart', get_theme_file_uri('assets/css/abandoned-cart.css'), ['wpds-plugin-landing'], itb_company_asset_version('assets/css/abandoned-cart.css'));

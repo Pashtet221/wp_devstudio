@@ -37,7 +37,7 @@ $bitrix_url = esc_url(wpds_bitrix_development_url() ?: home_url('/#development-d
           <span>+7 (925) 040-41-89</span>
         </a>
         <i aria-hidden="true"></i>
-        <a href="https://t.me/+79250404189" target="_blank" rel="nofollow noopener">
+        <a href="<?php echo esc_url(wpds_telegram_url()); ?>" target="_blank" rel="nofollow noopener">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21.7 3.3-3.4 16.1c-.25 1.14-.92 1.42-1.87.88l-5.18-3.82-2.5 2.4c-.28.28-.51.51-1.04.51l.37-5.27 9.59-8.67c.42-.37-.09-.58-.65-.21L5.17 12.68.06 11.08c-1.11-.35-1.13-1.11.23-1.64L20.3 1.73c.93-.34 1.74.22 1.4 1.57Z"/></svg>
           <span>Telegram</span>
         </a>

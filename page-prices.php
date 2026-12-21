@@ -243,7 +243,7 @@ $faq = array(
 					<p data-price-selection aria-live="polite">Пришлите ссылку на сайт и коротко опишите задачу.</p>
 				</div>
 				<div class="wpds-prices__actions">
-					<a class="wpds-prices__button wpds-prices__button--primary" href="https://t.me/+79250404189" data-price-messenger="telegram">Telegram</a>
+					<a class="wpds-prices__button wpds-prices__button--primary" href="<?php echo esc_url(wpds_telegram_url()); ?>" data-price-messenger="telegram">Telegram</a>
 					<a class="wpds-prices__button wpds-prices__button--secondary" href="https://wa.me/79250404189" data-price-messenger="whatsapp">WhatsApp</a>
 				</div>
 			</div>

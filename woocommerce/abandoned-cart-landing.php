@@ -44,7 +44,7 @@ $related_names = [
 	'avtogorod-dlya-sdek-i-woocommerce' => 'Автогород для СДЭК и WooCommerce',
 ];
 $catalog_url = home_url('/plugins/');
-$telegram = add_query_arg('text', rawurlencode('Здравствуйте! Интересует Abandoned Cart для WooCommerce.'), 'https://t.me/+79250404189');
+$telegram = wpds_telegram_url('Здравствуйте! Интересует Abandoned Cart для WooCommerce.');
 wp_enqueue_style('wpds-abandoned-cart', get_theme_file_uri('assets/css/abandoned-cart.css'), ['wpds-plugin-landing'], itb_company_asset_version('assets/css/abandoned-cart.css'));
 get_header('shop');
 do_action('woocommerce_before_single_product');

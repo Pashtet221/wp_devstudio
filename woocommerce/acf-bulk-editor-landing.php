@@ -23,7 +23,7 @@ $faq = [
 	'Нужно ли знание программирования?' => 'Для обычных операций достаточно интерфейса плагина. Если поля вложены или их значения зависят от отдельной логики сайта, помогу настроить правило.',
 	'Можно ли отменить массовое обновление?' => 'Перед запуском сделайте резервную копию базы и проверьте правило на небольшой выборке. Если нужно вернуть значения, используйте резервную копию. Согласуйте способ восстановления до запуска, особенно если сайт продолжает принимать заказы.',
 ];
-$telegram_url = add_query_arg('text', rawurlencode('Здравствуйте! Интересует ACF Bulk Editor.'), 'https://t.me/+79250404189');
+$telegram_url = wpds_telegram_url('Здравствуйте! Интересует ACF Bulk Editor.');
 
 wp_enqueue_style('wpds-abandoned-cart', get_theme_file_uri('assets/css/abandoned-cart.css'), ['wpds-plugin-landing'], itb_company_asset_version('assets/css/abandoned-cart.css'));
 get_header('shop');

@@ -5,7 +5,7 @@ Template Post Type: service
 */
 defined('ABSPATH') || exit;
 
-$telegram = 'https://t.me/+79250404189';
+$telegram = wpds_telegram_url();
 $whatsapp = 'https://wa.me/79250404189';
 $scenarios = [
 	['Запуск рекламы', 'Посетитель видит предложение из объявления Яндекс Директа сразу после перехода. Оптимизирую изображения и скрипты, чтобы ему не пришлось ждать загрузки страницы.'],
