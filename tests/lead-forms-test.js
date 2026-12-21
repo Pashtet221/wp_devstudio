@@ -8,7 +8,7 @@ const source = fs.readFileSync(require.resolve('../assets/js/lead-forms.js'), 'u
 function fixture() {
 	const goals = [], requests = [], actions = [];
 	const window = {
-		wpdsLeadConfig: { goal: 'wpds_lead_success', counter: 1, site_key: 'fixture' },
+		wpdsLeadConfig: { counter: 105971907, site_key: 'fixture' },
 		grecaptcha: {
 			ready: callback => callback(),
 			execute: (_, { action }) => 'token-' + actions.push(action)
@@ -20,11 +20,19 @@ function fixture() {
 		requests.push(body.get('g-recaptcha-response'));
 		return { ok: true, json: () => window.reply };
 	}
-	vm.runInNewContext(source, { window, fetch, FormData: Map, setTimeout, clearTimeout });
-	return { window, actions, goals, requests, send: () => window.wpdsSubmitLead(form, '/ajax') };
+	const document = new EventTarget();
+	const context = { window, document, fetch, FormData: Map, setTimeout, clearTimeout };
+	vm.runInNewContext(source, context);
+	vm.runInNewContext(source, context); // Duplicate bundle inclusion.
+	function emit(type, apiResponse) {
+		const event = new Event(type);
+		event.detail = { apiResponse, inputs: [{name:'contact', value:'test@example.org'}] };
+		document.dispatchEvent(event);
+	}
+	return { window, actions, goals, requests, emit, send: () => window.wpdsSubmitLead(form, '/ajax') };
 }
 
-test('fresh token on every attempt, one conversion per successful receipt', async () => {
+test('fresh token on every attempt, no conversion from legacy AJAX', async () => {
 	const { window, actions, goals, requests, send } = fixture();
 	window.reply = { success: false, data: { message: 'Rejected' } };
 	await send();
@@ -34,8 +42,7 @@ test('fresh token on every attempt, one conversion per successful receipt', asyn
 	window.reply.data.lead_id = 'one';
 	await send();
 	await send();
-	assert.equal(goals.length, 1);
-	assert.deepEqual(goals[0].slice(0, 3), [1, 'reachGoal', 'wpds_lead_success']);
+	assert.equal(goals.length, 0);
 	assert.deepEqual(requests, ['token-1', 'token-2', 'token-3', 'token-4']);
 	assert.deepEqual(actions, Array(4).fill('smart_contact_form'));
 });
@@ -49,7 +56,7 @@ test('missing Google API and double click cannot generate extra submissions', as
 	delete window.grecaptcha;
 	await assert.rejects(send());
 	assert.equal(requests.length, 1);
-	assert.equal(goals.length, 1);
+	assert.equal(goals.length, 0);
 });
 
 test('draft uses the refreshed nonce, precedes Google and shares the final key without counting a goal', async () => {
@@ -58,7 +65,7 @@ test('draft uses the refreshed nonce, precedes Google and shares the final key w
 	const form = new Map([['action', 'smart_contact_form_submit'], ['name', 'Тест'], ['agree', '1'], ['_scf_nonce', 'stale']]);
 	form.elements = { namedItem: name => name === 'agree' ? consent : { value: form.get(name) } };
 	const window = {
-		wpdsLeadConfig: { goal: 'lead', counter: 1, site_key: 'fixture', ajaxurl: '/ajax', inbox: true },
+		wpdsLeadConfig: { counter: 105971907, site_key: 'fixture', ajaxurl: '/ajax', inbox: true },
 		location: { pathname: '/services/opencart/' },
 		crypto: require('node:crypto').webcrypto,
 		grecaptcha: {
@@ -68,7 +75,7 @@ test('draft uses the refreshed nonce, precedes Google and shares the final key w
 		ym: () => events.push('goal')
 	};
 	const document = {
-		forms: [],
+		forms: [], addEventListener() {},
 		createElement: () => ({ style: {}, setAttribute() {}, remove() {} })
 	};
 	let key;
@@ -93,11 +100,11 @@ test('draft uses the refreshed nonce, precedes Google and shares the final key w
 	};
 	vm.runInNewContext(source, { window, document, fetch, FormData:Map, setTimeout, clearTimeout, AbortController });
 	await window.wpdsSubmitLead(form, '/ajax');
-	assert.deepEqual(events, ['wpds_lead_prepare','wpds_lead_save','captcha','smart_contact_form_submit','goal']);
+	assert.deepEqual(events, ['wpds_lead_prepare','wpds_lead_save','captcha','smart_contact_form_submit']);
 });
 
 test('CF7 submits once through its API and counts only confirmed deliveries', async () => {
-	const { window, goals, actions, requests } = fixture();
+	const { window, goals, actions, requests, emit } = fixture();
 	const form = new Map([['wpds_profile', 'smart_contact_form']]);
 	const events = new Map();
 	form.wpcf7 = {};
@@ -109,6 +116,7 @@ test('CF7 submits once through its API and counts only confirmed deliveries', as
 			const formData = new Map();
 			events.get('wpcf7beforesubmit')({ detail: { formData } });
 			tokens.push(formData.get('g-recaptcha-response'));
+			if (window.reply.status === 'mail_sent') emit('wpcf7mailsent', { ...window.reply });
 			events.get('wpcf7submit')({ detail: { apiResponse: window.reply } });
 		}
 	};
@@ -128,5 +136,26 @@ test('CF7 submits once through its API and counts only confirmed deliveries', as
 	form.set('wpds_profile', 'wpds_notify');
 	window.reply = { status: 'mail_sent', lead_id: 'notification' };
 	await window.wpdsSubmitLead(form);
-	assert.equal(goals.length, 1);
+	assert.deepEqual(goals, [
+		[105971907, 'reachGoal', 'lead_success'],
+		[105971907, 'reachGoal', 'lead_success']
+	]);
+});
+
+test('native CF7 events without theme receipts, errors and unavailable analytics', () => {
+	const { emit, goals, window } = fixture();
+	for (const type of ['click', 'input', 'submit', 'wpcf7invalid', 'wpcf7spam', 'wpcf7mailfailed', 'wpcf7submit']) {
+		emit(type, {});
+	}
+	emit('wpcf7mailsent', {status: 'mail_failed'});
+	assert.equal(goals.length, 0);
+	const response = {status: 'mail_sent'};
+	emit('wpcf7mailsent', response);
+	emit('wpcf7mailsent', response);
+	emit('wpcf7mailsent', {...response});
+	assert.equal(goals.length, 2);
+	delete window.ym;
+	emit('wpcf7mailsent', {});
+	window.ym = () => { throw Error('unavailable'); };
+	emit('wpcf7mailsent', {});
 });

@@ -9,7 +9,30 @@
 		post_cta_submit: 'post_cta_submit',
 		wpds_home_calculator_submit: 'wpds_home_calculator'
 	};
-	const counted = new Set();
+	// One delegated listener, including CF7 forms inserted after page load.
+	if (!window.wpdsCF7GoalBound) {
+		window.wpdsCF7GoalBound = true;
+		const receipts = new Set();
+		const responses = new WeakSet();
+		document.addEventListener('wpcf7mailsent', event => {
+			const response = event.detail?.apiResponse;
+			if (response?.status && response.status !== 'mail_sent') return;
+			if (typeof window.ym !== 'function') return;
+
+			// Native CF7 forms may lack the theme's unique receipt ID.
+			const id = response?.lead_id;
+			const delivery = response || event.detail || event;
+			if (responses.has(delivery) || (id && receipts.has(id))) return;
+			responses.add(delivery);
+			if (id) receipts.add(id);
+			try {
+				window.ym(window.wpdsLeadConfig.counter, 'reachGoal', 'lead_success');
+			} catch {
+				// Analytics errors must not interrupt CF7's success handling.
+			}
+		}, false);
+	}
+
 	const pending = new WeakSet();
 
 	const drafts = new WeakMap();
@@ -263,14 +286,6 @@
 				if (draft.consent.name === 'draft_consent') draft.consent.closest('label').remove();
 				drafts.delete(form);
 				draftFor(form);
-			}
-			if (action !== 'wpds_notify' && cfg.goal && typeof window.ym === 'function' && !counted.has(id)) {
-				counted.add(id);
-				try {
-					window.ym(cfg.counter, 'reachGoal', cfg.goal, { form: action });
-				} catch {
-					// A counter failure must not prompt the visitor to resend a delivered lead.
-				}
 			}
 			return result;
 		} catch (error) {

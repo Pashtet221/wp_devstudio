@@ -341,8 +341,7 @@ add_action('wp_head', function () {
       webvisor:true,
       clickmap:true,
       accurateTrackBounce:true,
-      trackLinks:true,
-      accurateTrackBounce:true
+      trackLinks:true
     });
   </script>
   <noscript><div><img src="https://mc.yandex.ru/watch/<?php echo WPDS_METRIKA_COUNTER_ID; ?>" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -2515,7 +2514,6 @@ add_action('wp_enqueue_scripts', function () {
     'ajaxurl' => admin_url('admin-ajax.php'),
     'counter' => WPDS_METRIKA_COUNTER_ID,
     'inbox' => true,
-    'goal' => apply_filters('wpds_lead_goal', 'wpds_lead_success'),
     'site_key'  => '6LdWgEcsAAAAAGSKvVf_ZHIWBHHf5Q5C8mA2ILiP',
   ]) . ';', 'before');
   // BottomForm
