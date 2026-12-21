@@ -95,3 +95,38 @@ test('draft uses the refreshed nonce, precedes Google and shares the final key w
 	await window.wpdsSubmitLead(form, '/ajax');
 	assert.deepEqual(events, ['wpds_lead_prepare','wpds_lead_save','captcha','smart_contact_form_submit','goal']);
 });
+
+test('CF7 submits once through its API and counts only confirmed deliveries', async () => {
+	const { window, goals, actions, requests } = fixture();
+	const form = new Map([['wpds_profile', 'smart_contact_form']]);
+	const events = new Map();
+	form.wpcf7 = {};
+	form.addEventListener = (name, fn) => events.set(name, fn);
+	form.removeEventListener = name => events.delete(name);
+	const tokens = [];
+	window.wpcf7 = {
+		async submit() {
+			const formData = new Map();
+			events.get('wpcf7beforesubmit')({ detail: { formData } });
+			tokens.push(formData.get('g-recaptcha-response'));
+			events.get('wpcf7submit')({ detail: { apiResponse: window.reply } });
+		}
+	};
+	for (const status of ['validation_failed', 'aborted', 'spam', 'mail_failed']) {
+		window.reply = { status };
+		assert.equal((await window.wpdsSubmitLead(form)).success, false);
+	}
+	assert.equal(goals.length, 0);
+	window.reply = { status: 'mail_sent', lead_id: 'cf7-id' };
+	await window.wpdsSubmitLead(form);
+	await window.wpdsSubmitLead(form);
+	assert.equal(goals.length, 1);
+	assert.equal(events.size, 0);
+	assert.equal(requests.length, 0);
+	assert.equal(new Set(tokens).size, 6);
+	assert.ok(actions.every(action => action === 'smart_contact_form'));
+	form.set('wpds_profile', 'wpds_notify');
+	window.reply = { status: 'mail_sent', lead_id: 'notification' };
+	await window.wpdsSubmitLead(form);
+	assert.equal(goals.length, 1);
+});

@@ -33,12 +33,12 @@
 		options.hidden = false;
 	}
 
-	const form = document.querySelector('[data-plugin-order-form]');
+	const form = document.querySelector('[data-plugin-order-form], form.wpcf7-form.pluginOrderForm');
 	if (!form) return;
 	const status = form.querySelector('.pluginOrderForm__status');
 	const submit = form.querySelector('[type="submit"]');
 
-	const comment = form.querySelector('[name="comment"]');
+	const comment = form.querySelector('[name="comment"], [name="lead_comment"]');
 	for (const plan of document.querySelectorAll('[data-plugin-plan]')) {
 		plan.addEventListener('click', () => {
 			comment.value = 'Вариант: ' + plan.dataset.pluginPlan + '\n' +
@@ -46,6 +46,7 @@
 		});
 	}
 
+	if (form.classList.contains('wpcf7-form')) return;
 	form.addEventListener('submit', async (event) => {
 		event.preventDefault();
 		if (submit.disabled) return;

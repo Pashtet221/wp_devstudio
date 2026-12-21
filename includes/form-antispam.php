@@ -75,6 +75,9 @@ function wpds_form_reject($reason, $message = 'Не удалось провер�
 		set_transient($key, 1, 60);
 		error_log('[WPDS form] reason=' . $reason);
 	}
+	if (!empty($GLOBALS['wpds_cf7_validating'])) {
+		throw new WPDS_CF7_Rejection($message);
+	}
 	if (wp_doing_ajax()) {
 		wp_send_json_error(['message' => $message, 'retry_token' => $reason === 'expired_token'], $status);
 	}
@@ -159,6 +162,7 @@ function wpds_form_valid_phone($value) {
 
 function wpds_form_definitions() {
 	return [
+		'wpds_notify' => ['nonce', 'wpds_notify', 'company', '', ''],
 		// nonce field, nonce action, trap, signed render time, consent
 		'smart_contact_form' => ['_scf_nonce', 'smart_contact_form_submit', 'website', '_scf_time', 'agree'],
 		'wpds_contact' => ['_wpds_nonce', 'wpds_contact_submit', 'company', '_wpds_time', 'agree'],
@@ -241,7 +245,7 @@ function wpds_form_guard($action, $raw) {
 }
 
 /** Reserve before transport, release on failure so a legitimate retry can succeed. */
-function wpds_form_mail($fields, ...$args) {
+function wpds_form_reserve_lead($fields) {
 	$normalized = array_map(static function ($field) {
 		return mb_strtolower(preg_replace('/\s+/u', ' ', trim((string) $field)));
 	}, $fields);
@@ -249,6 +253,11 @@ function wpds_form_mail($fields, ...$args) {
 	if (!$key) {
 		wpds_form_reject('duplicate', 'Такая заявка уже принята или обрабатывается.', 409);
 	}
+	return $key;
+}
+
+function wpds_form_mail($fields, ...$args) {
+	$key = wpds_form_reserve_lead($fields);
 	$sent = false;
 	try {
 		$sent = wp_mail(...$args);

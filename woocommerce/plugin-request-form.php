@@ -2,6 +2,7 @@
 defined("ABSPATH") || exit;
 $product_id = $args["product_id"];
 ?>
+<?php if ($cf7 = wpds_cf7_render('plugin', ['product_id' => $product_id])) : echo $cf7; else : ?>
 <form class="pluginOrderForm" data-plugin-order-form method="post" action="<?php echo esc_url(admin_url('admin-ajax.php')); ?>">
 	<input type="hidden" name="action" value="wpds_plugin_request">
 	<input type="hidden" name="nonce" value="<?php echo esc_attr(wp_create_nonce('wpds_plugin_request')); ?>">
@@ -14,3 +15,4 @@ $product_id = $args["product_id"];
 	<p class="pluginOrderForm__privacy">Отправляя заявку, вы принимаете <a href="<?php echo esc_url(home_url('/privacy/')); ?>">политику конфиденциальности</a>.</p>
 	<div class="pluginOrderForm__status" role="status" aria-live="polite"></div>
 </form>
+<?php endif; ?>

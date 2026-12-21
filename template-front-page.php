@@ -229,6 +229,10 @@ $calculator_services = $calculator['services'];
         </div>
       </div>
 
+      <?php $calculator_form = wpds_cf7_render('calculator', ['calc_post_id' => get_the_ID()]); ?>
+      <?php if ($calculator_form) : ?>
+        <div class="wpds-calc__form" data-calculator-form>
+      <?php else : ?>
       <form class="wpds-calc__form" data-calculator-form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
         <input type="hidden" name="action" value="wpds_home_calculator_submit">
         <input type="hidden" name="_wpds_calc_nonce" value="<?php echo esc_attr(wp_create_nonce('wpds_home_calculator_submit')); ?>">
@@ -237,6 +241,7 @@ $calculator_services = $calculator['services'];
         <input type="hidden" name="_wpds_calc_time" value="<?php echo esc_attr(wpds_form_time_token('wpds_home_calculator')); ?>">
         <input class="wpds-calc__hp" type="text" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">
 
+      <?php endif; ?>
         <div class="wpds-calc__stage is-active" data-calc-stage="1">
           <div class="wpds-calc__panel">
             <div class="wpds-calc__head">
@@ -270,6 +275,7 @@ $calculator_services = $calculator['services'];
         </div>
 
         <div class="wpds-calc__stage" data-calc-stage="2">
+          <?php if ($calculator_form) : echo $calculator_form; else : ?>
           <div class="wpds-calc__contact">
             <div>
               <span class="wpds-calc__eyebrow">Финальный шаг</span>
@@ -293,6 +299,7 @@ $calculator_services = $calculator['services'];
               <span>Я согласен на обработку персональных данных и принимаю <a href="/privacy" target="_blank" rel="noopener">Политику конфиденциальности</a>.</span>
             </label>
           </div>
+          <?php endif; ?>
         </div>
 
         <aside class="wpds-calc__summary" aria-live="polite">
@@ -309,7 +316,7 @@ $calculator_services = $calculator['services'];
           <p class="wpds-calc__note">Стоимость предварительная: финальная смета зависит от структуры, интеграций и контента.</p>
           <div class="wpds-calc__notice" data-calc-notice hidden></div>
         </aside>
-      </form>
+      <?php if ($calculator_form) : ?></div><?php else : ?></form><?php endif; ?>
     </div>
   </div>
 </section>
@@ -346,7 +353,7 @@ $calculator_services = $calculator['services'];
   const optionsBox=root.querySelector('[data-calc-options]');
   const totalEl=root.querySelector('[data-calc-total]');
   const chosenEl=root.querySelector('[data-calc-chosen]');
-  const payloadEl=root.querySelector('[data-calc-payload]');
+  const payloadEl=root.querySelector('[name="calc_payload"]');
   const notice=root.querySelector('[data-calc-notice]');
   const next=root.querySelector('[data-calc-next]');
   const back=root.querySelector('[data-calc-back]');
@@ -381,9 +388,10 @@ $calculator_services = $calculator['services'];
     next.textContent=stage===1?<?php echo wp_json_encode($calculator['button']); ?>:'Отправить заявку';
   }
   root.querySelectorAll('[data-service-index]').forEach(btn=>btn.addEventListener('click',()=>{active=Number(btn.dataset.serviceIndex)||0;root.querySelectorAll('[data-service-index]').forEach(item=>{const is=item===btn;item.classList.toggle('is-active',is);item.setAttribute('aria-checked',is?'true':'false')});renderOptions();}));
-  next.addEventListener('click',()=>{const isContact=root.querySelector('[data-calc-stage="2"]').classList.contains('is-active');if(!isContact){setStage(2);return;}root.requestSubmit();});
+  next.addEventListener('click',()=>{const isContact=root.querySelector('[data-calc-stage="2"]').classList.contains('is-active');if(!isContact){setStage(2);return;}(root.querySelector('form') || root).requestSubmit();});
   back.addEventListener('click',()=>setStage(1));
-  root.addEventListener('submit',async e=>{e.preventDefault();notice.hidden=true;next.disabled=true;const original=next.textContent;next.textContent='Отправляем...';try{const json=await window.wpdsSubmitLead(root,ajaxUrl);notice.hidden=false;notice.className='wpds-calc__notice '+(json.success?'is-success':'is-error');notice.textContent=(json.data&&json.data.message)||'Готово';if(json.success){root.reset();chosen.clear();renderOptions();setStage(1);}}catch(err){notice.hidden=false;notice.className='wpds-calc__notice is-error';notice.textContent='Не удалось отправить заявку. Попробуйте позже.';}finally{next.disabled=false;next.textContent=original;}});
+  root.addEventListener('wpcf7mailsent',()=>setTimeout(renderSummary,0));
+  if (root.matches('form')) root.addEventListener('submit',async e=>{e.preventDefault();notice.hidden=true;next.disabled=true;const original=next.textContent;next.textContent='Отправляем...';try{const json=await window.wpdsSubmitLead(root,ajaxUrl);notice.hidden=false;notice.className='wpds-calc__notice '+(json.success?'is-success':'is-error');notice.textContent=(json.data&&json.data.message)||'Готово';if(json.success){root.reset();chosen.clear();renderOptions();setStage(1);}}catch(err){notice.hidden=false;notice.className='wpds-calc__notice is-error';notice.textContent='Не удалось отправить заявку. Попробуйте позже.';}finally{next.disabled=false;next.textContent=original;}});
   renderOptions();
 })();
 </script>

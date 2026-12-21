@@ -126,6 +126,9 @@ function wpds_lead_ajax() {
 	if (($p['action'] ?? '') === 'wpds_lead_prepare') {
 		nocache_headers();
 		$fields = [$nonce => wp_create_nonce($context)];
+		if (!empty($p['wpds_profile']) && is_user_logged_in()) {
+			$fields['_wpnonce'] = wp_create_nonce('wp_rest');
+		}
 		$delay = 0;
 		if ($clock) {
 			$age = wpds_form_time_token_age($p[$clock] ?? '', $form);
@@ -206,6 +209,7 @@ function wpds_lead_admin() {
 	];
 	$forms = [
 		'smart_contact_form' => 'Обратная связь', 'wpds_contact' => 'Консультация',
+		'wpds_notify' => 'Уведомление об открытии',
 		'ds_bottom_form' => 'Нижняя форма', 'post_cta_submit' => 'Статья',
 		'wpds_plugin_request' => 'Плагин', 'wpds_home_calculator' => 'Калькулятор',
 	];

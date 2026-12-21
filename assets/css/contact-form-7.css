@@ -1,0 +1,45 @@
+/* Keep CF7's field wrappers inside the existing grid and flex layouts. */
+.wpcf7:has(> .wpds-cf7),
+.wpcf7 .wpds-cf7,
+.wpds-cf7 .wpcf7-form-control-wrap,
+.wpds-cf7 .wpds-calc__field {
+	min-width: 0;
+	max-width: 100%;
+}
+.wpds-cf7 .wpcf7-form-control-wrap {
+	display: block;
+	width: 100%;
+}
+.wpds-cf7 .wpcf7-form-control-wrap :is(input, textarea) {
+	box-sizing: border-box;
+	min-width: 0;
+	max-width: 100%;
+	width: 100%;
+}
+.wpds-cf7 .contactField .wpcf7-form-control-wrap {
+	flex: 1 1 0;
+}
+.wpds-cf7 .fieldInput:has(input:not(:placeholder-shown)) .fieldPlaceholder,
+.wpds-cf7 .fieldInput:focus-within .fieldPlaceholder {
+	visibility: hidden;
+}
+.wpds-cf7 .fieldInput .wpcf7-not-valid-tip,
+.wpds-cf7 .contactField .wpcf7-not-valid-tip {
+	position: absolute;
+	top: 100%;
+	font-size: 12px;
+}
+.wpcf7 form.wpds-cf7 .wpcf7-response-output,
+.wpds-cf7 small[role="status"] {
+	grid-column: 1 / -1;
+	flex-basis: 100%;
+	margin: 8px 0;
+	overflow-wrap: anywhere;
+}
+.wpds-cf7 small[role="status"]:empty {
+	margin: 0;
+}
+.wpds-cf7.submitting [type="submit"] {
+	opacity: .65;
+	cursor: progress;
+}

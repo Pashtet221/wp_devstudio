@@ -384,6 +384,7 @@ function wpds_get_form_notification_recipients($primary = '') {
 
 require_once get_stylesheet_directory() . '/includes/form-antispam.php';
 require_once get_stylesheet_directory() . '/includes/lead-inbox.php';
+require_once __DIR__ . '/includes/contact-form-7.php';
 
 /* ===========================
  * 0) ОБЩАЯ ЛОГИКА: валидация + отправка письма
@@ -825,6 +826,7 @@ add_shortcode('smart_contact_form', function ($atts) {
 
   function initForm(form) {
     qsa(form, '.contactField').forEach(initContactField);
+    if (form.classList.contains('wpcf7-form')) return;
 
     form.addEventListener('submit', async function (e) {
       // если нет fetch/FormData — не мешаем обычному submit (fallback admin-post.php)
@@ -874,6 +876,7 @@ add_shortcode('smart_contact_form', function ($atts) {
     }
     ?>
 
+    <?php if ($cf7 = wpds_cf7_render('smart', $atts)) : echo $cf7; else : ?>
     <form class="TariffsWithForm_form__vFheN"
           method="post"
           action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
@@ -957,6 +960,7 @@ add_shortcode('smart_contact_form', function ($atts) {
             </label>
         </div>
     </form>
+    <?php endif; ?>
 
     <?php
     return ob_get_clean();
@@ -2371,6 +2375,7 @@ add_shortcode('ds_bottom_form', function($atts){
                     Оставьте заявку — обсудим задачу, предложим решение и ориентировочную стоимость разработки.
                 </div>
 
+                <?php if ($cf7 = wpds_cf7_render('bottom')) : echo $cf7; else : ?>
                 <form class="ContactForm__form ContactForm_form__ZgtPw" method="post" action="#">
                     <div hidden><input type="text" name="company" tabindex="-1" autocomplete="off"></div>
                     <input type="hidden" name="action" value="ds_bottom_form_send">
@@ -2467,6 +2472,7 @@ add_shortcode('ds_bottom_form', function($atts){
                     <!-- место под сообщение (без стилей, чтобы не трогать дизайн) -->
                     <div class="ds-bottom-form-msg" aria-live="polite"></div>
                 </form>
+                <?php endif; ?>
             </div>
 
             <img
@@ -3163,6 +3169,7 @@ add_shortcode('post_cta_form', function () {
 
     ob_start(); ?>
     
+    <?php if ($cf7 = wpds_cf7_render('article')) : echo $cf7; else : ?>
     <form class="postCta__form js-post-cta-form" method="post" action="<?php echo $ajax_url; ?>">
         <input type="hidden" name="action" value="post_cta_submit">
         <input type="hidden" name="post_cta_nonce" value="<?php echo esc_attr(wp_create_nonce('post_cta_ajax_nonce')); ?>">
@@ -3195,6 +3202,7 @@ add_shortcode('post_cta_form', function () {
             Отправляя форму, вы принимаете <a href="<?php echo esc_url(home_url('/privacy/')); ?>">политику конфиденциальности</a>.
         </div>
     </form>
+    <?php endif; ?>
 
     <?php
     return ob_get_clean();
@@ -4682,8 +4690,7 @@ function wpds_home_calculator_get_content($post_id = 0) {
 	return $content;
 }
 
-function wpds_home_calculator_process_submission($post) {
-	wpds_form_guard('wpds_home_calculator', $post);
+function wpds_home_calculator_details($post) {
 	$name = isset($post['calc_name']) ? sanitize_text_field(wp_unslash($post['calc_name'])) : '';
 	$phone = isset($post['calc_phone']) ? sanitize_text_field(wp_unslash($post['calc_phone'])) : '';
 	$task = isset($post['calc_task']) ? sanitize_textarea_field(wp_unslash($post['calc_task'])) : '';
@@ -4744,23 +4751,30 @@ function wpds_home_calculator_process_submission($post) {
 	$message .= "Имя: {$name}\n";
 	$message .= "Телефон: {$phone}\n\n";
 	$message .= "Описание задачи:\n{$task}\n\n";
-	$message .= "Тип сайта: {$service_title}\n";
-	$message .= "Базовая стоимость: " . number_format_i18n($base_price, 0) . " ₽\n";
-	$message .= "Выбранные услуги:\n";
+	$details = "Тип сайта: {$service_title}\n";
+	$details .= "Базовая стоимость: " . number_format_i18n($base_price, 0) . " ₽\n";
+	$details .= "Выбранные услуги:\n";
 
 	if (!empty($options)) {
 		foreach ($options as $option) {
-			$message .= '- ' . $option['title'] . ': ' . number_format_i18n($option['price'], 0) . " ₽\n";
+			$details .= '- ' . $option['title'] . ': ' . number_format_i18n($option['price'], 0) . " ₽\n";
 		}
 	} else {
-		$message .= "—\n";
+		$details .= "—\n";
 	}
 
-	$message .= "\nИтого: " . number_format_i18n($total, 0) . " ₽\n";
+	$details .= "\nИтого: " . number_format_i18n($total, 0) . " ₽\n";
+	$message .= $details;
 	$message .= "Страница: " . ($referer ?: '—') . "\n";
 	$message .= "Дата: " . current_time('Y-m-d H:i:s') . "\n";
 
-	$sent = wpds_form_mail([$name, $phone, $task, $service_title, wp_json_encode($options)], $to, $subject, $message, ['Content-Type: text/plain; charset=UTF-8']);
+	return [[$name, $phone, $task, $service_title, wp_json_encode($options)], $to, $subject, $message, $details];
+}
+
+function wpds_home_calculator_process_submission($post) {
+	wpds_form_guard('wpds_home_calculator', $post);
+	[$fields, $to, $subject, $message] = wpds_home_calculator_details($post);
+	$sent = wpds_form_mail($fields, $to, $subject, $message, ['Content-Type: text/plain; charset=UTF-8']);
 
 	if (!$sent) {
 		return ['ok' => false, 'message' => 'Не удалось отправить заявку. Напишите мне в мессенджер или попробуйте позже.'];

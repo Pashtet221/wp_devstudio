@@ -15,7 +15,7 @@
 	const drafts = new WeakMap();
 
 	function draftFor(form) {
-		const action = actions[form.elements.namedItem('action')?.value];
+		const action = actions[form.elements.namedItem('action')?.value] || form.elements.namedItem('wpds_profile')?.value;
 		if (!action) return null;
 		if (drafts.has(form)) return drafts.get(form);
 
@@ -68,6 +68,7 @@
 			const body = new FormData();
 			body.set('action', 'wpds_lead_prepare');
 			body.set('lead_form', draft.action);
+			if (form.elements.namedItem('wpds_profile')?.value) body.set('wpds_profile', draft.action);
 			for (const name of ['_scf_time', '_wpds_time', '_wpds_calc_time']) {
 				const field = form.elements.namedItem(name);
 				if (field) body.set(name, field.value);
@@ -99,6 +100,8 @@
 		for (const [key, value] of snapshot) {
 			if (typeof value === 'string' && key !== 'g-recaptcha-response') body.set(key, value);
 		}
+		if (body.has('lead_name')) body.set('name', body.get('lead_name'));
+		if (body.has('lead_comment')) body.set('comment', body.get('lead_comment'));
 		stamp(body, draft);
 		const revision = draft.revision;
 		body.set('action', 'wpds_lead_save');
@@ -119,6 +122,17 @@
 		for (const form of document.forms) {
 			const draft = draftFor(form);
 			if (!draft) continue;
+			if (form.matches('.wpds-cf7')) {
+				// CF7's regular submit listener would send before the async token is ready.
+				form.addEventListener('submit', event => {
+					event.preventDefault();
+					event.stopImmediatePropagation();
+					if (pending.has(form)) return;
+					window.wpdsSubmitLead(form).catch(error => {
+						draftFor(form).note.textContent = error.message;
+					});
+				}, true);
+			}
 			form.addEventListener('focusin', () => prepare(form, draftFor(form)));
 			const changed = () => {
 				const current = draftFor(form);
@@ -168,13 +182,40 @@
 		}
 	}
 
+	async function sendCF7(form, body) {
+		const error = new Error('Не удалось подтвердить отправку. Данные остались в форме. Повторите попытку.');
+		if (!window.wpcf7?.submit || !form.wpcf7) throw error;
+		let reply;
+		const populate = event => {
+			// Use the same snapshot as the draft, with refreshed nonces and a single-use token.
+			for (const [name, value] of body) event.detail.formData.set(name, value);
+		};
+		const receive = event => { reply = event.detail.apiResponse; };
+		form.addEventListener('wpcf7beforesubmit', populate);
+		form.addEventListener('wpcf7submit', receive);
+		try {
+			await window.wpcf7.submit(form);
+			if (!reply) throw error;
+			return { success: reply.status === 'mail_sent', data: reply };
+		} catch {
+			if (form.wpcf7.status === 'submitting') {
+				form.wpcf7.status = form.dataset.status = 'failed';
+				form.classList.replace('submitting', 'failed');
+			}
+			throw error;
+		} finally {
+			form.removeEventListener('wpcf7beforesubmit', populate);
+			form.removeEventListener('wpcf7submit', receive);
+		}
+	}
+
 	window.wpdsSubmitLead = async (form, url) => {
 		if (pending.has(form)) throw new Error('Заявка уже отправляется.');
 		pending.add(form);
 		try {
 			const cfg = window.wpdsLeadConfig;
 			const body = new FormData(form);
-			const action = actions[body.get('action')];
+			const action = actions[body.get('action')] || body.get('wpds_profile');
 			const draft = cfg.inbox && draftFor(form);
 			if (draft) {
 				clearTimeout(draft.timer);
@@ -192,6 +233,11 @@
 				const token = await tokenFor(action, cfg.site_key);
 				if (draft) draft.note.textContent = 'Проверяем заявку…';
 				body.set('g-recaptcha-response', token);
+				if (body.has('wpds_profile')) {
+					result = await sendCF7(form, body);
+					response = { ok: true };
+					break;
+				}
 				response = await fetch(url, {
 					method: 'POST', credentials: 'same-origin', body,
 					headers: { 'X-Requested-With': 'XMLHttpRequest' }
@@ -218,7 +264,7 @@
 				drafts.delete(form);
 				draftFor(form);
 			}
-			if (cfg.goal && typeof window.ym === 'function' && !counted.has(id)) {
+			if (action !== 'wpds_notify' && cfg.goal && typeof window.ym === 'function' && !counted.has(id)) {
 				counted.add(id);
 				try {
 					window.ym(cfg.counter, 'reachGoal', cfg.goal, { form: action });

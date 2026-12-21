@@ -1,0 +1,15 @@
+<label class="wpds-case-cta__field">
+	<span class="wpds-case-cta__label">Ваше имя</span>
+	[text* lead_name maxlength:100 autocomplete:name placeholder "Как к вам обращаться"]
+</label>
+<label class="wpds-case-cta__field wpds-case-cta__field--phone">
+	<span class="wpds-case-cta__label">Номер телефона</span>
+	[tel* contact autocomplete:tel maxlength:18 placeholder "+7 (___) ___-__-__"]
+	<span class="wpds-case-cta__hint" id="wpds-case-phone-hint">Только цифры — форматирование добавится автоматически</span>
+</label>
+<button class="wpcf7-submit wpds-case-cta__submit" type="submit"><span>Обсудить проект</span><span aria-hidden="true">→</span></button>
+<label class="wpds-case-cta__agree">
+	<input type="checkbox" name="agree" value="1" required>
+	<span class="wpds-case-cta__check" aria-hidden="true"></span>
+	<span>Согласен на <a href="/privacy-policy/">обработку персональных данных</a></span>
+</label>

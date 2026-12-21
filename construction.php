@@ -421,20 +421,18 @@ get_header();
             </ul>
           </div>
 
+          <?php if ($notification_form = wpds_cf7_render('notify')) : ?>
           <div class="card">
             <h3>Сообщить, когда готово</h3>
             <p class="note" style="margin-top:0;">
               Оставьте email — и мы уведомим, когда раздел откроется.
             </p>
 
-            <!-- это просто верстка: подключишь свою отправку/CF7/WPForms -->
-            <form class="form" action="#" method="post">
-              <input class="input" type="email" name="email" placeholder="Ваш email" required>
-              <button class="btn btn--primary" type="submit">Уведомить</button>
-            </form>
+            <?php echo $notification_form; ?>
 
             <p class="note">Не спамим. Только одно письмо по готовности.</p>
           </div>
+          <?php endif; ?>
         </aside>
 
       </div>

@@ -46,7 +46,7 @@ function sanitize_email($s) { return trim($s); }
 function sanitize_text_field($s) { return trim(strip_tags($s)); }
 function sanitize_textarea_field($s) { return sanitize_text_field($s); }
 function sanitize_key($s) { return $s; }
-function get_option($key) { if ($key === 'wpds_lead_schema') return '1'; return 'test@example.org'; }
+function get_option($key) { if ($key === 'wpds_cf7_ids') return ['bottom' => 17]; if ($key === 'wpds_lead_schema') return '1'; return 'test@example.org'; }
 function get_bloginfo() { return 'Test'; }
 function wp_specialchars_decode($s) { return $s; }
 function wp_get_referer() { return ''; }
@@ -191,3 +191,32 @@ inbox_request(['action'=>'wpds_lead_prepare', '_scf_time'=>'expired']+$draft, 'p
 if (wpds_form_time_token_age($response_data['fields']['_scf_time'], 'smart_contact_form') === false
 	|| $response_data['delay'] !== 3) throw new Exception('Invalid clock refresh');
 echo "PASS consent, draft, source, field isolation, cached form refresh\n";
+
+// CF7 must choose its guard by the actual form ID, even on a direct REST submission.
+$cf7 = new class {
+	function id() { return 17; }
+	function prop($key) { return []; }
+	function set_properties($props) {}
+};
+$submission = new class {
+	public $message = '';
+	function set_response($message) { $this->message = $message; }
+};
+$_SERVER['REQUEST_METHOD'] = 'POST';
+$google = ['success'=>true, 'score'=>0.9, 'action'=>'ds_bottom_form', 'hostname'=>'wpdevstudio.ru', 'challenge_ts'=>gmdate('c')];
+$before = $calls;
+foreach (['missing', 'forged', 'accepted', 'duplicate', 'retry'] as $i => $scenario) {
+	$_SERVER['REMOTE_ADDR'] = '198.51.100.' . ($i + 1);
+	$_POST = ['phone'=>'+79992220011', 'wpds_profile'=>'wpds_notify'] + $b;
+	if ('missing' !== $scenario) $_POST['g-recaptcha-response'] = 'cf7-' . $i;
+	$google['action'] = 'forged' === $scenario ? 'wpds_notify' : 'ds_bottom_form';
+	$abort = false;
+	$submission->message = '';
+	$hooks['wpcf7_before_send_mail']($cf7, $abort, $submission);
+	if ($abort !== in_array($scenario, ['missing', 'forged', 'duplicate'], true)
+		|| $abort !== ('' !== $submission->message) || $before !== $calls) {
+		throw new Exception('CF7 submission: ' . $scenario);
+	}
+	if ('duplicate' === $scenario) $hooks['wpcf7_mail_failed']($cf7);
+}
+echo "PASS CF7 direct requests, trusted profile, duplicate prevention, retry and single transport\n";

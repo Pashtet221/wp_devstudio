@@ -1,0 +1,18 @@
+<label class="postField">
+    <span class="postField__label">Имя (необязательно)</span>
+    [text lead_name class:postField__input autocomplete:name maxlength:100]
+</label>
+<label class="postField">
+    <span class="postField__label">Телефон или Telegram</span>
+    [text* contact class:postField__input minlength:3 maxlength:120 placeholder "+7… или @username"]
+</label>
+<label class="postField postField--wide">
+    <span class="postField__label">Коротко о задаче</span>
+    [textarea* message class:postField__input class:postField__textarea minlength:5 maxlength:3000 rows:3 placeholder "Например, нужно доработать каталог"]
+</label>
+<button class="wpcf7-submit postBtn postBtn--primary postBtn--block postCta__submit" type="submit">
+    Отправить задачу
+</button>
+<div class="postCta__note">
+    Отправляя форму, вы принимаете <a href="/privacy/">политику конфиденциальности</a>.
+</div>

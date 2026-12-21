@@ -1,0 +1,52 @@
+<div class="field TariffsWithForm_formField__w5Pz5">
+    <div class="fieldInput fieldInput--v2 fieldInput--dark">
+        [text* lead_name maxlength:100 autocomplete:name placeholder "Ваше имя"]
+        <label class="fieldPlaceholder">Ваше имя</label>
+        <fieldset aria-hidden="true" class="fieldOutline">
+            <legend><span>Ваше имя</span></legend>
+        </fieldset>
+    </div>
+</div>
+<div class="field TariffsWithForm_formField__w5Pz5">
+    <div class="contactField">
+        <button type="button" class="contactField__type" aria-haspopup="true" aria-expanded="false">
+            <span class="contactField__icon" aria-hidden="true">✉</span>
+            <span class="contactField__current"></span>
+            <span class="contactField__arrow"></span>
+        </button>
+        <span class="contactField__divider"></span>
+        [text* contact maxlength:160 class:contactField__input placeholder "main@domain.ru"]
+        [hidden contact_type class:contactField__hiddenType "email"]
+        <div class="contactField__dropdown">
+            <button type="button" data-type="phone">Телефон</button>
+            <button type="button" data-type="email">E-mail</button>
+            <button type="button" data-type="telegram">Telegram</button>
+            <button type="button" data-type="whatsapp">WhatsApp</button>
+        </div>
+    </div>
+</div>
+<!--shop-->
+    <label class="field TariffsWithForm_formField__w5Pz5 scfTaskField">
+        <span class="screen-reader-text">Ссылка на текущий магазин</span>
+        [text site_url class:scfTask maxlength:2048 placeholder "Ссылка на магазин, например https://example.ru"]
+    </label>
+<!--/shop-->
+<label class="field TariffsWithForm_formField__w5Pz5 scfTaskField">
+    <span class="screen-reader-text">Расскажите о задаче</span>
+    [textarea* task class:scfTask minlength:20 maxlength:3000 placeholder "WPDS_TASK"]
+</label>
+<button class="wpcf7-submit btnGrey TariffsWithForm_formBtn__rxSJF" type="submit">
+    Оставить заявку
+</button>
+<div class="TariffsWithForm_formPrivacy__DGmeL">
+    <label class="Agree_label__Ra_Cy Agree_labelDark__FAnOd form-consent">
+        <input type="checkbox" name="agree" required value="1">
+        <div class="Agree_checkbox__a6Zei"></div>
+        <span>
+            Я даю согласие на обработку моих персональных данных и подтверждаю, что ознакомлен(а) с
+            <a href="/privacy" target="_blank" rel="noopener">Политикой конфиденциальности</a>
+            и
+            <a href="/user-agreement" target="_blank" rel="noopener">Пользовательским соглашением</a>.
+        </span>
+    </label>
+</div>

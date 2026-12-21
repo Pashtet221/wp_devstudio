@@ -320,6 +320,7 @@ if (!function_exists('wpds_case_terms')) {
 				<p>Оставьте нам заявку и наш менеджер свяжется с вами для обсуждения</p>
 			</div>
 
+			<?php if ($cf7 = wpds_cf7_render('case', ['task' => sprintf('Заявка со страницы кейса «%s»', get_the_title($post_id))])) : echo $cf7; else : ?>
 			<form class="wpds-case-cta__form" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" data-ajax-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>" novalidate>
 				<input type="hidden" name="action" value="smart_contact_form_submit">
 				<input type="hidden" name="_scf_nonce" value="<?php echo esc_attr(wp_create_nonce('smart_contact_form_submit')); ?>">
@@ -349,6 +350,7 @@ if (!function_exists('wpds_case_terms')) {
 
 				<div class="wpds-case-cta__notice" role="status" aria-live="polite"></div>
 			</form>
+			<?php endif; ?>
 		</div>
 	</section>
 
@@ -1131,7 +1133,7 @@ if (!function_exists('wpds_case_terms')) {
 			if (event.key.length === 1 && !/\d/.test(event.key)) event.preventDefault();
 		});
 
-		form.addEventListener('submit', function (event) {
+		if (!form.classList.contains('wpcf7-form')) form.addEventListener('submit', function (event) {
 			var phoneDigits = phone.value.replace(/\D/g, '');
 			phone.setCustomValidity(phoneDigits.length === 11 ? '' : 'Введите номер телефона полностью.');
 			if (!form.checkValidity()) {

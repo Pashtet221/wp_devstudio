@@ -1,0 +1,24 @@
+[hidden calc_payload]
+<div class="wpds-calc__contact">
+  <div>
+    <span class="wpds-calc__eyebrow">Финальный шаг</span>
+    <h3>Куда отправить расчёт?</h3>
+    <p>Оставьте имя и телефон — выбранные услуги, цены и итоговая сумма автоматически уйдут мне на почту.</p>
+  </div>
+  <label class="wpds-calc__field">
+    <span>Ваше имя</span>
+    [text* calc_name minlength:2 maxlength:100 autocomplete:name placeholder "Например, Алексей"]
+  </label>
+  <label class="wpds-calc__field">
+    <span>Телефон</span>
+    [tel* calc_phone maxlength:32 autocomplete:tel placeholder "+7 (___) ___-__-__"]
+  </label>
+  <label class="wpds-calc__field wpds-calc__field--wide">
+    <span>Расскажите о задаче</span>
+    [textarea* calc_task minlength:20 maxlength:3000 placeholder "Например: нужен интернет-магазин на WooCommerce, доработка существующего сайта или разработка нового функционала."]
+  </label>
+  <label class="wpds-calc__consent">
+    <input type="checkbox" name="calc_agree" value="1" required>
+    <span>Я согласен на обработку персональных данных и принимаю <a href="/privacy" target="_blank" rel="noopener">Политику конфиденциальности</a>.</span>
+  </label>
+</div>
