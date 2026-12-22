@@ -57,6 +57,11 @@ get_header();
 						<?php endforeach; ?>
 					</ul>
 					<a class="wpds-migration__button" href="#plugin-request" data-plugin-tariff="<?php echo esc_attr($title); ?>">Выбрать тариф<span class="screen-reader-text"> «<?php echo esc_html($title); ?>»</span></a>
+					<a class="plugin-plan__telegram"
+					   href="<?php echo esc_url(wpds_telegram_url("Здравствуйте! Интересует разработка плагина для WordPress по тарифу «{$title}». Подскажите, что нужно для оценки стоимости и сроков?")); ?>"
+					   target="_blank" rel="noopener noreferrer">
+						Обсудить в Telegram<span class="screen-reader-text"> тариф «<?php echo esc_html($title); ?>»</span>
+					</a>
 				</article>
 			<?php endforeach; ?>
 		</div>

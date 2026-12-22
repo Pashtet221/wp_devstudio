@@ -57,6 +57,34 @@
 }
 .plugin-plan:nth-child(2) .wpds-migration__button,
 .plugin-plan .wpds-migration__button:hover { background: var(--accent); color: #fff; }
+.plugin-plan__telegram {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 46px;
+	margin-top: 10px;
+	border: 1px solid #bee3f6;
+	border-radius: 12px;
+	background: #f2faff;
+	color: #086798;
+	font-size: 15px;
+	font-weight: 700;
+	text-decoration: none;
+}
+.plugin-plan__telegram::before {
+	content: "";
+	width: 20px;
+	height: 20px;
+	background: currentColor;
+	-webkit-mask: url("../../images/telegram.svg") center / contain no-repeat;
+	mask: url("../../images/telegram.svg") center / contain no-repeat;
+}
+.plugin-plan__telegram:is(:hover, :focus-visible) {
+	color: #fff;
+	background: #0876ad;
+	border-color: #0876ad;
+}
 .plugin-plans > p { margin: 24px auto 0; text-align: center; font-size: 15px; }
 .plugin-choices { margin-top: 24px; }
 .plugin-choices > div, .plugin-estimate { display: grid; gap: 32px; grid-template-columns: 1fr 1.3fr; }
