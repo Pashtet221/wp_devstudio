@@ -66,7 +66,9 @@ function wpds_form_reject($reason, $message = 'Не удалось провер�
 		'honeypot' => 'Проверьте автозаполнение браузера и повторите отправку.',
 		'score' => 'Проверка reCAPTCHA не пройдена. Повторите позже или напишите нам в Telegram.',
 		'invalid_or_reused_token' => 'Проверка reCAPTCHA не удалась. Повторите отправку.',
+		'google_timeout_or_duplicate' => 'Время проверки истекло. Повторите отправку.',
 		'expired_token' => 'Время проверки истекло. Повторите отправку.',
+		'invalid_challenge_time' => 'Не удалось проверить время reCAPTCHA. Повторите попытку позже.',
 	];
 	$message = $messages[$reason] ?? $message;
 	// Only internal reason codes. Suppress bursts without storing request metadata.
@@ -75,11 +77,15 @@ function wpds_form_reject($reason, $message = 'Не удалось провер�
 		set_transient($key, 1, 60);
 		error_log('[WPDS form] reason=' . $reason);
 	}
+	$retry_token = in_array($reason, ['expired_token', 'google_timeout_or_duplicate'], true);
 	if (!empty($GLOBALS['wpds_cf7_validating'])) {
+		if ($retry_token) {
+			$GLOBALS['wpds_cf7_validating']->add_result_props(['retry_token' => true]);
+		}
 		throw new WPDS_CF7_Rejection($message);
 	}
 	if (wp_doing_ajax()) {
-		wp_send_json_error(['message' => $message, 'retry_token' => $reason === 'expired_token'], $status);
+		wp_send_json_error(['message' => $message, 'retry_token' => $retry_token], $status);
 	}
 	wp_die(esc_html($message), '', ['response' => $status, 'back_link' => true]);
 }
@@ -127,7 +133,7 @@ function wpds_form_verify_google($token, $action) {
 	if (($data['success'] ?? false) !== true) {
 		$codes = (array) ($data['error-codes'] ?? []);
 		if (in_array('timeout-or-duplicate', $codes, true)) {
-			wpds_form_reject('expired_token');
+			wpds_form_reject('google_timeout_or_duplicate');
 		}
 		if (array_intersect(['invalid-input-secret', 'missing-input-secret'], $codes)) {
 			wpds_form_reject('google_configuration', 'Проверка временно недоступна. Напишите нам в Telegram.', 503);
@@ -146,7 +152,10 @@ function wpds_form_verify_google($token, $action) {
 	}
 	$ts = $data['challenge_ts'] ?? '';
 	$issued = is_string($ts) && preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/D', $ts) ? strtotime($ts) : false;
-	if (!$issued || time() - $issued > 120 || $issued > time() + 5) {
+	if (!$issued || $issued > time() + 5) {
+		wpds_form_reject('invalid_challenge_time');
+	}
+	if (time() - $issued > 120) {
 		wpds_form_reject('expired_token');
 	}
 	// Google enforces single use. Also guard against duplicate successful responses.

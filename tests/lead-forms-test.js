@@ -65,6 +65,7 @@ test('draft uses the refreshed nonce, precedes Google and shares the final key w
 	const form = new Map([['action', 'smart_contact_form_submit'], ['name', 'Тест'], ['agree', '1'], ['_scf_nonce', 'stale']]);
 	form.elements = { namedItem: name => name === 'agree' ? consent : { value: form.get(name) } };
 	const window = {
+		addEventListener() {},
 		wpdsLeadConfig: { counter: 105971907, site_key: 'fixture', ajaxurl: '/ajax', inbox: true },
 		location: { pathname: '/services/opencart/' },
 		crypto: require('node:crypto').webcrypto,
@@ -158,4 +159,44 @@ test('native CF7 events without theme receipts, errors and unavailable analytics
 	emit('wpcf7mailsent', {});
 	window.ym = () => { throw Error('unavailable'); };
 	emit('wpcf7mailsent', {});
+});
+
+test('CF7 retries only explicit pre-mail expiry, once and with a different token', async () => {
+	const { window, goals, emit, requests } = fixture();
+	const form = new Map([['wpds_profile', 'smart_contact_form'], ['task', 'keep this text']]);
+	const listeners = new Map();
+	form.wpcf7 = {};
+	form.addEventListener = (name, fn) => listeners.set(name, fn);
+	form.removeEventListener = name => listeners.delete(name);
+	const tokens = [];
+	const expired = { status: 'aborted', retry_token: true };
+	const sent = { status: 'mail_sent', lead_id: 'accepted' };
+	const queue = [expired, sent, expired, expired, { status: 'mail_failed', retry_token: true }, null, expired];
+	window.wpcf7 = {
+		async submit() {
+			const formData = new Map();
+			listeners.get('wpcf7beforesubmit')({ detail: { formData } });
+			tokens.push(formData.get('g-recaptcha-response'));
+			const apiResponse = queue.shift();
+			if (!apiResponse) throw Error('network');
+			if (apiResponse === sent) emit('wpcf7mailsent', apiResponse);
+			listeners.get('wpcf7submit')({ detail: { apiResponse } });
+		}
+	};
+	const send = () => window.wpdsSubmitLead(form);
+	assert.equal((await send()).success, true);
+	assert.equal(tokens.length, 2);
+	assert.equal((await send()).success, false);
+	assert.equal(tokens.length, 4);
+	assert.equal((await send()).success, false);
+	assert.equal(tokens.length, 5);
+	await assert.rejects(send(), /подтвердить/);
+	assert.equal(tokens.length, 6);
+	window.grecaptcha.execute = () => 'same-token';
+	await assert.rejects(send(), /reCAPTCHA/);
+	assert.equal(tokens.length, 7);
+	assert.equal(new Set(tokens).size, 7);
+	assert.equal(goals.length, 1);
+	assert.equal(requests.length, 0);
+	assert.equal(form.get('task'), 'keep this text');
 });

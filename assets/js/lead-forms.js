@@ -1,6 +1,9 @@
 (() => {
 	'use strict';
 
+	// Keep the same pending submissions and drafts if an optimizer evaluates the bundle twice.
+	if (window.wpdsLeadFormsBound) return;
+
 	const actions = {
 		smart_contact_form_submit: 'smart_contact_form',
 		wpds_contact_submit: 'wpds_contact',
@@ -34,6 +37,7 @@
 	}
 
 	const pending = new WeakSet();
+	const lastTokens = new WeakMap();
 
 	const drafts = new WeakMap();
 
@@ -75,7 +79,7 @@
 		const timeout = setTimeout(() => controller.abort(), 4500);
 		try {
 			const res = await fetch(window.wpdsLeadConfig.ajaxurl, {
-				method: 'POST', credentials: 'same-origin', body, keepalive, signal: controller.signal
+				method: 'POST', credentials: 'same-origin', cache: 'no-store', body, keepalive, signal: controller.signal
 			});
 			const result = await res.json();
 			if (!res.ok || !result.success) throw new Error('inbox');
@@ -86,7 +90,8 @@
 	}
 
 	// Fetch fresh nonces for cached pages without sending any visitor fields.
-	function prepare(form, draft) {
+	function prepare(form, draft, refresh = false) {
+		if (refresh && !draft.preparing) draft.ready = null;
 		if (!draft.ready) {
 			const body = new FormData();
 			body.set('action', 'wpds_lead_prepare');
@@ -96,14 +101,19 @@
 				const field = form.elements.namedItem(name);
 				if (field) body.set(name, field.value);
 			}
+			draft.preparing = true;
 			draft.ready = inboxRequest(body).then(({ fields, delay }) => {
 				draft.waitUntil = Date.now() + delay * 1000;
-				draft.refreshed = Date.now();
+				// Keep the signed start time when refreshing a cached page's credentials.
+				for (const [name, value] of Object.entries(fields)) {
+					const field = form.elements.namedItem(name);
+					if (field) field.value = value;
+				}
 				return fields;
 			}).catch(() => {
 				draft.ready = null;
 				return {};
-			});
+			}).finally(() => { draft.preparing = false; });
 		}
 		return draft.ready;
 	}
@@ -141,47 +151,58 @@
 		}
 	}
 
+	function initDraft(form) {
+		if (drafts.has(form)) return;
+		const draft = draftFor(form);
+		if (!draft) return;
+		form.addEventListener('focusin', () => prepare(form, draftFor(form)));
+		const changed = () => {
+			const current = draftFor(form);
+			clearTimeout(current.timer);
+			current.revision++;
+			current.saved = false;
+			current.note.textContent = current.info;
+			if (!current.consent.checked || pending.has(form)) return;
+			current.timer = setTimeout(async () => {
+				const fields = await prepare(form, current);
+				if (pending.has(form) || drafts.get(form) !== current) return;
+				const body = new FormData(form);
+				for (const [key, value] of Object.entries(fields)) body.set(key, value);
+				await saveDraft(form, current, body);
+			}, 700);
+		};
+		form.addEventListener('input', changed);
+		form.addEventListener('change', changed);
+	}
+
 	function initDrafts() {
-		for (const form of document.forms) {
-			const draft = draftFor(form);
-			if (!draft) continue;
-			if (form.matches('.wpds-cf7')) {
-				// CF7's regular submit listener would send before the async token is ready.
-				form.addEventListener('submit', event => {
-					event.preventDefault();
-					event.stopImmediatePropagation();
-					if (pending.has(form)) return;
-					window.wpdsSubmitLead(form).catch(error => {
-						draftFor(form).note.textContent = error.message;
-					});
-				}, true);
-			}
-			form.addEventListener('focusin', () => prepare(form, draftFor(form)));
-			const changed = () => {
-				const current = draftFor(form);
-				clearTimeout(current.timer);
-				current.revision++;
-				current.saved = false;
-				current.note.textContent = current.info;
-				if (!current.consent.checked || pending.has(form)) return;
-				current.timer = setTimeout(async () => {
-					const fields = await prepare(form, current);
-					if (pending.has(form) || drafts.get(form) !== current) return;
-					const body = new FormData(form);
-					for (const [key, value] of Object.entries(fields)) body.set(key, value);
-					await saveDraft(form, current, body);
-				}, 700);
-			};
-			form.addEventListener('input', changed);
-			form.addEventListener('change', changed);
-			window.addEventListener('pagehide', () => {
-				const current = drafts.get(form);
-				if (current?.timer && !pending.has(form)) saveDraft(form, current, new FormData(form), true);
-			});
-		}
+		for (const form of document.forms) initDraft(form);
 	}
 
 	if (window.wpdsLeadConfig?.inbox) {
+		window.wpdsLeadFormsBound = true;
+		window.addEventListener('pagehide', () => {
+			for (const form of document.forms) {
+				const current = drafts.get(form);
+				if (current?.timer && !pending.has(form)) saveDraft(form, current, new FormData(form), true);
+			}
+		});
+		// Delegate so forms inserted by a modal use the same preflight as static forms.
+		document.addEventListener('focusin', event => {
+			const form = event.target.closest('form.wpds-cf7');
+			if (form) initDraft(form);
+		}, true);
+		document.addEventListener('submit', event => {
+			const form = event.target;
+			if (!form.matches('form.wpds-cf7')) return;
+			event.preventDefault();
+			event.stopImmediatePropagation();
+			if (pending.has(form)) return;
+			initDraft(form);
+			window.wpdsSubmitLead(form).catch(error => {
+				draftFor(form).note.textContent = error.message;
+			});
+		}, true);
 		if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDrafts);
 		else initDrafts();
 	}
@@ -207,10 +228,12 @@
 
 	async function sendCF7(form, body) {
 		const error = new Error('Не удалось подтвердить отправку. Данные остались в форме. Повторите попытку.');
-		if (!window.wpcf7?.submit || !form.wpcf7) throw error;
+		if (!window.wpcf7?.submit) throw error;
+		if (!form.wpcf7) window.wpcf7.init(form);
 		let reply;
 		const populate = event => {
 			// Use the same snapshot as the draft, with refreshed nonces and a single-use token.
+			if (!body.has('_wpnonce')) event.detail.formData.delete('_wpnonce');
 			for (const [name, value] of body) event.detail.formData.set(name, value);
 		};
 		const receive = event => { reply = event.detail.apiResponse; };
@@ -242,8 +265,12 @@
 			const draft = cfg.inbox && draftFor(form);
 			if (draft) {
 				clearTimeout(draft.timer);
-				if (Date.now() - draft.refreshed > 3600000) draft.ready = null;
-				const fields = await prepare(form, draft);
+				// A tab can outlive a nonce or resume under a different login session.
+				const fields = await prepare(form, draft, true);
+				// If admin-ajax is unavailable, the server can still validate the rendered fields.
+				if (body.has('wpds_profile') && Object.keys(fields).length && !fields._wpnonce) {
+					body.delete('_wpnonce');
+				}
 				for (const [key, value] of Object.entries(fields)) body.set(key, value);
 				await saveDraft(form, draft, body);
 				stamp(body, draft);
@@ -254,11 +281,21 @@
 			let response, result;
 			for (let attempt = 0; attempt < 2; attempt++) {
 				const token = await tokenFor(action, cfg.site_key);
+				if (lastTokens.get(form) === token) {
+					throw new Error('Не удалось обновить reCAPTCHA. Повторите отправку.');
+				}
+				lastTokens.set(form, token);
 				if (draft) draft.note.textContent = 'Проверяем заявку…';
 				body.set('g-recaptcha-response', token);
 				if (body.has('wpds_profile')) {
 					result = await sendCF7(form, body);
 					response = { ok: true };
+					// Only the server guard can authorize a retry before any mail was sent.
+					if (attempt === 0 && result.data.status === 'aborted' && result.data.retry_token === true) {
+						const output = form.querySelector?.('.wpcf7-response-output');
+						if (output) output.textContent = '';
+						continue;
+					}
 					break;
 				}
 				response = await fetch(url, {

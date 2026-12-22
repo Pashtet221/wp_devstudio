@@ -143,7 +143,7 @@ add_action('wpcf7_before_send_mail', function ($form, &$abort, $submission) {
 	if ('case' === $key) {
 		$post['contact_type'] = 'phone';
 	}
-	$GLOBALS['wpds_cf7_validating'] = true;
+	$GLOBALS['wpds_cf7_validating'] = $submission;
 	try {
 		wpds_form_guard($action, $post);
 		$p = wp_unslash($post);

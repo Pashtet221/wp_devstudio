@@ -220,3 +220,27 @@ foreach (['missing', 'forged', 'accepted', 'duplicate', 'retry'] as $i => $scena
 	if ('duplicate' === $scenario) $hooks['wpcf7_mail_failed']($cf7);
 }
 echo "PASS CF7 direct requests, trusted profile, duplicate prevention, retry and single transport\n";
+
+$submission = new class {
+	public $props = [];
+	function set_response($message) {}
+	function add_result_props($props) { $this->props = $props; }
+};
+foreach ([
+	['google_timeout_or_duplicate', ['success'=>false, 'error-codes'=>['timeout-or-duplicate']], true],
+	['expired_token', ['challenge_ts'=>gmdate('c', time()-125)], true],
+	['invalid_challenge_time', ['challenge_ts'=>'bad'], false],
+	['score', ['score'=>0.1], false],
+] as $i => [$reason, $override, $retry]) {
+	$_SERVER['REMOTE_ADDR'] = '192.0.2.' . ($i+200);
+	$_POST = ['g-recaptcha-response'=>'expiry-'.$i] + $b;
+	$google = $override + ['success'=>true,'score'=>0.9,'action'=>'ds_bottom_form','hostname'=>'wpdevstudio.ru','challenge_ts'=>gmdate('c')];
+	$abort = false;
+	$submission->props = [];
+	$hooks['wpcf7_before_send_mail']($cf7, $abort, $submission);
+	if (!$abort || ($submission->props['retry_token'] ?? false) !== $retry
+		|| !get_transient('wpds_log_'.$reason) || $before !== $calls) {
+		throw new Exception('CF7 retry policy: '.$reason);
+	}
+}
+echo "PASS CF7 expiry reasons and pre-mail retry policy\n";

@@ -215,7 +215,9 @@ function wpds_lead_admin() {
 	];
 	$reasons = [
 		'score' => 'Низкая оценка reCAPTCHA', 'invalid_or_reused_token' => 'Недействительный токен',
-		'expired_token' => 'Токен просрочен или уже использован', 'wrong_host' => 'Домен не совпал',
+		'google_timeout_or_duplicate' => 'Google отклонил просроченный или использованный токен',
+		'invalid_challenge_time' => 'Некорректное время проверки Google',
+		'expired_token' => 'Возраст проверки Google превышает 120 секунд', 'wrong_host' => 'Домен не совпал',
 		'wrong_action' => 'Действие не совпало', 'google_unavailable' => 'Google недоступен',
 		'google_configuration' => 'Проверьте секретный ключ reCAPTCHA', 'missing_token' => 'Нет токена',
 		'time_trap' => 'Слишком быстро или устарела страница', 'duplicate' => 'Повтор заявки',
