@@ -219,6 +219,16 @@ function wpds_form_guard($action, $raw) {
 			wpds_form_reject('length', 'Сократите текст заявки или проверьте контакт.', 422);
 		}
 	}
+	if ($action === 'smart_contact_form') {
+		if (($p['plugin_plan'] ?? '') !== '' && !isset(wpds_plugin_plans()[$p['plugin_plan']])) {
+			wpds_form_reject('plugin_plan', 'Выберите тариф из списка.', 422);
+		}
+		$plugin_url = $p['plugin_url'] ?? '';
+		if ($plugin_url !== '' && (strlen($plugin_url) > 2048 || !preg_match('~^https?://~i', $plugin_url)
+			|| !filter_var($plugin_url, FILTER_VALIDATE_URL) || wp_parse_url($plugin_url, PHP_URL_USER) !== null)) {
+			wpds_form_reject('plugin_url', 'Проверьте ссылку на плагин. Начните с https:// или http://.', 422);
+		}
+	}
 	$url = trim($p[$action === 'smart_contact_form' ? 'site_url' : 'website'] ?? '');
 	if (preg_match('~^[a-z][a-z0-9+.-]*://~i', $url) && !preg_match('~^https?://~i', $url)) {
 		wpds_form_reject('url', 'Проверьте адрес сайта.', 422);

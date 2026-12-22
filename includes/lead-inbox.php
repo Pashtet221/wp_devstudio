@@ -31,6 +31,7 @@ function wpds_lead_labels() {
 	return [
 		'name' => 'Имя', 'contact' => 'Контакт', 'contact_type' => 'Способ связи',
 		'phone' => 'Телефон', 'email' => 'Email', 'site_url' => 'Сайт', 'website' => 'Сайт',
+		'plugin_plan' => 'Тариф', 'plugin_url' => 'Текущий плагин',
 		'task' => 'Задача', 'message' => 'Сообщение', 'comment' => 'Комментарий',
 		'calc_name' => 'Имя', 'calc_phone' => 'Телефон', 'calc_task' => 'Задача',
 		'calc_payload' => 'Параметры расчёта', 'product_id' => 'ID плагина',

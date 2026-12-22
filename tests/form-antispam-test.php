@@ -42,6 +42,7 @@ function wp_remote_retrieve_body($r) { return json_encode($r); }
 function wp_parse_url($url, $part) { return parse_url($url, $part); }
 function home_url() { return 'https://wpdevstudio.ru'; }
 function is_email($s) { return filter_var($s, FILTER_VALIDATE_EMAIL); }
+function esc_url_raw($url) { return filter_var($url, FILTER_SANITIZE_URL); }
 function sanitize_email($s) { return trim($s); }
 function sanitize_text_field($s) { return trim(strip_tags($s)); }
 function sanitize_textarea_field($s) { return sanitize_text_field($s); }
@@ -144,6 +145,10 @@ attempt($calc, ['calc_payload'=>'{}']+$forms[$calc], '400');
 $payload['total']++;
 attempt($calc, ['calc_payload'=>json_encode($payload)]+$forms[$calc], '400');
 $smart = 'smart_contact_form_submit';
+attempt($smart, ['plugin_plan'=>'unknown']+$forms[$smart], '422');
+attempt($smart, ['plugin_url'=>'javascript:alert(1)']+$forms[$smart], '422');
+attempt($smart, ['plugin_url'=>'https://user:pass@example.org/']+$forms[$smart], '422');
+attempt($smart, ['plugin_plan'=>'Интеграция','plugin_url'=>'https://example.org/plugin/','task'=>'Нужно передать оплаченный заказ в CRM']+$forms[$smart], 'accepted');
 attempt($smart, ['_scf_time'=>'']+$forms[$smart], '400');
 attempt($smart, ['contact'=>'not-email']+$forms[$smart], '422');
 attempt($smart, ['contact_type'=>'phone','contact'=>$phone['phone']]+$forms[$smart], 'accepted');

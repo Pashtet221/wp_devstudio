@@ -116,6 +116,10 @@ function wpds_cf7_render($key, $args = []) {
 	$elements = static function ($html) use ($action, $trap, $args) {
 		$name = 'smart_contact_form' === $action ? 'scf_extra' : $trap;
 		$hp = '<div hidden><input type="text" name="' . esc_attr($name) . '" tabindex="-1" autocomplete="off"></div>';
+		if (($args['plugin_brief'] ?? '') === 'yes') {
+			$html = str_replace(['Ссылка на текущий магазин', 'Ссылка на магазин, например https://example.ru'], ['Адрес сайта', 'Адрес сайта (URL)'], $html);
+			$hp .= wpds_plugin_brief_fields();
+		}
 		return $hp . str_replace('WPDS_TASK', esc_attr($args['task_placeholder'] ?? 'Расскажите о задаче'), $html);
 	};
 	add_filter('wpcf7_autop_or_not', '__return_false');
@@ -159,6 +163,12 @@ add_action('wpcf7_before_send_mail', function ($form, &$abort, $submission) {
 				}
 				if (!$name || mb_strlen($task) < 20) {
 					wpds_form_reject('required_text', 'Укажите имя и опишите задачу минимум в 20 символах.');
+				}
+				if (!empty($p['plugin_plan'])) {
+					$mail['body'] .= "\nТариф: [plugin_plan]";
+				}
+				if (!empty($p['plugin_url'])) {
+					$mail['body'] .= "\nТекущий плагин: [plugin_url]";
 				}
 				$fields = [$name, $contact, $task, $p['site_url'] ?? ''];
 				break;

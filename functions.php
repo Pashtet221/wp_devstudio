@@ -381,6 +381,7 @@ function wpds_get_form_notification_recipients($primary = '') {
     return array_values(array_unique(array_filter($recipients, 'is_email')));
 }
 
+require_once __DIR__ . '/includes/plugin-service.php';
 require_once get_stylesheet_directory() . '/includes/form-antispam.php';
 require_once get_stylesheet_directory() . '/includes/lead-inbox.php';
 require_once __DIR__ . '/includes/contact-form-7.php';
@@ -437,6 +438,12 @@ function scf_process_submission($post) {
     $message .= "Контакт: " . ($contact ?: '—') . "\n\n";
     if ($site_url !== '') {
         $message .= "Сайт: {$site_url}\n\n";
+    }
+    if (!empty($post['plugin_plan'])) {
+        $message .= "Тариф: " . sanitize_text_field(wp_unslash($post['plugin_plan'])) . "\n";
+    }
+    if (!empty($post['plugin_url'])) {
+        $message .= "Текущий плагин: " . esc_url_raw(wp_unslash($post['plugin_url'])) . "\n";
     }
     $message .= "Описание задачи:\n{$task}\n\n";
     $message .= "Страница: " . ($referer ?: '—') . "\n";
@@ -512,6 +519,7 @@ function smart_contact_form_ajax_handle() {
 add_shortcode('smart_contact_form', function ($atts) {
     $atts = shortcode_atts([
         'show_site_url' => 'no',
+        'plugin_brief' => 'no',
         'task_placeholder' => 'Расскажите о задаче. Например: нужен интернет-магазин на WooCommerce, доработка существующего сайта или новый функционал.',
     ], $atts, 'smart_contact_form');
 
@@ -819,7 +827,7 @@ add_shortcode('smart_contact_form', function ($atts) {
       }
     });
 
-    setType('email');
+    setType(field.closest('.plugin-service') ? 'telegram' : 'email');
   }
 
 
@@ -928,11 +936,12 @@ add_shortcode('smart_contact_form', function ($atts) {
             </div>
         </div>
 
+        <?php if ($atts['plugin_brief'] === 'yes') echo wpds_plugin_brief_fields(); ?>
         <?php if ($atts['show_site_url'] === 'yes') : ?>
             <label class="field TariffsWithForm_formField__w5Pz5 scfTaskField">
-                <span class="screen-reader-text">Ссылка на текущий магазин</span>
+                <span class="screen-reader-text"><?php echo $atts['plugin_brief'] === 'yes' ? 'Адрес сайта' : 'Ссылка на текущий магазин'; ?></span>
                 <input class="scfTask" type="url" inputmode="url" name="site_url" maxlength="2048"
-                       placeholder="Ссылка на магазин, например https://example.ru">
+                       placeholder="<?php echo $atts['plugin_brief'] === 'yes' ? 'Адрес сайта (URL)' : 'Ссылка на магазин, например https://example.ru'; ?>">
             </label>
         <?php endif; ?>
 
