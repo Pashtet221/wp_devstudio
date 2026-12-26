@@ -17,7 +17,7 @@ $title = '';
 
 if (is_post_type_archive('service')) {
 	$title = 'Услуги';
-} elseif (is_post_type_archive('case')) {
+} elseif (is_post_type_archive('case') || is_page_template('page-cases.php')) {
 	$title = 'Кейсы';
 } elseif (is_home()) {
 	$title = 'Блог';

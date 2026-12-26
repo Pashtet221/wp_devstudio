@@ -108,7 +108,21 @@ get_header();
         <?php endif; ?>
       </form>
 
-      <nav class="wpds-cases__filters" aria-label="Фильтр кейсов">
+      <?php
+      $filter_label = 'Все рубрики';
+      if ($active_term !== '' && !is_wp_error($terms)) {
+        foreach ($terms as $term) {
+          if ($term->slug === $active_term) {
+            $filter_label = $term->name;
+            break;
+          }
+        }
+      }
+      ?>
+      <button type="button" class="wpds-cases__toggle" aria-controls="cases-filters" aria-expanded="false" hidden>
+        <?php echo esc_html($filter_label); ?>
+      </button>
+      <nav id="cases-filters" class="wpds-cases__filters" aria-label="Фильтр кейсов">
         <a class="wpds-pill <?php echo ($active_term === '') ? 'is-active' : ''; ?>"
            href="<?php echo esc_url(wpds_cases_url(['cat' => '', 'paged' => 1])); ?>">
           Все
@@ -123,6 +137,15 @@ get_header();
           <?php endforeach; ?>
         <?php endif; ?>
       </nav>
+      <script>
+        (() => {
+          const toggle = document.querySelector('.wpds-cases__toggle');
+          toggle.addEventListener('click', () => {
+            toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+          });
+          toggle.hidden = false;
+        })();
+      </script>
     </div>
 
     <?php if ($q->have_posts()): ?>
@@ -281,11 +304,13 @@ get_header();
 }
 .wpds-input:focus{ border-color: rgba(0,0,0,.22); }
 
+.wpds-cases__toggle{ display:none; }
 .wpds-cases__filters{ display:flex; gap: 10px; flex-wrap: wrap; justify-content:flex-end; }
 
 .wpds-pill{
   display:inline-flex; align-items:center; justify-content:center;
-  height: 40px; padding: 0 14px;
+  min-height: 40px; padding: 9px 14px; box-sizing: border-box;
+  max-width: 100%; line-height: 1.4; overflow-wrap: anywhere;
   border-radius: 999px;
   border: 1px solid rgba(0,0,0,.10);
   text-decoration:none;
@@ -418,6 +443,27 @@ get_header();
   .wpds-cases__search{ max-width: none; }
 }
 @media (max-width: 640px){
+  .wpds-cases{ padding-top: 24px; }
+  .wpds-cases .wpds-h1{ font-size: clamp(25px, 7vw, 30px); line-height: 1.15; text-wrap: balance; }
+  .wpds-cases .wpds-subtitle{ margin-top: 10px; font-size: 15px; line-height: 1.5; }
+  .wpds-cases__toolbar{ gap: 10px; padding: 14px 0 20px; }
+  .wpds-cases__search{ display:grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+  .wpds-cases__search .wpds-input{ min-width: 0; box-sizing: border-box; font-size: 16px; }
+  .wpds-cases__search a{ grid-column: 1 / -1; }
+  .wpds-cases__toggle:not([hidden]){
+    display:flex; justify-content:space-between; align-items:center; gap:14px;
+    min-height:46px; padding:10px 16px; background:#fff; color:inherit;
+    border:1px solid rgba(0,0,0,.15); border-radius:14px;
+    font:inherit; text-align:left; overflow-wrap:anywhere; cursor:pointer;
+  }
+  .wpds-cases__toggle::after{
+    content:""; flex:none; width:8px; height:8px; border:solid currentColor;
+    border-width:0 2px 2px 0; transform:rotate(45deg) translate(-2px,-2px);
+  }
+  .wpds-cases__toggle[aria-expanded="true"]::after{ transform:rotate(225deg); }
+  .wpds-cases__toggle:not([hidden])[aria-expanded="false"] + .wpds-cases__filters{ display:none; }
+  .wpds-cases__filters{ flex-direction:column; gap:4px; }
+  .wpds-cases__filters .wpds-pill{ justify-content:flex-start; border-radius:12px; min-height:44px; }
   .wpds-cases__hero{ flex-direction: column; align-items:flex-start; }
   .wpds-cases__grid{ grid-template-columns: 1fr; }
   .wpds-cta__inner{ flex-direction: column; align-items:flex-start; }
