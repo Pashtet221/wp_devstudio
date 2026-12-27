@@ -2,7 +2,8 @@
 defined('ABSPATH') || exit;
 
 // Reuse the Rank Math graph and identifiers. Leave editor-defined schemas alone.
-add_filter('rank_math/json_ld', static function ($graph) {
+// Match resolved IDs after Rank Math finishes building the graph.
+add_filter('rank_math/schema/validated_data', static function ($graph) {
     if (!is_array($graph)) {
         return $graph;
     }
