@@ -1,0 +1,76 @@
+{
+  "1004": {
+    "post_type": "service",
+    "slug": "razrabotka-lichnogo-kabineta-na-wordpress",
+    "modified": "2026-06-26T23:56:01+03:00",
+    "title": "Разработка личного кабинета на WordPress",
+    "featured_media": 0,
+    "url": "https://wpdevstudio.ru/services/razrabotka-lichnogo-kabineta-na-wordpress/",
+    "seo_title": "Разработка личного кабинета на WordPress",
+    "meta_description": "Создам личный кабинет на WordPress: роли, профили, документы, заказы и индивидуальные функции. Проектирование логики и безопасная реализация.",
+    "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "seo_file": "2a56124e277599094ae7d6aec5e42f1837a2e01e0440d89ecc859452ddb2069e"
+  },
+  "1009": {
+    "post_type": "service",
+    "slug": "razrabotka-plaginov-dlya-wordpress",
+    "modified": "2026-06-27T00:21:25+03:00",
+    "title": "Разработка плагинов для WordPress",
+    "featured_media": 0,
+    "url": "https://wpdevstudio.ru/services/razrabotka-plaginov-dlya-wordpress/",
+    "seo_title": "Разработка плагинов WordPress на заказ",
+    "meta_description": "Разработка плагина WordPress под бизнес-задачу: уникальная логика, интеграции и доработка функций. Совместимость и поддерживаемый код.",
+    "content_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "seo_file": "303df4ddd6afcf5afaf580b591d547c6b16eb07731aaf543ea4fc180a1647605"
+  },
+  "1150": {
+    "post_type": "post",
+    "slug": "dorabotka-woocommerce-magazina",
+    "modified": "2026-11-13T20:15:31+03:00",
+    "title": "Доработка WooCommerce-магазина: новый функционал для работающего бизнеса",
+    "featured_media": 1153,
+    "url": "https://wpdevstudio.ru/dorabotka-woocommerce-magazina/",
+    "seo_title": "Доработка WooCommerce сайта для работающего бизнеса",
+    "meta_description": "Кастомная доработка WooCommerce-магазина: checkout, скидки, доставка, API-интеграции, автоматизация и разработка плагинов для действующего сайта.",
+    "content_sha256": "a1b0e1f744f7cb89415289f34e3d061be718553f23e76dbcf56d686341cb9a41",
+    "content_file": "263914be959405228903dbfe5acde3a969941dce22f92ff07a4b82542cc725da",
+    "seo_file": "60fc1f52b97b18b887d46d78cb03a06eb1cc0dfb7203921df4bd75afc4a878ef"
+  },
+  "429": {
+    "post_type": "post",
+    "slug": "skolko-stoit-sajt-na-wordpress-v-2026",
+    "modified": "2026-11-01T12:32:35+03:00",
+    "title": "Сколько стоит сайт на WordPress в 2026",
+    "featured_media": 434,
+    "url": "https://wpdevstudio.ru/skolko-stoit-sajt-na-wordpress-v-2026/",
+    "seo_title": "Сколько стоит сайт на WordPress в 2026",
+    "meta_description": "Сколько стоит сайт на WordPress в 2026 году: цены на разные типы сайтов, состав работ, дополнительные расходы и факторы итогового бюджета.",
+    "content_sha256": "d0d08072dc9e0e2674aa778a405e22efa74c466cbef56ca658163d117b1a731c",
+    "content_file": "ab2678b69a41df97064afebcfbb73674767bea1abd21f2f54b3158edf9f6a9cd",
+    "seo_file": "855aab28dec2370f4b776fae9ead8040b2c1fe3c663ad4adf10b5a9b52350d43"
+  },
+  "629": {
+    "post_type": "page",
+    "slug": "glavnaya",
+    "modified": "2026-06-09T19:59:24+03:00",
+    "title": "Разработка сайтов на WordPress и WooCommerce под ключ",
+    "featured_media": 0,
+    "url": "https://wpdevstudio.ru/",
+    "seo_title": "Разработка сайтов, интернет-магазинов и кастомных модулей на WordPress и 1С-Битрикс",
+    "meta_description": "Разрабатываю сайты, магазины на WooCommerce и 1С-Битрикс, плагины и модули. Настраиваю обмен с 1С и дорабатываю проекты. Общение напрямую с разработчиком.",
+    "content_sha256": "d422f2c1e29cddc082877e1fb52e54642f609ed13db67a2ae7ffba9b59208d06",
+    "seo_file": "6f3f6dfedc146cb73658a285c5efcdc151bd0d63622c1c7c49ddf05a176a8fbe"
+  },
+  "934": {
+    "post_type": "service",
+    "slug": "perenos-sajta-s-1s-bitriks-na-wordpress",
+    "modified": "2026-06-15T14:39:44+03:00",
+    "title": "Перенос сайта с 1С-Битрикс на WordPress",
+    "featured_media": 0,
+    "url": "https://wpdevstudio.ru/services/perenos-sajta-s-1s-bitriks-na-wordpress/",
+    "seo_title": "Перенос сайта с 1С-Битрикс на WordPress",
+    "meta_description": "Перенесу сайт с 1С-Битрикс на WordPress: контент, каталог, пользователей и важные SEO-данные. Настрою функционал и проверю результат миграции.",
+    "content_sha256": "338c345084ed30098468b41c7ee706e6b6acf0011b6950a8e538016388ede0f7",
+    "seo_file": "f2046e6075dfeb6403e132b81047118220b0d6b7632f7c2bd6dd1ec5e0cda6bf"
+  }
+}
