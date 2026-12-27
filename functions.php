@@ -4583,50 +4583,108 @@ function wpds_small_fixes_description() {
  * Home services calculator: ACF data, defaults and lead delivery.
  */
 function wpds_home_calculator_default_services() {
+	$ssl = ['title' => 'Настройка SSL и HTTPS', 'price' => 1500];
 	return [
 		[
 			'key' => 'business-card',
 			'title' => 'Сайт-визитка',
-			'description' => 'Быстрый запуск презентационного сайта для услуг, эксперта или компании.',
+			'description' => 'Презентация услуг компании или специалиста с формой заявки.',
 			'base_price' => 45000,
+			'included' => implode("\n", [
+				'Структура страницы и макет в Figma для компьютера и телефона',
+				'Адаптивная вёрстка и интеграция с WordPress',
+				'Блоки об услугах, компании, примерах работ и контактах',
+				'Форма обратной связи с защитой от спама и доставкой заявок на почту',
+				'Базовая SEO-оптимизация, проверка ссылок и отправки формы',
+				'Инструкция по замене текстов и фотографий в админке',
+			]),
 			'options' => [
-				['title' => 'Настройка SSL', 'price' => 3000],
+				['title' => 'Дополнительная страница услуги', 'price' => 7500],
+				['title' => 'Галерея работ с фильтрами', 'price' => 10000],
+				['title' => 'Онлайн-запись на консультацию', 'price' => 15000],
+				['title' => 'Уведомления о заявках в Telegram', 'price' => 5000],
 				['title' => 'Подключение домена', 'price' => 2500],
-				['title' => 'Индивидуальный дизайн', 'price' => 28000],
-				['title' => 'Адаптивная вёрстка', 'price' => 18000],
-				['title' => 'Натяжка на WordPress', 'price' => 22000],
-				['title' => 'Базовая SEO-структура', 'price' => 9000],
+				$ssl,
 			],
 		],
 		[
 			'key' => 'online-store',
 			'title' => 'Интернет-магазин',
-			'description' => 'Индивидуальная разработка магазина на WooCommerce с каталогом, корзиной, заказами и оплатой.',
+			'description' => 'Индивидуальный дизайн и разработка магазина на WooCommerce.',
 			'base_price' => 120000,
+			'included' => implode("\n", [
+				'Макеты в Figma для компьютера и телефона — главная, каталог, карточка товара, корзина, оформление заказа и личный кабинет',
+				'Адаптивная вёрстка и интеграция с WordPress и WooCommerce',
+				'Настройка категорий, фильтров, размеров и цветов. Загрузка тестовых товаров',
+				'Корзина, оформление заказа, базовые способы оплаты и доставки, письма о заказах',
+				'Базовая SEO-оптимизация и настройка редактируемых SEO-полей',
+				'Проверка выбора вариаций, пересчёта корзины и оформления тестового заказа',
+				'Инструкция по добавлению товаров, изменению остатков и обработке заказов',
+			]),
 			'options' => [
-				['title' => 'Страница оформления заказа', 'price' => 18000],
-				['title' => 'Умная корзина', 'price' => 22000],
-				['title' => 'Личный кабинет', 'price' => 26000],
-				['title' => 'Подключение платёжных плагинов', 'price' => 16000],
-				['title' => 'Интеграция доставки', 'price' => 18000],
-				['title' => 'Импорт товаров', 'price' => 14000],
+				['title' => 'Импорт товаров из CSV или Excel', 'price' => 15000],
+				['title' => 'Интеграция СДЭК', 'price' => 20000],
+				['title' => 'Синхронизация цен и остатков', 'price' => 30000],
+				['title' => 'Плагин «Готовые образы»', 'price' => 30000],
+				['title' => 'Выгрузка товаров в YML', 'price' => 15000],
+				$ssl,
 			],
 		],
 		[
 			'key' => 'classifieds',
 			'title' => 'Доска объявлений',
-			'description' => 'Площадка объявлений с категориями, кабинетами пользователей и монетизацией.',
-			'base_price' => 120000,
+			'description' => 'Площадка на WordPress для публикации предложений и поиска по рубрикам.',
+			'base_price' => 150000,
+			'included' => implode("\n", [
+				'Макеты в Figma — главная, список и карточка объявления, форма подачи и кабинет автора',
+				'Адаптивная вёрстка и интеграция с WordPress',
+				'Рубрики, поля объявлений, поиск и фильтры по параметрам',
+				'Регистрация, публикация и редактирование объявлений из личного кабинета',
+				'Проверка объявлений администратором и связь с автором',
+				'Базовая SEO-оптимизация, тестирование публикации и инструкция для модератора',
+			]),
 			'options' => [
-				['title' => 'Геолокация и карта', 'price' => 30000],
-				['title' => 'Подача объявлений с фронтенда', 'price' => 26000],
-				['title' => 'Премиум-размещения', 'price' => 24000],
-				['title' => 'Модерация объявлений', 'price' => 16000],
-				['title' => 'Чаты или быстрые контакты', 'price' => 28000],
-				['title' => 'Расширенный поиск и фильтры', 'price' => 22000],
+				['title' => 'Объявления на карте и поиск по радиусу', 'price' => 30000],
+				['title' => 'Платное продвижение объявлений', 'price' => 24000],
+				['title' => 'Личные сообщения пользователей', 'price' => 28000],
+				['title' => 'Подписка на новые объявления', 'price' => 15000],
+				['title' => 'Рейтинг и отзывы об авторах', 'price' => 20000],
+				$ssl,
 			],
 		],
 	];
+}
+
+// Replace only complete legacy option sets. Preserve individually edited ACF plans.
+function wpds_home_calculator_legacy_options($key, $options) {
+	$legacy = [
+		'business-card' => [
+			'Настройка SSL' => 3000,
+			'Подключение домена' => 2500,
+			'Индивидуальный дизайн' => 28000,
+			'Адаптивная вёрстка' => 18000,
+			'Натяжка на WordPress' => 22000,
+			'Базовая SEO-структура' => 9000,
+		],
+		'online-store' => [
+			'Страница оформления заказа' => 18000,
+			'Умная корзина' => 22000,
+			'Личный кабинет' => 26000,
+			'Подключение платёжных плагинов' => 16000,
+			'Интеграция доставки' => 18000,
+			'Импорт товаров' => 14000,
+		],
+		'classifieds' => [
+			'Геолокация и карта' => 30000,
+			'Подача объявлений с фронтенда' => 26000,
+			'Премиум-размещения' => 24000,
+			'Модерация объявлений' => 16000,
+			'Чаты или быстрые контакты' => 28000,
+			'Расширенный поиск и фильтры' => 22000,
+		],
+	];
+	return isset($legacy[$key]) && count($options) === count($legacy[$key])
+		&& array_column($options, 'price', 'title') == $legacy[$key];
 }
 
 function wpds_home_calculator_normalize_price($price) {
@@ -4667,6 +4725,7 @@ function wpds_home_calculator_get_content($post_id = 0) {
 	if (!empty($acf_services) && is_array($acf_services)) {
 		$services = [];
 
+		$defaults = array_column($content['services'], null, 'key');
 		foreach ($acf_services as $index => $service) {
 			$title = isset($service['title']) ? sanitize_text_field($service['title']) : '';
 			if ($title === '') {
@@ -4690,12 +4749,20 @@ function wpds_home_calculator_get_content($post_id = 0) {
 
 			$key = sanitize_title($service['key'] ?? $title) ?: 'service-' . $index;
 			$base_price = wpds_home_calculator_normalize_price($service['base_price'] ?? 0);
-			// ACF may still contain the original default row saved before the rate change.
-			if ($key === 'online-store' && $title === 'Интернет-магазин' && $base_price === 90000
+			$default = $defaults[$key] ?? null;
+			$included = sanitize_textarea_field($service['included'] ?? '');
+			if ($key === 'online-store' && $title === $default['title'] && $base_price === 90000
 				&& ($service['description'] ?? '') === 'WooCommerce-магазин с каталогом, корзиной, заказами и оплатой.') {
-				$store = array_column($content['services'], null, 'key')['online-store'];
-				$base_price = $store['base_price'];
-				$service['description'] = $store['description'];
+				$base_price = $default['base_price'];
+			}
+			if ($default && $title === $default['title'] && $included === ''
+				&& wpds_home_calculator_legacy_options($key, $options)) {
+				$options = $default['options'];
+				$included = $default['included'];
+				$service['description'] = $default['description'];
+				if (($key === 'online-store' && $base_price === 90000) || ($key === 'classifieds' && $base_price === 120000)) {
+					$base_price = $default['base_price'];
+				}
 			}
 
 			$services[] = [
@@ -4703,6 +4770,7 @@ function wpds_home_calculator_get_content($post_id = 0) {
 				'title' => $title,
 				'description' => isset($service['description']) ? wp_strip_all_tags($service['description']) : '',
 				'base_price' => $base_price,
+				'included' => $included,
 				'options' => $options,
 			];
 		}
@@ -4778,7 +4846,10 @@ function wpds_home_calculator_details($post) {
 	$message .= "Описание задачи:\n{$task}\n\n";
 	$details = "Тип сайта: {$service_title}\n";
 	$details .= "Базовая стоимость: " . number_format_i18n($base_price, 0) . " ₽\n";
-	$details .= "Выбранные услуги:\n";
+	if (!empty($service['included'])) {
+		$details .= "В базовой стоимости:\n" . $service['included'] . "\n";
+	}
+	$details .= "Дополнительные услуги:\n";
 
 	if (!empty($options)) {
 		foreach ($options as $option) {
@@ -4925,6 +4996,13 @@ add_action('acf/init', function () {
 						'name' => 'description',
 						'type' => 'textarea',
 						'rows' => 2,
+					],
+					[
+						'key' => 'field_wpds_home_calculator_service_included',
+						'label' => 'Входит в стоимость (по одной работе на строку)',
+						'name' => 'included',
+						'type' => 'textarea',
+						'rows' => 7,
 					],
 					[
 						'key' => 'field_wpds_home_calculator_service_options',

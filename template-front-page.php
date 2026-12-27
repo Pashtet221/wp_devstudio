@@ -266,9 +266,16 @@ $calculator_services = $calculator['services'];
           </div>
 
           <div class="wpds-calc__panel wpds-calc__panel--options">
+            <div class="wpds-calc__included" data-calc-package hidden>
+              <div class="wpds-calc__head">
+                <strong>Входит в стоимость</strong>
+                <span data-calc-base></span>
+              </div>
+              <ul data-calc-included></ul>
+            </div>
             <div class="wpds-calc__head">
-              <span>Доступные услуги</span>
-              <strong>можно выбрать несколько</strong>
+              <strong>Дополнительные работы</strong>
+              <span>по желанию</span>
             </div>
             <div class="wpds-calc__options" data-calc-options></div>
           </div>
@@ -310,7 +317,7 @@ $calculator_services = $calculator['services'];
           <div class="wpds-calc__chosen" data-calc-chosen></div>
           <div class="wpds-calc__total">
             <span>Итого ориентировочно</span>
-            <strong data-calc-total>0 ₽</strong>
+            <strong data-calc-total aria-live="polite">0 ₽</strong>
           </div>
           <button class="wpds-calc__submit" type="button" data-calc-next><?php echo esc_html($calculator['button']); ?></button>
           <p class="wpds-calc__note"><?php echo esc_html(wpds_price_note()); ?></p>
@@ -334,7 +341,24 @@ $calculator_services = $calculator['services'];
   .wpds-calc__form{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:22px}.wpds-calc__hp{position:absolute;left:-9999px;opacity:0}
   .wpds-calc__stage{display:none;grid-template-columns:1fr;gap:18px}.wpds-calc__stage.is-active{display:grid}.wpds-calc__panel,.wpds-calc__contact,.wpds-calc__summary{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);backdrop-filter:blur(18px);border-radius:30px;padding:22px}.wpds-calc__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;color:rgba(255,255,255,.72);font-size:14px}.wpds-calc__head strong{font-weight:500;color:#fff}
   .wpds-calc__types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.wpds-calc__type{position:relative;display:flex;min-height:184px;flex-direction:column;align-items:flex-start;gap:12px;border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:20px;background:rgba(255,255,255,.07);color:#fff;text-align:left;cursor:pointer;transition:.22s ease}.wpds-calc__type:hover,.wpds-calc__type.is-active{transform:translateY(-2px);background:#fff;color:#111827;box-shadow:0 18px 44px rgba(0,0,0,.2)}.wpds-calc__typeName{font-size:22px;font-weight:600;letter-spacing:-.02em}.wpds-calc__typeDesc{color:currentColor;opacity:.68;font-size:14px;line-height:1.45}.wpds-calc__typePrice{margin-top:auto;border-radius:999px;padding:8px 10px;background:rgba(99,102,241,.14);color:inherit;font-size:13px;font-weight:600}
+  .wpds-calc__included{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid rgba(255,255,255,.16)}
+  .wpds-calc__included ul{display:grid;gap:10px;list-style:none;padding:0;margin:0;font-size:15px;line-height:1.45}
+  .wpds-calc__included li{position:relative;padding-left:26px;overflow-wrap:anywhere}
+  .wpds-calc__included li::before{content:"✓";position:absolute;left:0;color:#86efac}
+  .wpds-calc__included [data-calc-base]{white-space:nowrap}
+  .wpds-calc__panel--options{container-type:inline-size}
+  .wpds-calc__panel--options .wpds-calc__head{flex-wrap:wrap}
+  .wpds-calc__option:focus-within{outline:2px solid white}
+  .wpds-calc__optionTitle,.wpds-calc__line span{overflow-wrap:anywhere}
   .wpds-calc__options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wpds-calc__option{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:rgba(255,255,255,.07);padding:14px 16px;cursor:pointer;transition:.18s ease}.wpds-calc__option:hover,.wpds-calc__option.is-checked{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.36)}.wpds-calc__check{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;border:1px solid rgba(255,255,255,.36);background:rgba(255,255,255,.08);font-size:14px}.wpds-calc__option.is-checked .wpds-calc__check{background:#fff;color:#111827}.wpds-calc__option input{position:absolute;opacity:0}.wpds-calc__optionTitle{font-weight:500}.wpds-calc__optionPrice{color:rgba(255,255,255,.78);font-size:14px;white-space:nowrap}
+  @container (max-width:680px){
+    .wpds-calc__options{grid-template-columns:1fr}
+  }
+  @container (max-width:390px){
+    .wpds-calc__option{grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:12px}
+    .wpds-calc__check{grid-row:span 2}
+    .wpds-calc__optionPrice{grid-column:2}
+  }
   .wpds-calc__summary{position:sticky;top:20px;align-self:start;background:rgba(255,255,255,.95);color:#111827}.wpds-calc__summaryTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;color:#71717a;font-size:14px}.wpds-calc__back{border:0;background:transparent;color:#4f46e5;text-decoration:underline;cursor:pointer}.wpds-calc__chosen{display:grid;gap:10px;margin-bottom:20px}.wpds-calc__line{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed rgba(24,24,27,.14);padding-bottom:10px;font-size:14px}.wpds-calc__line strong{font-weight:600;white-space:nowrap}.wpds-calc__total{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;border-radius:22px;background:#111827;color:#fff;padding:18px;margin-bottom:14px}.wpds-calc__total span{max-width:130px;color:rgba(255,255,255,.64);font-size:13px}.wpds-calc__total strong{font-size:30px;letter-spacing:-.04em;white-space:nowrap}.wpds-calc__submit{width:100%;border:0;border-radius:18px;background:linear-gradient(135deg,#6366f1,#2563eb);color:#fff;padding:17px 18px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 16px 36px rgba(37,99,235,.28)}.wpds-calc__submit:disabled{opacity:.65;cursor:wait}.wpds-calc__note{margin:12px 0 0;color:#71717a;font-size:13px;line-height:1.45}.wpds-calc__notice{margin-top:12px;border-radius:14px;padding:12px;font-size:14px}.wpds-calc__notice.is-success{background:#dcfce7;color:#166534}.wpds-calc__notice.is-error{background:#fee2e2;color:#991b1b}
   .wpds-calc__contact{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:end}.wpds-calc__contact>div{grid-column:1/-1}.wpds-calc__contact h3{margin:14px 0 8px;font-size:38px;line-height:1;letter-spacing:-.03em}.wpds-calc__contact p{margin:0;color:rgba(255,255,255,.7);max-width:640px}.wpds-calc__field{display:grid;gap:8px}.wpds-calc__field span{font-size:14px;color:rgba(255,255,255,.72)}.wpds-calc__field--wide,.wpds-calc__consent{grid-column:1/-1}.wpds-calc__field input,.wpds-calc__field textarea{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:rgba(255,255,255,.1);color:#fff;padding:16px;font:inherit;outline:none}.wpds-calc__field textarea{min-height:132px;line-height:1.45;resize:vertical}.wpds-calc__field input::placeholder,.wpds-calc__field textarea::placeholder{color:rgba(255,255,255,.42)}.wpds-calc__field input:focus,.wpds-calc__field textarea:focus{border-color:rgba(255,255,255,.52);background:rgba(255,255,255,.14)}.wpds-calc__consent{display:flex;align-items:flex-start;gap:10px;color:rgba(255,255,255,.72);font-size:13px;line-height:1.45}.wpds-calc__consent input{margin-top:3px}.wpds-calc__consent a{color:#fff;text-underline-offset:3px}
   @media (max-width:1199px){.wpds-calc{padding:56px 0 44px}.wpds-calc__intro,.wpds-calc__form{grid-template-columns:1fr}.wpds-calc__steps{grid-column:1;grid-row:auto;justify-self:start}.wpds-calc__summary{position:static}.wpds-calc__types{grid-template-columns:1fr 1fr}}
@@ -369,7 +393,15 @@ $calculator_services = $calculator['services'];
   function renderOptions(){
     const service=services[active]||{options:[]};
     chosen.clear();
-    optionsBox.innerHTML=(service.options||[]).map((item,i)=>`<label class="wpds-calc__option"><input type="checkbox" value="${i}"><span class="wpds-calc__check">✓</span><span class="wpds-calc__optionTitle"></span><span class="wpds-calc__optionPrice">${price(item.price)}</span></label>`).join('');
+    const included = (service.included || '').split(/\r?\n/).filter(Boolean);
+    root.querySelector('[data-calc-package]').hidden = !included.length;
+    root.querySelector('[data-calc-base]').textContent = price(service.base_price);
+    root.querySelector('[data-calc-included]').replaceChildren(...included.map(text => {
+      const row = document.createElement('li');
+      row.textContent = text;
+      return row;
+    }));
+    optionsBox.innerHTML=(service.options||[]).map((item,i)=>`<label class="wpds-calc__option"><input type="checkbox" value="${i}"><span class="wpds-calc__check">✓</span><span class="wpds-calc__optionTitle"></span><span class="wpds-calc__optionPrice">+ ${price(item.price)}</span></label>`).join('');
     optionsBox.querySelectorAll('.wpds-calc__option').forEach((label,i)=>{label.querySelector('.wpds-calc__optionTitle').textContent=(service.options[i]||{}).title||'';label.addEventListener('change',()=>{if(label.querySelector('input').checked){chosen.add(i);label.classList.add('is-checked')}else{chosen.delete(i);label.classList.remove('is-checked')}renderSummary();});});
     renderSummary();
   }
@@ -387,7 +419,7 @@ $calculator_services = $calculator['services'];
     back.hidden=stage===1;
     next.textContent=stage===1?<?php echo wp_json_encode($calculator['button']); ?>:'Отправить заявку';
   }
-  root.querySelectorAll('[data-service-index]').forEach(btn=>btn.addEventListener('click',()=>{active=Number(btn.dataset.serviceIndex)||0;root.querySelectorAll('[data-service-index]').forEach(item=>{const is=item===btn;item.classList.toggle('is-active',is);item.setAttribute('aria-checked',is?'true':'false')});renderOptions();}));
+  root.querySelectorAll('[data-service-index]').forEach(btn=>btn.addEventListener('click',()=>{if(active===Number(btn.dataset.serviceIndex))return;active=Number(btn.dataset.serviceIndex)||0;root.querySelectorAll('[data-service-index]').forEach(item=>{const is=item===btn;item.classList.toggle('is-active',is);item.setAttribute('aria-checked',is?'true':'false')});renderOptions();}));
   next.addEventListener('click',()=>{const isContact=root.querySelector('[data-calc-stage="2"]').classList.contains('is-active');if(!isContact){setStage(2);return;}(root.querySelector('form') || root).requestSubmit();});
   back.addEventListener('click',()=>setStage(1));
   root.addEventListener('wpcf7mailsent',()=>setTimeout(renderSummary,0));
