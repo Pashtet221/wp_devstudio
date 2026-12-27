@@ -62,7 +62,7 @@ $woodmart_url = $woodmart && $woodmart->post_status === 'publish' ? get_permalin
         <h1 id="shop-title">Разработка интернет-магазинов на WordPress<span class="wpds-heading-detail"> и WooCommerce</span></h1>
         <p class="ws-lead">Создаём магазины с удобным каталогом, понятными карточками товаров и оформлением заказа. Подключаем оплату, доставку и необходимые интеграции, настраиваем управление товарами и заказами.</p>
         <p class="ws-price">от 120 000 ₽</p>
-        <p class="ws-price-note">Точная стоимость зависит от дизайна, состава страниц, каталога и интеграций. Объём работ и смета согласуются до начала разработки.</p>
+        <p class="ws-price-note"><?php echo esc_html(wpds_price_note()); ?></p>
         <div class="ws-actions"><a class="ws-button" href="#shop-contact">Обсудить магазин</a><a class="ws-link" href="<?php echo $projects ? '#shop-projects' : esc_url(home_url('/cases/')); ?>">Смотреть проекты</a></div>
         <ul class="ws-facts"><li>Прямое общение с разработчиком</li><li>Поэтапная работа и оплата</li><li>Возможность развития после запуска</li></ul>
     </div>

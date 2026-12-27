@@ -24,8 +24,8 @@ $featured_services = array(
 	),
 	array(
 		'title'       => 'Доработка WordPress / WooCommerce',
-		'price'       => 'от 10 000 ₽',
-		'description' => 'Новый функционал, исправление существующего проекта, переработка интерфейсов и бизнес-логики.',
+		'price'       => 'от 5 000 ₽',
+		'description' => wpds_small_fixes_description(),
 		'url'         => home_url( '/services/dorabotka-sajta-na-wordpress-i-woocommerce-pravki-dorabotka-funkczionala/' ),
 	),
 	array(
@@ -35,7 +35,7 @@ $featured_services = array(
 		'url'         => $services_url,
 	),
 	array(
-		'title'       => 'Разработка WordPress-плагина',
+		'title'       => 'Разработка кастомного WordPress-плагина',
 		'price'       => 'от 45 000 ₽',
 		'description' => 'Разработка отдельного функционального модуля, интеграции или бизнес-инструмента под конкретную задачу.',
 		'url'         => home_url( '/services/razrabotka-plaginov-dlya-wordpress/' ),
@@ -54,8 +54,9 @@ $price_categories = array(
 		array( 'Перенос существующего сайта на WordPress', 'от 50 000 ₽' ),
 	),
 	'WordPress и WooCommerce'           => array(
-		array( 'Доработка существующего WordPress-сайта', 'от 10 000 ₽' ),
-		array( 'Доработка WooCommerce-магазина', 'от 15 000 ₽' ),
+		array( 'Небольшие исправления WordPress / WooCommerce', 'от 5 000 ₽' ),
+		array( 'Новый функционал и комплексные доработки', 'По задаче' ),
+		array( 'Почасовая работа', '2 500 ₽/ч' ),
 		array( 'Кастомная тема WordPress', 'от 70 000 ₽' ),
 		array( 'Кастомная тема WooCommerce', 'от 100 000 ₽' ),
 		array( 'Кастомизация готовой темы', 'от 30 000 ₽' ),
@@ -74,7 +75,7 @@ $price_categories = array(
 	),
 	'Плагины и нестандартный функционал' => array(
 		array( 'Кастомный WordPress-плагин', 'от 45 000 ₽' ),
-		array( 'Небольшой функциональный плагин', 'от 20 000 ₽' ),
+		array( 'Микроплагин', 'от ' . wpds_plugin_plans()['Микроплагин'][0] . ' ₽', 'Одна небольшая функция без панели настроек, сложной логики и интеграций.' ),
 		array( 'WooCommerce-плагин', 'от 35 000 ₽' ),
 		array( 'Расширение существующего плагина', 'от 15 000 ₽' ),
 		array( 'Интеграция стороннего API', 'от 25 000 ₽' ),
@@ -182,7 +183,7 @@ $faq = array(
 			<div class="wpds-prices__heading">
 				<p class="wpds-prices__kicker">Основные направления</p>
 				<h2 id="prices-services-title">Сколько стоит разработка</h2>
-				<p>Стоимость зависит от объёма проекта, дизайна, количества шаблонов, интеграций и нестандартной бизнес-логики. Ниже указаны ориентировочные цены, позволяющие оценить бюджет до обсуждения проекта.</p>
+				<p><?php echo esc_html(wpds_price_note()); ?></p>
 			</div>
 			<div class="wpds-prices__featured-grid">
 				<?php foreach ( $featured_services as $index => $service ) : ?>
@@ -219,6 +220,7 @@ $faq = array(
 								<div class="wpds-prices__price-row">
 									<div class="wpds-prices__price-item">
 										<span><?php echo esc_html( $row[0] ); ?></span>
+										<?php if ( isset( $row[2] ) ) : ?><small><?php echo esc_html( $row[2] ); ?></small><?php endif; ?>
 										<a href="#prices-messengers" data-price-service="<?php echo esc_attr( $row[0] ); ?>" data-price-action="enquiry" aria-label="<?php echo esc_attr( 'Уточнить стоимость: ' . $row[0] ); ?>">Уточнить стоимость</a>
 									</div>
 									<strong><?php echo esc_html( $row[1] ); ?></strong>

@@ -313,7 +313,7 @@ $calculator_services = $calculator['services'];
             <strong data-calc-total>0 ₽</strong>
           </div>
           <button class="wpds-calc__submit" type="button" data-calc-next><?php echo esc_html($calculator['button']); ?></button>
-          <p class="wpds-calc__note">Стоимость предварительная: финальная смета зависит от структуры, интеграций и контента.</p>
+          <p class="wpds-calc__note"><?php echo esc_html(wpds_price_note()); ?></p>
           <div class="wpds-calc__notice" data-calc-notice hidden></div>
         </aside>
       <?php if ($calculator_form) : ?></div><?php else : ?></form><?php endif; ?>

@@ -71,7 +71,7 @@ $redesign_url = $service_url('redizajn-sajta-na-wordpress');
     <nav class="wi-breadcrumbs" aria-label="Хлебные крошки"><a href="<?php echo esc_url(home_url('/')); ?>">Главная</a><span aria-hidden="true">/</span><a href="<?php echo esc_url(home_url('/services/')); ?>">Услуги</a><span aria-hidden="true">/</span><span aria-current="page">Доработка сайта</span></nav>
     <div class="wi-hero-grid"><div><p class="wi-kicker">Развитие существующих сайтов</p><h1 id="improve-title">Доработка сайтов на WordPress и WooCommerce</h1>
         <p class="wi-lead">Исправляем ошибки, добавляем функционал и улучшаем работающие сайты. Перерабатываем каталог, карточки товаров и оформление заказа, подключаем сервисы и автоматизируем повторяющиеся задачи.</p>
-        <p class="wi-price">от 5 000 ₽</p><p class="wi-price-note">Стоимость зависит от задачи и состояния текущего проекта. Состав работ и порядок оплаты согласуются до начала реализации.</p>
+        <p class="wi-price">от 5 000 ₽</p><p class="wi-price-note"><?php echo esc_html(wpds_small_fixes_description()); ?>.</p><p class="wi-price-note"><?php echo esc_html(wpds_price_note()); ?></p>
         <div class="wi-actions"><a class="wi-button" href="#improve-contact">Отправить задачу</a><a class="wi-link" href="#improve-tasks">Что можно доработать</a></div>
         <ul class="wi-facts"><li>Прямое общение с разработчиком</li><li>Оценка после изучения задачи</li><li>Проверка изменений перед внедрением</li></ul>
     </div>

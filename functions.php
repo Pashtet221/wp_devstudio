@@ -4571,6 +4571,14 @@ add_action('acf/init', function () {
 	]);
 });
 
+function wpds_price_note() {
+	return 'Точная стоимость определяется после изучения задачи. До начала работы согласуем состав работ, стоимость и сроки. Дополнительные задачи оцениваются отдельно';
+}
+
+function wpds_small_fixes_description() {
+	return 'Небольшие исправления — от 5 000 ₽. Разработка нового функционала и комплексные доработки оцениваются отдельно';
+}
+
 /**
  * Home services calculator: ACF data, defaults and lead delivery.
  */
@@ -4593,8 +4601,8 @@ function wpds_home_calculator_default_services() {
 		[
 			'key' => 'online-store',
 			'title' => 'Интернет-магазин',
-			'description' => 'WooCommerce-магазин с каталогом, корзиной, заказами и оплатой.',
-			'base_price' => 90000,
+			'description' => 'Индивидуальная разработка магазина на WooCommerce с каталогом, корзиной, заказами и оплатой.',
+			'base_price' => 120000,
 			'options' => [
 				['title' => 'Страница оформления заказа', 'price' => 18000],
 				['title' => 'Умная корзина', 'price' => 22000],
@@ -4680,11 +4688,21 @@ function wpds_home_calculator_get_content($post_id = 0) {
 				}
 			}
 
+			$key = sanitize_title($service['key'] ?? $title) ?: 'service-' . $index;
+			$base_price = wpds_home_calculator_normalize_price($service['base_price'] ?? 0);
+			// ACF may still contain the original default row saved before the rate change.
+			if ($key === 'online-store' && $title === 'Интернет-магазин' && $base_price === 90000
+				&& ($service['description'] ?? '') === 'WooCommerce-магазин с каталогом, корзиной, заказами и оплатой.') {
+				$store = array_column($content['services'], null, 'key')['online-store'];
+				$base_price = $store['base_price'];
+				$service['description'] = $store['description'];
+			}
+
 			$services[] = [
-				'key' => sanitize_title($service['key'] ?? $title) ?: 'service-' . $index,
+				'key' => $key,
 				'title' => $title,
 				'description' => isset($service['description']) ? wp_strip_all_tags($service['description']) : '',
-				'base_price' => wpds_home_calculator_normalize_price($service['base_price'] ?? 0),
+				'base_price' => $base_price,
 				'options' => $options,
 			];
 		}

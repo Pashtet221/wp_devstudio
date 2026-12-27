@@ -65,7 +65,7 @@ get_header();
 				</article>
 			<?php endforeach; ?>
 		</div>
-		<p>Это стартовые цены. После разбора задачи согласуем состав работ, итоговую стоимость и сроки до начала разработки.</p>
+		<p><?php echo esc_html(wpds_price_note()); ?></p>
 	</section>
 
 	<section class="wpds-migration__section wpds-migration__wrap" aria-labelledby="plugin-choice">

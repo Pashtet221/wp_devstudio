@@ -141,6 +141,21 @@ attempt($bottom, $b, '409');
 attempt($bottom, ['nonce'=>'wrong']+$b, '400');
 attempt($bottom, ['website'=>'ftp://example.org']+$b, '422');
 $calc = 'wpds_home_calculator_submit';
+$store = array_column(wpds_home_calculator_get_content(1)['services'], null, 'key')['online-store'];
+$store_options = array_column($store['options'], null, 'title');
+$store_payload = [
+	'serviceKey' => 'online-store', 'serviceTitle' => $store['title'], 'basePrice' => 120000,
+	'options' => [$store_options['Умная корзина'], $store_options['Интеграция доставки']], 'total' => 160000,
+];
+[, , , $message, $details] = wpds_home_calculator_details(['calc_payload'=>json_encode($store_payload)] + $forms[$calc]);
+foreach ([$message, $details] as $body) {
+	if (!str_contains($body, 'Базовая стоимость: 120000 ₽') || !str_contains($body, 'Итого: 160000 ₽')) {
+		throw new Exception('Incorrect online-store estimate');
+	}
+}
+$store_payload['basePrice'] = 90000;
+$store_payload['total'] = 130000;
+attempt($calc, ['calc_payload'=>json_encode($store_payload)]+$forms[$calc], '400');
 attempt($calc, ['calc_payload'=>'{}']+$forms[$calc], '400');
 $payload['total']++;
 attempt($calc, ['calc_payload'=>json_encode($payload)]+$forms[$calc], '400');

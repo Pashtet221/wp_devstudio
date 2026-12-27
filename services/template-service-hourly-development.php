@@ -39,18 +39,18 @@ $steps = [
 		<div class="hourly__wrap hourly__hero-grid">
 			<div>
 				<span class="hourly__eyebrow">Быстрый старт · прозрачная оплата</span>
-				<h1>WordPress и WooCommerce разработка от 1 500 ₽/час</h1>
+				<h1>Разработка на WordPress и WooCommerce — 2 500 ₽/ч</h1>
 				<p class="hourly__lead">Не тратьте недели на подготовку огромного ТЗ. Поставьте задачу, получите оценку времени и начинайте разработку. Все часы фиксируются через тайм-трекер.</p>
 				<div class="hourly__hero-points"><span>Оценка до старта</span><span>Контроль бюджета</span><span>Оплата за фактическое время</span></div>
 				<div class="hourly__actions"><a class="hourly__button hourly__button--main" href="<?php echo esc_url($contact_url); ?>">Обсудить задачу</a><a class="hourly__button" href="#calculator">Рассчитать бюджет</a></div>
 			</div>
 			<aside class="hourly__calculator" id="calculator" aria-labelledby="calculator-title">
 				<span class="hourly__tag">Калькулятор</span><h2 id="calculator-title">Ориентировочный бюджет</h2>
-				<p class="hourly__calculator-intro">Укажите ставку и предполагаемое количество часов.</p>
-				<div class="hourly__field"><label for="hourly-rate">Ставка, ₽/час</label><input id="hourly-rate" type="number" min="1500" step="100" value="1500" inputmode="numeric"></div>
+				<p class="hourly__calculator-intro">Выберите предполагаемое количество часов.</p>
+				<div class="hourly__field"><label for="hourly-rate">Ставка, ₽/час</label><input id="hourly-rate" type="number" value="2500" readonly></div>
 				<div class="hourly__field"><label for="hourly-hours">Количество часов <output id="hourly-hours-output" for="hourly-hours">5</output></label><input id="hourly-hours" type="range" min="1" max="100" value="5"></div>
-				<div class="hourly__total" aria-live="polite"><small>Ориентировочный бюджет</small><strong id="hourly-total">7 500 ₽</strong></div>
-				<p class="hourly__note">Расчёт предварительный. До начала работы я изучу задачу и дам диапазон часов. Для сложных задач ставка согласовывается отдельно.</p>
+				<div class="hourly__total" aria-live="polite"><small>Ориентировочный бюджет</small><strong id="hourly-total">12 500 ₽</strong></div>
+				<p class="hourly__note"><?php echo esc_html(wpds_price_note()); ?></p>
 			</aside>
 		</div>
 	</section>
@@ -64,7 +64,7 @@ $steps = [
 
 	<section class="hourly__section"><div class="hourly__wrap"><div class="hourly__example">
 		<div><span class="hourly__tag">Пример оценки</span><h2>Доработать оформление заказа WooCommerce</h2><p>После согласования оценки запускается тайм-трекер и начинается работа. Итоговая сумма рассчитывается по фактически затраченному времени.</p></div>
-		<div class="hourly__estimate"><div><span>Предварительная оценка</span><strong>3–5 часов</strong></div><div><span>Ставка</span><strong>1 500 ₽/час</strong></div><div><span>Ориентировочный бюджет</span><strong>4 500–7 500 ₽</strong></div><div><span>Старт</span><strong>После согласования</strong></div></div>
+		<div class="hourly__estimate"><div><span>Предварительная оценка</span><strong>3–5 часов</strong></div><div><span>Ставка</span><strong>2 500 ₽/ч</strong></div><div><span>Ориентировочный бюджет</span><strong>7 500–12 500 ₽</strong></div><div><span>Старт</span><strong>После согласования</strong></div></div>
 	</div></div></section>
 
 	<section class="hourly__section"><div class="hourly__wrap"><div class="hourly__heading"><span class="hourly__tag">Процесс</span><h2>Как проходит работа</h2></div><div class="hourly__steps"><?php foreach ($steps as $step) : ?><div class="hourly__step"><?php echo esc_html($step); ?></div><?php endforeach; ?></div></div></section>
@@ -87,8 +87,8 @@ $steps = [
 		var total=document.getElementById('hourly-total');
 		if(!rate||!hours||!hoursOutput||!total){return;}
 		var format=new Intl.NumberFormat('ru-RU');
-		function update(){var rateValue=Math.max(1500,Number(rate.value)||1500);var hoursValue=Number(hours.value)||1;hoursOutput.textContent=hoursValue;total.textContent=format.format(rateValue*hoursValue)+' ₽';}
-		rate.addEventListener('input',update);hours.addEventListener('input',update);update();
+		function update(){var rateValue=Number(rate.value);var hoursValue=Number(hours.value)||1;hoursOutput.textContent=hoursValue;total.textContent=format.format(rateValue*hoursValue)+' ₽';}
+		hours.addEventListener('input',update);update();
 	}());
 </script>
 
