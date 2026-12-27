@@ -30,8 +30,13 @@ function wpds_collection_pagination(string $base, array $filters = []): array {
     return ['base' => str_replace('999999999', '%#%', wpds_collection_url($base, 999999999, $filters)), 'format' => ''];
 }
 
-function wpds_collection_seo(string $canonical, bool $filtered, string $prev = '', string $next = ''): void {
-    add_filter('rank_math/frontend/canonical', static function () use ($canonical) { return $canonical; });
+function wpds_collection_seo(string $canonical, bool $filtered, string $prev = '', string $next = '', int $number = 1): void {
+    add_filter('rank_math/frontend/canonical', static function () use ($canonical) { return $canonical; }, 999);
+    if ($number > 1 && !$filtered) {
+        add_filter('rank_math/frontend/title', static function ($title) use ($number) {
+            return !preg_match('/страница\s+\d+/iu', $title) ? $title . ' — страница ' . $number : $title;
+        }, 99);
+    }
     add_filter('wpseo_canonical', static function () use ($canonical) { return $canonical; });
     if ($filtered) {
         add_filter('rank_math/frontend/robots', static function ($robots) {
@@ -39,11 +44,16 @@ function wpds_collection_seo(string $canonical, bool $filtered, string $prev = '
             return $robots;
         });
         add_filter('wpseo_robots', static function () { return 'noindex, follow'; });
-        add_filter('wp_robots', static function ($robots) {
-            unset($robots['index']);
-            $robots['noindex'] = true;
-            return $robots;
-        });
+        if (defined('RANK_MATH_VERSION')) {
+            // Rank Math already emits noindex for these filtered requests.
+            remove_action('wp_head', 'wp_robots', 1);
+        } else {
+            add_filter('wp_robots', static function ($robots) {
+                unset($robots['index']);
+                $robots['noindex'] = true;
+                return $robots;
+            });
+        }
     }
     // Let the installed SEO plugin own canonical and robots output.
     if (!function_exists('wpds_theme_seo_plugin_active') || !wpds_theme_seo_plugin_active()) {

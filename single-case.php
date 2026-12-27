@@ -220,7 +220,15 @@ if (!function_exists('wpds_case_terms')) {
 				<figure class="wpds-case-hero__mockup">
 					<div class="wpds-case-laptop">
 						<div class="wpds-case-laptop__screen">
-							<img src="<?php echo esc_url($hero_image['url']); ?>" alt="<?php echo esc_attr($hero_image['alt'] ?: get_the_title($post_id)); ?>" loading="eager" decoding="async">
+							<?php
+							echo wp_get_attachment_image(get_post_thumbnail_id($post_id), 'full', false, [
+								'alt' => $hero_image['alt'] ?: get_the_title($post_id),
+								'loading' => 'eager',
+								'fetchpriority' => 'high',
+								'decoding' => 'async',
+								'sizes' => '(max-width: 900px) 100vw, 55vw',
+							]);
+							?>
 							<span class="wpds-case-laptop__label">MacBook Pro</span>
 						</div>
 						<div class="wpds-case-laptop__base"></div>
@@ -292,6 +300,14 @@ if (!function_exists('wpds_case_terms')) {
 		</div>
 	</section>
 
+	<?php
+	$case_offers = [
+		'mitkin-muzhskaya-odezhda-woocommerce' => ['razrabotka-plaginov-dlya-wordpress', 'Разработка плагинов WooCommerce', 'Обсудим правила комплектов, скидок и оформления заказа для вашего магазина.'],
+		'doska-obyavlenij-wordpress-hivepress' => ['razrabotka-lichnogo-kabineta-na-wordpress', 'Личный кабинет на WordPress', 'Спроектируем работу с объявлениями, профилем автора и правами модератора.'],
+		'redizajn-internet-magazina-gelikon-s-perenosom-s-opencart-na-woocommerce' => ['perenos-internet-magazina-s-opencart-na-wordpress-woocommerce', 'Перенос магазина с OpenCart', 'Проверим каталог, заказы и адреса страниц перед переходом на WooCommerce.'],
+	];
+	$offer = $case_offers[get_post_field('post_name', $post_id)] ?? null;
+	?>
 	<section class="wpds-case-offer" aria-labelledby="wpds-case-offer-title">
 		<div class="wpds-case__container">
 			<h2 id="wpds-case-offer-title" class="wpds-case-offer__heading">Хотите сайт, который приносит клиентов?</h2>
@@ -300,12 +316,12 @@ if (!function_exists('wpds_case_terms')) {
 				<div class="wpds-case-offer__content">
 					<span class="wpds-case-offer__icon" aria-hidden="true">&lt;/&gt;</span>
 					<div>
-						<h3>Разработка сайтов под ключ</h3>
-						<p>Разработаем сайт с уникальным дизайном и правильной SEO структурой для дальнейшего продвижения.</p>
+						<h3><?php echo esc_html($offer[1] ?? 'Разработка сайтов под ключ'); ?></h3>
+						<p><?php echo esc_html($offer[2] ?? 'Разработаем сайт с уникальным дизайном и правильной SEO структурой для дальнейшего продвижения.'); ?></p>
 					</div>
 				</div>
 
-				<a class="wpds-case-offer__button" href="<?php echo esc_url(home_url('/services/')); ?>">Подробнее</a>
+				<a class="wpds-case-offer__button" href="<?php echo esc_url(home_url($offer ? '/services/' . $offer[0] . '/' : '/services/')); ?>">Подробнее</a>
 			</div>
 		</div>
 	</section>
@@ -345,7 +361,7 @@ if (!function_exists('wpds_case_terms')) {
 				<label class="wpds-case-cta__agree">
 					<input type="checkbox" name="agree" value="1" required>
 					<span class="wpds-case-cta__check" aria-hidden="true"></span>
-					<span>Согласен на <a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>">обработку персональных данных</a></span>
+					<span>Согласен на <a href="<?php echo esc_url(home_url('/privacy/')); ?>">обработку персональных данных</a></span>
 				</label>
 
 				<div class="wpds-case-cta__notice" role="status" aria-live="polite"></div>

@@ -33,3 +33,8 @@ wpds_collection_seo('https://example.org/blog/',false);
 ob_start();foreach($GLOBALS['actions']['wp_head'] as $fn)$fn();$head=ob_get_clean();
 check(substr_count($head,'rel="canonical"')===1,'one fallback canonical');
 echo "PASS: collection URLs, query/pretty pagination, filters, canonical ownership, robots and prev/next\n";
+
+wpds_collection_seo('https://example.org/cases/page/2/',false,'https://example.org/cases/','',2);
+$title = $GLOBALS['filters']['rank_math/frontend/title'][0];
+check($title('Кейсы') === 'Кейсы — страница 2', 'paged title');
+check($title('Кейсы — Страница 2 из 3') === 'Кейсы — Страница 2 из 3', 'no duplicate suffix');

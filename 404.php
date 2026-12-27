@@ -226,7 +226,7 @@ get_header(); ?>
         <div class="actions">
           <a href="/" class="btn btn--primary">На главную</a>
           <button class="btn" onclick="history.back()">Назад</button>
-          <a href="/contacts" class="btn">Связаться</a>
+          <a href="/contacts/" class="btn">Связаться</a>
         </div>
       </div>
 
@@ -234,9 +234,9 @@ get_header(); ?>
       <aside class="side">
         <div class="box">
           <h3>Популярные разделы</h3>
-          <a class="link" href="/services">Услуги →</a>
-          <a class="link" href="/cases">Кейсы →</a>
-          <a class="link" href="/blog">Блог →</a>
+          <a class="link" href="/services/">Услуги →</a>
+          <a class="link" href="/cases/">Кейсы →</a>
+          <a class="link" href="/blog/">Блог →</a>
         </div>
 
         <div class="box">

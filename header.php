@@ -95,18 +95,18 @@ $bitrix_url = esc_url(wpds_bitrix_development_url() ?: home_url('/#development-d
         <a href="<?php echo $home('/services/razrabotka-internet-magazina-na-wordpress-i-woocommerce-pod-vash-biznes/'); ?>">Интернет-магазины WooCommerce</a>
         <a href="<?php echo $home('/services/razrabotka-sajta-vizitki-kotoryj-vyzyvaet-doverie-i-privodit-zayavki/'); ?>">Сайты для бизнеса</a>
         <a href="<?php echo $home('/services/razrabotka-marketplejsa-na-wordpress-pod-vashu-biznes-model/'); ?>">Маркетплейсы</a>
-        <a href="<?php echo $home('/services/'); ?>">Кастомные темы WordPress</a>
+        <a href="<?php echo $home('/services/razrabotka-tem-dlya-wordpress/'); ?>">Кастомные темы WordPress</a>
         <a class="wpds-mega__direction" href="<?php echo $bitrix_url; ?>">Разработка на 1С-Битрикс</a>
-        <a href="<?php echo $home('/services/'); ?>">Личные кабинеты</a>
+        <a href="<?php echo $home('/services/razrabotka-lichnogo-kabineta-na-wordpress/'); ?>">Личные кабинеты</a>
       </section>
       <section class="wpds-mega__column">
         <h2><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.09A1.7 1.7 0 0 0 9 19.36a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.63 15 1.7 1.7 0 0 0 3.08 14H3v-4h.09A1.7 1.7 0 0 0 4.64 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.63h.01A1.7 1.7 0 0 0 10 3.08V3h4v.09A1.7 1.7 0 0 0 15 4.64a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.37 9v.01A1.7 1.7 0 0 0 20.92 10H21v4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></svg>Развитие проекта</h2>
         <a href="<?php echo $home('/services/dorabotka-sajta-na-wordpress-i-woocommerce-pravki-dorabotka-funkczionala/'); ?>">Доработка WordPress и WooCommerce</a>
         <a href="<?php echo $home('/services/razrabotka-plaginov-dlya-wordpress/'); ?>">Разработка плагинов</a>
-        <a href="<?php echo $home('/uslugi/eksport-import-tovarov-i-integraczii/'); ?>">Интеграции API</a>
-        <a href="<?php echo $home('/uslugi/eksport-import-tovarov-i-integraczii/'); ?>">Импорт и автоматизация</a>
-        <a href="<?php echo $home('/services/dorabotka-sajta-na-wordpress-i-woocommerce-pravki-dorabotka-funkczionala/'); ?>">Техническая поддержка</a>
-        <a href="<?php echo $home('/services/'); ?>">Аудит и оптимизация</a>
+        <a href="<?php echo $home('/services/integracziya-api-v-wordpress/'); ?>">Интеграции API</a>
+        <a href="<?php echo $home('/eksport-import-tovarov-i-integraczii/'); ?>">Импорт и автоматизация</a>
+        <a href="<?php echo $home('/services/tehnicheskaya-podderzhka-sajta-na-wordpress-i-woocommerce/'); ?>">Техническая поддержка</a>
+        <a href="<?php echo $home('/services/optimizacziya-skorosti-wordpress/'); ?>">Аудит и оптимизация</a>
       </section>
       <section class="wpds-mega__column">
         <h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 3l4 4-4 4M3 7h18M7 21l-4-4 4-4M21 17H3"/></svg>Миграции</h2>

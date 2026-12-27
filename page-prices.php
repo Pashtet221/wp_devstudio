@@ -169,7 +169,7 @@ $faq = array(
 		<div class="wpds-prices__container">
 			<p class="wpds-prices__eyebrow">Стоимость разработки</p>
 			<h1 id="prices-title">Цены на разработку WordPress и WooCommerce</h1>
-			<p class="wpds-prices__hero-text">Ориентировочная стоимость разработки сайтов, интернет-магазинов, плагинов, интеграций и доработок WordPress. Точная цена рассчитывается после изучения задачи.</p>
+			<p class="wpds-prices__hero-text">Ориентировочная стоимость разработки сайтов, интернет-магазинов, плагинов, интеграций и доработок WordPress. Посмотрите, <a href="<?php echo esc_url( home_url( '/skolko-stoit-sajt-na-wordpress-v-2026/' ) ); ?>">из чего складывается стоимость сайта</a>.</p>
 			<div class="wpds-prices__actions">
 				<a class="wpds-prices__button wpds-prices__button--primary" href="#project-calculation">Рассчитать стоимость</a>
 				<a class="wpds-prices__button wpds-prices__button--secondary" href="<?php echo esc_url( $contacts_url ); ?>">Обсудить проект</a>

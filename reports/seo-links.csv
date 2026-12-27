@@ -1,0 +1,67 @@
+﻿Target,HTTP path,Final,Source example
+https://wpdevstudio.ru/uslugi/eksport-import-tovarov-i-integraczii/,301 -> 200,https://wpdevstudio.ru/eksport-import-tovarov-i-integraczii/,https://wpdevstudio.ru/author/devstudio/
+https://wpdevstudio.ru/author/devstudio/page/2/,200,https://wpdevstudio.ru/author/devstudio/page/2/,https://wpdevstudio.ru/author/devstudio/
+https://wpdevstudio.ru/author/devstudio/page/7/,200,https://wpdevstudio.ru/author/devstudio/page/7/,https://wpdevstudio.ru/author/devstudio/
+https://wpdevstudio.ru/cookies/,404,https://wpdevstudio.ru/cookies/,https://wpdevstudio.ru/author/devstudio/
+https://wpdevstudio.ru/privacy-policy/,404,https://wpdevstudio.ru/privacy-policy/,https://wpdevstudio.ru/author/devstudio/
+https://wpdevstudio.ru/razrabotka-plaginov-pod-vashi-zadachi/,301 -> 200,https://wpdevstudio.ru/services/razrabotka-plaginov-dlya-wordpress/,https://wpdevstudio.ru/case/doska-obyavlenij-wordpress-hivepress/
+https://wpdevstudio.ru/services/woocommerce-development/,404,https://wpdevstudio.ru/services/woocommerce-development/,https://wpdevstudio.ru/case/redizajn-internet-magazina-sovremennyh-trenazhyorov-dlya-medicziny/
+https://wpdevstudio.ru/portfolio/,404,https://wpdevstudio.ru/portfolio/,https://wpdevstudio.ru/case/redizajn-internet-magazina-sovremennyh-trenazhyorov-dlya-medicziny/
+https://wpdevstudio.ru/category/%d0%b1%d0%b5%d0%b7-%d1%80%d1%83%d0%b1%d1%80%d0%b8%d0%ba%d0%b8/page/2/,200,https://wpdevstudio.ru/category/%d0%b1%d0%b5%d0%b7-%d1%80%d1%83%d0%b1%d1%80%d0%b8%d0%ba%d0%b8/page/2/,https://wpdevstudio.ru/category/%d0%b1%d0%b5%d0%b7-%d1%80%d1%83%d0%b1%d1%80%d0%b8%d0%ba%d0%b8/
+https://wpdevstudio.ru/category/%d0%b1%d0%b5%d0%b7-%d1%80%d1%83%d0%b1%d1%80%d0%b8%d0%ba%d0%b8/page/6/,200,https://wpdevstudio.ru/category/%d0%b1%d0%b5%d0%b7-%d1%80%d1%83%d0%b1%d1%80%d0%b8%d0%ba%d0%b8/page/6/,https://wpdevstudio.ru/category/%d0%b1%d0%b5%d0%b7-%d1%80%d1%83%d0%b1%d1%80%d0%b8%d0%ba%d0%b8/
+https://wpdevstudio.ru/privacy,301 -> 200,https://wpdevstudio.ru/privacy/,https://wpdevstudio.ru/
+https://wpdevstudio.ru/user-agreement,301 -> 200,https://wpdevstudio.ru/user-agreement/,https://wpdevstudio.ru/
+https://wpdevstudio.ru/plugins/shopguide-ai/,200,https://wpdevstudio.ru/plugins/shopguide-ai/,https://wpdevstudio.ru/sitemap/
+https://wpdevstudio.ru/cases/page/3/,200,https://wpdevstudio.ru/cases/page/3/,https://wpdevstudio.ru/cases/
+https://wpdevstudio.ru/uslugi/razrabotka-plaginov,301 -> 200,https://wpdevstudio.ru/services/razrabotka-plaginov-dlya-wordpress/,https://wpdevstudio.ru/eksport-import-tovarov-i-integraczii/
+https://wpdevstudio.ru/blog/page/8/,200,https://wpdevstudio.ru/blog/page/8/,https://wpdevstudio.ru/blog/
+https://wpdevstudio.ru/kontakty/,301 -> 200,https://wpdevstudio.ru/contacts/,https://wpdevstudio.ru/kak-zashchitit-sajt-na-wordpress-v-2026-godu/
+https://wpdevstudio.ru/razrabotka-plaginov-wordpress/,404,https://wpdevstudio.ru/razrabotka-plaginov-wordpress/,https://wpdevstudio.ru/kak-uskorit-sajt-na-wordpress-v-2026-godu/
+https://wpdevstudio.ru/blog,301 -> 200,https://wpdevstudio.ru/blog/,https://wpdevstudio.ru/skolko-stoit-sajt-na-wordpress-v-2026/
+https://wpdevstudio.ru/uslugi/sajt-doska-obyavlenij-katalog/,404,https://wpdevstudio.ru/uslugi/sajt-doska-obyavlenij-katalog/,https://wpdevstudio.ru/razrabotka-doski-obyavlenij-na-wordpress-skolko-stoit-i-kak-realizovat/
+https://wpdevstudio.ru/en/uslugi/podderzhka-i-dorabotki-wordpress-sajtov/,404,https://wpdevstudio.ru/en/uslugi/podderzhka-i-dorabotki-wordpress-sajtov/,https://wpdevstudio.ru/redizajn-sajta-na-wordpress-kak-ya-rabotayu-chto-vhodit-i-skolko-eto-stoit/
+https://wpdevstudio.ru/uslugi/,404,https://wpdevstudio.ru/uslugi/,https://wpdevstudio.ru/pochemu-wordpress-luchshij-vybor-dlya-biznesa-v-2026-godu/
+https://wpdevstudio.ru/product-category/plugins/page/2/,200,https://wpdevstudio.ru/product-category/plugins/page/2/,https://wpdevstudio.ru/product-category/plugins/
+https://wpdevstudio.ru/2026/12/,200,https://wpdevstudio.ru/2026/12/,https://wpdevstudio.ru/product-category/plugins/
+https://wpdevstudio.ru/2026/11/,200,https://wpdevstudio.ru/2026/11/,https://wpdevstudio.ru/product-category/plugins/
+https://wpdevstudio.ru/2026/10/,200,https://wpdevstudio.ru/2026/10/,https://wpdevstudio.ru/product-category/plugins/
+https://wpdevstudio.ru/2026/09/,200,https://wpdevstudio.ru/2026/09/,https://wpdevstudio.ru/product-category/plugins/
+https://wpdevstudio.ru/2026/08/,200,https://wpdevstudio.ru/2026/08/,https://wpdevstudio.ru/product-category/plugins/
+https://wpdevstudio.ru/2026/06/,200,https://wpdevstudio.ru/2026/06/,https://wpdevstudio.ru/product-category/plugins/
+https://wpdevstudio.ru/2026/05/,200,https://wpdevstudio.ru/2026/05/,https://wpdevstudio.ru/product-category/plugins/
+https://wpdevstudio.ru/2026/04/,200,https://wpdevstudio.ru/2026/04/,https://wpdevstudio.ru/product-category/plugins/
+https://wpdevstudio.ru/2026/03/,200,https://wpdevstudio.ru/2026/03/,https://wpdevstudio.ru/product-category/plugins/
+https://wpdevstudio.ru/2026/02/,200,https://wpdevstudio.ru/2026/02/,https://wpdevstudio.ru/product-category/plugins/
+https://wpdevstudio.ru/2026/01/,200,https://wpdevstudio.ru/2026/01/,https://wpdevstudio.ru/product-category/plugins/
+https://wpdevstudio.ru/2025/12/,200,https://wpdevstudio.ru/2025/12/,https://wpdevstudio.ru/product-category/plugins/
+https://wpdevstudio.ru/services/page/4/,200,https://wpdevstudio.ru/services/page/4/,https://wpdevstudio.ru/services/
+https://wpdevstudio.ru/blog/page/3/,200,https://wpdevstudio.ru/blog/page/3/,https://wpdevstudio.ru/blog/page/2/
+https://wpdevstudio.ru/services/page/3/,200,https://wpdevstudio.ru/services/page/3/,https://wpdevstudio.ru/services/page/2/
+https://wpdevstudio.ru/contacts,301 -> 200,https://wpdevstudio.ru/contacts/,https://wpdevstudio.ru/seo-check-missing-page-81945/
+https://wpdevstudio.ru/services,301 -> 200,https://wpdevstudio.ru/services/,https://wpdevstudio.ru/seo-check-missing-page-81945/
+https://wpdevstudio.ru/cases,301 -> 200,https://wpdevstudio.ru/cases/,https://wpdevstudio.ru/seo-check-missing-page-81945/
+https://wpdevstudio.ru/cases/?paged=2,301 -> 200,https://wpdevstudio.ru/cases/page/2/,
+https://wpdevstudio.ru/cases/?q=MITKIN,200,https://wpdevstudio.ru/cases/?q=MITKIN,
+https://wpdevstudio.ru/blog/?q=wordpress,200,https://wpdevstudio.ru/blog/?q=wordpress,
+https://wpdevstudio.ru/cases/page/99/,200,https://wpdevstudio.ru/cases/page/99/,
+https://wpdevstudio.ru/service/,404,https://wpdevstudio.ru/service/,
+https://wpdevstudio.ru/cases/?cat=1s-bitriks-development,200,https://wpdevstudio.ru/cases/?cat=1s-bitriks-development,
+https://wpdevstudio.ru/cases/?cat=wordpress-woocommerce-uderzhanie-poziciy,200,https://wpdevstudio.ru/cases/?cat=wordpress-woocommerce-uderzhanie-poziciy,
+https://wpdevstudio.ru/page/12/?s=wordpress,200,https://wpdevstudio.ru/page/12/?s=wordpress,
+https://wpdevstudio.ru/contacts/?utm_source=chatgpt.com,200,https://wpdevstudio.ru/contacts/?utm_source=chatgpt.com,
+https://wpdevstudio.ru/cases/?cat=catalogs,200,https://wpdevstudio.ru/cases/?cat=catalogs,
+https://wpdevstudio.ru/cases/?cat=cards,200,https://wpdevstudio.ru/cases/?cat=cards,
+https://wpdevstudio.ru/cases/?cat=corporate,200,https://wpdevstudio.ru/cases/?cat=corporate,
+https://wpdevstudio.ru/?utm_source=chatgpt.com,200,https://wpdevstudio.ru/?utm_source=chatgpt.com,
+https://wpdevstudio.ru/cases/?cat=%d0%b1%d0%b5%d0%b7-%d1%80%d1%83%d0%b1%d1%80%d0%b8%d0%ba%d0%b8,200,https://wpdevstudio.ru/cases/?cat=%d0%b1%d0%b5%d0%b7-%d1%80%d1%83%d0%b1%d1%80%d0%b8%d0%ba%d0%b8,
+https://wpdevstudio.ru/kak-uvelichit-konversiyu-internet-magazina-v-2026-godu-15-sposobov-prevratit-posetitelej-v-pokupatelej/?utm_source=chatgpt.com,200,https://wpdevstudio.ru/kak-uvelichit-konversiyu-internet-magazina-v-2026-godu-15-sposobov-prevratit-posetitelej-v-pokupatelej/?utm_source=chatgpt.com,
+https://wpdevstudio.ru/blog/?utm_source=chatgpt.com,200,https://wpdevstudio.ru/blog/?utm_source=chatgpt.com,
+https://wpdevstudio.ru/en/uslugi/podderzhka-i-dorabotki-wordpress-sajtov/?utm_source=chatgpt.com,404,https://wpdevstudio.ru/en/uslugi/podderzhka-i-dorabotki-wordpress-sajtov/?utm_source=chatgpt.com,
+https://wpdevstudio.ru/page/2/?s=wordpress,200,https://wpdevstudio.ru/page/2/?s=wordpress,
+https://wpdevstudio.ru/cases/?cat=integracii-i-logistika,200,https://wpdevstudio.ru/cases/?cat=integracii-i-logistika,
+https://wpdevstudio.ru/cases/?cat=boards,200,https://wpdevstudio.ru/cases/?cat=boards,
+https://wpdevstudio.ru/cases/?cat=gelikon,200,https://wpdevstudio.ru/cases/?cat=gelikon,
+https://wpdevstudio.ru/pochemu-sayty-ne-gotovy-k-rostu-biznesa/?utm_source=chatgpt.com,200,https://wpdevstudio.ru/pochemu-sayty-ne-gotovy-k-rostu-biznesa/?utm_source=chatgpt.com,
+https://wpdevstudio.ru/cases/?cat=redizajn,200,https://wpdevstudio.ru/cases/?cat=redizajn,
+https://wpdevstudio.ru/cases/?cat=optimizaciya-i-proizvoditelnost,200,https://wpdevstudio.ru/cases/?cat=optimizaciya-i-proizvoditelnost,
+https://wpdevstudio.ru/pochemu-wordpress-i-woocommerce-luchshiy-vybor-dlya-biznesa/?utm_source=chatgpt.com,200,https://wpdevstudio.ru/pochemu-wordpress-i-woocommerce-luchshiy-vybor-dlya-biznesa/?utm_source=chatgpt.com,

@@ -41,6 +41,9 @@ if (!function_exists('wpds_render_service_template')) {
 								<?php foreach ($points as $point) : ?>
 									<li><?php echo esc_html($point); ?></li>
 								<?php endforeach; ?>
+								<?php foreach ($service['links'] ?? [] as $path => $label) : ?>
+									<li><a href="<?php echo esc_url(home_url($path)); ?>"><?php echo esc_html($label); ?></a></li>
+								<?php endforeach; ?>
 							</ul>
 						</div>
 						<div class="wpds-service-lite__card">

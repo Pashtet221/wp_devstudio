@@ -37,6 +37,15 @@ if ($selected_cat) {
 
 $q = new WP_Query($args);
 
+// A static page can resolve even when its secondary query has no such page.
+if ($paged > 1 && !$q->have_posts()) {
+  $GLOBALS['wp_query']->set_404();
+  status_header(404);
+  nocache_headers();
+  require get_404_template();
+  return;
+}
+
 /**
  * Хелпер: время чтения (примерно)
  */
@@ -50,7 +59,8 @@ function wpds_reading_time($post_id): string {
 wpds_collection_seo(
   $canonical_url, (bool) ($selected_cat || $search_q),
   $paged > 1 ? wpds_collection_url($base_url, $paged - 1, $filters) : '',
-  $paged < (int) $q->max_num_pages ? wpds_collection_url($base_url, $paged + 1, $filters) : ''
+  $paged < (int) $q->max_num_pages ? wpds_collection_url($base_url, $paged + 1, $filters) : '',
+  $paged
 );
 get_header();
 ?>

@@ -35,8 +35,8 @@ get_header();
 <main class="wpds-migration plugin-service">
 	<section class="wpds-migration__hero" aria-labelledby="plugin-service-title">
 		<div class="wpds-migration__wrap">
-			<h1 id="plugin-service-title">Плагины для WordPress и WooCommerce без правок в теме</h1>
-			<p>Настрою скидки, оформление заказа и доставку по вашим правилам. Подключу выгрузку каталога или обмен с CRM через API. До запуска проверю работу на копии сайта.</p>
+			<h1 id="plugin-service-title">Разработка плагинов WordPress и WooCommerce на заказ</h1>
+			<p>Разработаю плагин с нуля или доработаю существующий. Автоматизирую скидки, доставку и обмен заказами с CRM через API. Для менеджеров могу добавить в админку настройки правил и журнал ошибок.</p>
 			<div class="plugin-actions">
 				<a class="wpds-migration__button" href="#plugin-request">Получить оценку задачи</a>
 				<a class="plugin-secondary" href="#plugin-examples">Посмотреть примеры <span aria-hidden="true">↓</span></a>
@@ -80,6 +80,7 @@ get_header();
 	<section class="wpds-migration__section wpds-migration__soft" aria-labelledby="plugin-examples">
 		<div class="wpds-migration__wrap">
 			<h2 id="plugin-examples">Примеры готовых плагинов</h2>
+			<p>В <a href="<?php echo esc_url(home_url('/case/mitkin-muzhskaya-odezhda-woocommerce/')); ?>">магазине MITKIN</a> плагин «Готовые образы» позволяет выбрать размеры вещей в одном окне и пересчитывает скидку при изменении комплекта.</p>
 			<div class="wpds-migration__grid wpds-migration__grid--three">
 				<?php foreach ($examples as [$name, $title, $problem, $check, $path]) : ?>
 					<article class="wpds-migration__card plugin-example">

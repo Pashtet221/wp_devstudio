@@ -382,6 +382,7 @@ function wpds_get_form_notification_recipients($primary = '') {
 }
 
 require_once __DIR__ . '/includes/plugin-service.php';
+require_once __DIR__ . '/includes/seo-graph.php';
 require_once get_stylesheet_directory() . '/includes/form-antispam.php';
 require_once get_stylesheet_directory() . '/includes/lead-inbox.php';
 require_once __DIR__ . '/includes/contact-form-7.php';
@@ -1792,12 +1793,8 @@ add_action('after_setup_theme', function () {
 
 
 function wpdevstudio_fontawesome() {
-  wp_enqueue_style(
-    'fontawesome',
-    'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css',
-    [],
-    '6.5.1'
-  );
+    // Preserve the legacy dependency handle without loading a second icon set.
+    wp_register_style('fontawesome', false, ['font-awesome'], null);
 }
 add_action('wp_enqueue_scripts', 'wpdevstudio_fontawesome');
 
