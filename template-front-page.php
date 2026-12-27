@@ -9,7 +9,7 @@ get_header();
 // Resolve existing published projects; never substitute seed/demo content.
 $project_specs = [
     ['redizajn-internet-magazina-gelikon-s-perenosom-s-opencart-na-woocommerce', 'Gelikon', 'Миграция интернет-магазина', 'Перенос магазина с OpenCart на WooCommerce.', ['Миграция OpenCart → WooCommerce', 'Каталог на WooCommerce']],
-    ['altertool-internet-magazin-instrumenta-na-woodmart', 'AlterTool', 'Интернет-магазин', 'Магазин инструмента на WooCommerce и WoodMart.', ['WooCommerce', 'Настройка темы WoodMart']],
+    ['mitkin-muzhskaya-odezhda-woocommerce', 'MITKIN', 'Интернет-магазин', 'Магазин мужской одежды на WooCommerce.', ['Плагин «Готовые образы»', 'Оформление заказа со СДЭК']],
     ['bestkitchen-sajt-kuhon-na-zakaz', 'BestKitchen', 'Сайт для бизнеса', 'Сайт кухонь на заказ.', ['Представление проекта', 'Страницы сайта']],
 ];
 $projects = [];
