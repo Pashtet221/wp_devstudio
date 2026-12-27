@@ -63,155 +63,6 @@ $bitrix_url = wpds_bitrix_development_url();
     <?php endif; ?>
   </div>
 </section>
-<section class="wh-section wh-soft" id="development-directions" aria-labelledby="development-directions-title">
-  <div class="wh-container">
-    <h2 id="development-directions-title">Выберите направление разработки</h2>
-    <div class="wh-grid wh-grid-two wh-directions">
-      <article class="wh-card wh-direction">
-        <h3>Разработка на WordPress и WooCommerce</h3>
-        <p>Лендинги, корпоративные сайты, магазины с гибкой логикой и кастомные плагины под процессы вашего бизнеса.</p>
-        <a class="wh-link" href="#pricing">Услуги WordPress и WooCommerce <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="wh-card wh-direction">
-        <h3>Разработка на 1С-Битрикс</h3>
-        <p>Интернет-магазины с обменом с 1С, модули на D7, доработка и ускорение действующих проектов.</p>
-        <a class="wh-link" href="<?php echo $bitrix_url ? esc_url($bitrix_url) : '#form'; ?>"><?php echo $bitrix_url ? 'Услуги по 1С-Битрикс' : 'Обсудить проект на 1С-Битрикс'; ?> <span aria-hidden="true">→</span></a>
-      </article>
-    </div>
-  </div>
-</section>
-<?php if ($projects) : ?>
-<section class="wh-section" id="what-will-you-get" aria-labelledby="projects-title">
-  <div class="wh-container">
-    <p class="wh-kicker">Работы студии</p><h2 id="projects-title">Проекты на WordPress и WooCommerce</h2>
-    <p class="wh-intro">Интернет-магазины, сайты для бизнеса и индивидуальные решения под задачи клиентов.</p>
-    <?php if ($projects) : ?><div class="wh-projects">
-    <?php foreach ($projects as $item) : ?>
-      <article class="wh-project">
-        <?php if ($item['image_id'] || $item['image_url']) : ?><a class="wh-project-image" href="<?php echo esc_url(get_permalink($item['post'])); ?>"><?php $project_image($item); ?></a><?php endif; ?>
-        <div class="wh-project-body"><p class="wh-kicker"><?php echo esc_html($item['spec'][2]); ?></p><h3><?php echo esc_html($item['spec'][1]); ?></h3><p><?php echo esc_html($item['spec'][3]); ?></p>
-        <ul><?php foreach ($item['spec'][4] as $work) : ?><li><?php echo esc_html($work); ?></li><?php endforeach; ?></ul>
-        <a class="wh-link" href="<?php echo esc_url(get_permalink($item['post'])); ?>">Смотреть кейс <span aria-hidden="true">↗</span></a></div>
-      </article>
-    <?php endforeach; ?></div><?php endif; ?>
-    <a class="wh-button wh-button-secondary" href="<?php echo esc_url(home_url('/cases/')); ?>">Все проекты</a>
-  </div>
-</section>
-<?php endif; ?>
-<section class="wh-section wh-soft" aria-labelledby="tasks-title"><div class="wh-container">
-  <p class="wh-kicker">От задачи к решению</p><h2 id="tasks-title">С какой задачей можно обратиться</h2>
-  <div class="wh-grid wh-grid-three">
-    <article class="wh-card"><span class="wh-number">01</span><h3>Нужен новый сайт или магазин</h3><p>Сайт для бизнеса или WooCommerce-магазин: структура, интерфейс, разработка и подготовка к запуску.</p><a class="wh-link" href="<?php echo esc_url($shop_url); ?>">Разработка сайта</a></article>
-    <article class="wh-card"><span class="wh-number">02</span><h3>Нужно доработать работающий сайт</h3><p>Новый функционал, исправление ошибок, переработка каталога и оформления заказа, интеграции и автоматизация.</p><a class="wh-link" href="<?php echo esc_url($improve_url); ?>">Доработка сайта</a></article>
-    <article class="wh-card"><span class="wh-number">03</span><h3>Нужен разработчик для агентства</h3><p>Разработка по Figma, кастомные темы, ACF-блоки, WooCommerce и технические задачи клиентских проектов.</p><a class="wh-link" href="#form">Обсудить задачи агентства</a></article>
-  </div>
-</div></section>
-<section class="wh-section" id="pricing" aria-labelledby="services-title"><div class="wh-container">
-  <p class="wh-kicker">Направления работы</p><h2 id="services-title">Услуги и ориентиры стоимости</h2>
-  <div class="wh-grid wh-grid-two">
-    <article class="wh-card"><h3>Интернет-магазины WooCommerce</h3><p>Магазин под ваши товары и процессы.</p><ul><li>Каталог и карточки товаров</li><li>Корзина и оформление заказа</li><li>Оплата и доставка</li></ul><p class="wh-price">Индивидуальная оценка</p><a class="wh-link" href="<?php echo esc_url($shop_url); ?>">Подробнее о магазинах</a></article>
-    <article class="wh-card"><h3>Сайты для бизнеса</h3><p>Сайт с понятной структурой и удобным управлением.</p><ul><li>Страницы услуг и компании</li><li>Кастомные шаблоны</li><li>Редактируемые блоки</li></ul><p class="wh-price">Индивидуальная оценка</p><a class="wh-link" href="<?php echo esc_url($theme_url); ?>">Разработка на WordPress</a></article>
-    <article class="wh-card"><h3>Доработка WordPress и WooCommerce</h3><p>Развитие работающего проекта под новые задачи.</p><ul><li>Исправление ошибок</li><li>Новые сценарии и функции</li><li>Доработка интерфейсов</li></ul><p class="wh-price">Индивидуальная оценка</p><a class="wh-link" href="<?php echo esc_url($improve_url); ?>">Подробнее о доработках</a></article>
-    <article class="wh-card"><h3>Плагины, интеграции и автоматизация</h3><p>Логика и обмен данными под процессы бизнеса.</p><ul><li>Кастомные плагины</li><li>Подключение внешних API</li><li>Импорт и синхронизация</li></ul><p class="wh-price">Индивидуальная оценка</p><a class="wh-link" href="<?php echo esc_url($plugin_url); ?>">Обсудить функционал</a></article>
-  </div><a class="wh-button wh-button-secondary" href="<?php echo esc_url(home_url('/prices/')); ?>">Полный прайс</a>
-</div></section>
-<section class="wh-section wh-dark" aria-labelledby="solutions-title"><div class="wh-container">
-  <p class="wh-kicker">Нестандартные задачи</p><h2 id="solutions-title">Когда стандартных возможностей сайта недостаточно</h2>
-  <div class="wh-grid wh-grid-three">
-  <?php foreach ([
-    ['Корзина и оформление заказа', 'Убираем лишние шаги и адаптируем поля, оплату и доставку под ваш сценарий.', $improve_url],
-    ['Импорт и синхронизация', 'Автоматизируем загрузку товаров, обновление цен и остатков из внешних источников.', $plugin_url],
-    ['Логика скидок и заказов', 'Реализуем правила расчёта и обработки заказов, которых нет в стандартных настройках.', $plugin_url],
-    ['Личные кабинеты', 'Добавляем пользовательские сценарии и доступ к нужным данным.', $plugin_url],
-    ['Редактирование контента', 'Создаём управляемые блоки, чтобы обновлять страницы без правок кода.', $theme_url],
-    ['Перенос сайта', 'Переносим проект на WordPress и WooCommerce с учётом структуры и данных.', $shop_url],
-  ] as $solution) : ?>
-    <article class="wh-solution"><h3><a href="<?php echo esc_url($solution[2]); ?>"><?php echo esc_html($solution[0]); ?></a></h3><p><?php echo esc_html($solution[1]); ?></p></article>
-  <?php endforeach; ?>
-  </div>
-</div></section>
-<section class="wh-section" aria-labelledby="developer-title"><div class="wh-container wh-about">
-  <div><p class="wh-kicker">Павел · WPDevStudio</p><h2 id="developer-title">Почему напрямую со мной</h2><p class="wh-intro">Единый подход к проектам на WordPress, WooCommerce и 1С-Битрикс.</p></div>
-  <div><p>Задачу, варианты решения и результат обсуждаем напрямую. При необходимости подключаю специалистов и заранее согласую их участие.</p><ul class="wh-checks"><li>Заранее согласуем состав работ, этапы и прозрачную смету без агентской наценки.</li><li>Показываю промежуточный результат и проверяю основные сценарии перед запуском.</li><li>Пишу понятный код, который удобно поддерживать и развивать.</li></ul><a class="wh-link" href="<?php echo esc_url(home_url('/about/')); ?>">Подробнее о студии</a></div>
-</div></section>
-<section class="wh-section wh-soft" aria-labelledby="reviews-title"><div class="wh-container"><p class="wh-kicker">Опыт сотрудничества</p><h2 id="reviews-title">Отзывы клиентов</h2><div class="wh-reviews">
-<article class="review-slide">
-              <header class="review-slide__header">
-
-
-                <div class="review-slide__person">
-                  <strong class="review-slide__name">
-                    Ольга К., интернет-магазин косметики
-                  </strong>
-                  <time class="review-slide__date" datetime="2025-11-18">
-                    18 ноября 2025
-                  </time>
-                </div>
-              </header>
-
-              <div class="review-slide__rating" role="img" aria-label="Оценка: 5 из 5">
-                <span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span>
-              </div>
-
-              <blockquote class="review-slide__text">
-                Делали WooCommerce-магазин с нестандартной корзиной и доставкой. Всё сделали аккуратно:
-                скорость, адаптив, микро-правки — без «потом». Понравилось, что всегда объясняет варианты
-                и предлагает решения, а не просто «так нельзя». Рекомендую.
-              </blockquote>
-            </article>
-<article class="review-slide">
-              <header class="review-slide__header">
-
-
-                <div class="review-slide__person">
-                  <strong class="review-slide__name">
-                    Антон С., строительная компания
-                  </strong>
-                  <time class="review-slide__date" datetime="2025-10-29">
-                    29 октября 2025
-                  </time>
-                </div>
-              </header>
-
-              <div class="review-slide__rating" role="img" aria-label="Оценка: 5 из 5">
-                <span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span>
-              </div>
-
-              <blockquote class="review-slide__text">
-                Переносили сайт на WordPress, настраивали формы, интеграцию с почтой и антиспам.
-                Плюс подтянули метрики и ускорили загрузку (Core Web Vitals заметно лучше).
-                Коммуникация быстрая, задачи закрывались по чек-листу.
-              </blockquote>
-            </article>
-<article class="review-slide">
-              <header class="review-slide__header">
-
-
-                <div class="review-slide__person">
-                  <strong class="review-slide__name">
-                    Роман Г., маркетинг-агентство
-                  </strong>
-                  <time class="review-slide__date" datetime="2025-09-07">
-                    7 сентября 2025
-                  </time>
-                </div>
-              </header>
-
-              <div class="review-slide__rating" role="img" aria-label="Оценка: 5 из 5">
-                <span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span>
-              </div>
-
-              <blockquote class="review-slide__text">
-                Брали как разработчика на аутстаф под клиентов: правки по теме, ACF-блоки,
-                кастомные шаблоны, мелкие интеграции. Делает быстро и без «магии» — код читаемый,
-                всё в репозитории, правки аккуратно разбиты. Будем продолжать.
-              </blockquote>
-            </article>
-</div></div></section>
-
-<section class="wh-section" aria-labelledby="steps-title"><div class="wh-container"><p class="wh-kicker">Понятный процесс</p><h2 id="steps-title">Как проходит работа</h2><ol class="wh-steps">
-<li><h3>Обсуждение задачи</h3><p>Разбираемся в цели проекта и исходных материалах.</p></li><li><h3>Оценка и согласование</h3><p>Определяем объём, стоимость и этапы.</p></li><li><h3>Разработка с промежуточными показами</h3><p>Показываем результат в процессе и обсуждаем детали.</p></li><li><h3>Проверка, запуск и передача проекта</h3><p>Проверяем согласованный функционал и готовим проект к работе.</p></li>
-</ol></div></section>
 <?php
 $calculator = wpds_home_calculator_get_content(get_the_ID());
 $calculator_services = $calculator['services'];
@@ -428,6 +279,155 @@ $calculator_services = $calculator['services'];
 })();
 </script>
 
+<section class="wh-section wh-soft" id="development-directions" aria-labelledby="development-directions-title">
+  <div class="wh-container">
+    <h2 id="development-directions-title">Выберите направление разработки</h2>
+    <div class="wh-grid wh-grid-two wh-directions">
+      <article class="wh-card wh-direction">
+        <h3>Разработка на WordPress и WooCommerce</h3>
+        <p>Лендинги, корпоративные сайты, магазины с гибкой логикой и кастомные плагины под процессы вашего бизнеса.</p>
+        <a class="wh-link" href="#pricing">Услуги WordPress и WooCommerce <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="wh-card wh-direction">
+        <h3>Разработка на 1С-Битрикс</h3>
+        <p>Интернет-магазины с обменом с 1С, модули на D7, доработка и ускорение действующих проектов.</p>
+        <a class="wh-link" href="<?php echo $bitrix_url ? esc_url($bitrix_url) : '#form'; ?>"><?php echo $bitrix_url ? 'Услуги по 1С-Битрикс' : 'Обсудить проект на 1С-Битрикс'; ?> <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+<?php if ($projects) : ?>
+<section class="wh-section" id="what-will-you-get" aria-labelledby="projects-title">
+  <div class="wh-container">
+    <p class="wh-kicker">Работы студии</p><h2 id="projects-title">Проекты на WordPress и WooCommerce</h2>
+    <p class="wh-intro">Интернет-магазины, сайты для бизнеса и индивидуальные решения под задачи клиентов.</p>
+    <?php if ($projects) : ?><div class="wh-projects">
+    <?php foreach ($projects as $item) : ?>
+      <article class="wh-project">
+        <?php if ($item['image_id'] || $item['image_url']) : ?><a class="wh-project-image" href="<?php echo esc_url(get_permalink($item['post'])); ?>"><?php $project_image($item); ?></a><?php endif; ?>
+        <div class="wh-project-body"><p class="wh-kicker"><?php echo esc_html($item['spec'][2]); ?></p><h3><?php echo esc_html($item['spec'][1]); ?></h3><p><?php echo esc_html($item['spec'][3]); ?></p>
+        <ul><?php foreach ($item['spec'][4] as $work) : ?><li><?php echo esc_html($work); ?></li><?php endforeach; ?></ul>
+        <a class="wh-link" href="<?php echo esc_url(get_permalink($item['post'])); ?>">Смотреть кейс <span aria-hidden="true">↗</span></a></div>
+      </article>
+    <?php endforeach; ?></div><?php endif; ?>
+    <a class="wh-button wh-button-secondary" href="<?php echo esc_url(home_url('/cases/')); ?>">Все проекты</a>
+  </div>
+</section>
+<?php endif; ?>
+<section class="wh-section wh-soft" aria-labelledby="tasks-title"><div class="wh-container">
+  <p class="wh-kicker">От задачи к решению</p><h2 id="tasks-title">С какой задачей можно обратиться</h2>
+  <div class="wh-grid wh-grid-three">
+    <article class="wh-card"><span class="wh-number">01</span><h3>Нужен новый сайт или магазин</h3><p>Сайт для бизнеса или WooCommerce-магазин: структура, интерфейс, разработка и подготовка к запуску.</p><a class="wh-link" href="<?php echo esc_url($shop_url); ?>">Разработка сайта</a></article>
+    <article class="wh-card"><span class="wh-number">02</span><h3>Нужно доработать работающий сайт</h3><p>Новый функционал, исправление ошибок, переработка каталога и оформления заказа, интеграции и автоматизация.</p><a class="wh-link" href="<?php echo esc_url($improve_url); ?>">Доработка сайта</a></article>
+    <article class="wh-card"><span class="wh-number">03</span><h3>Нужен разработчик для агентства</h3><p>Разработка по Figma, кастомные темы, ACF-блоки, WooCommerce и технические задачи клиентских проектов.</p><a class="wh-link" href="#form">Обсудить задачи агентства</a></article>
+  </div>
+</div></section>
+<section class="wh-section" id="pricing" aria-labelledby="services-title"><div class="wh-container">
+  <p class="wh-kicker">Направления работы</p><h2 id="services-title">Услуги и ориентиры стоимости</h2>
+  <div class="wh-grid wh-grid-two">
+    <article class="wh-card"><h3>Интернет-магазины WooCommerce</h3><p>Магазин под ваши товары и процессы.</p><ul><li>Каталог и карточки товаров</li><li>Корзина и оформление заказа</li><li>Оплата и доставка</li></ul><p class="wh-price">Индивидуальная оценка</p><a class="wh-link" href="<?php echo esc_url($shop_url); ?>">Подробнее о магазинах</a></article>
+    <article class="wh-card"><h3>Сайты для бизнеса</h3><p>Сайт с понятной структурой и удобным управлением.</p><ul><li>Страницы услуг и компании</li><li>Кастомные шаблоны</li><li>Редактируемые блоки</li></ul><p class="wh-price">Индивидуальная оценка</p><a class="wh-link" href="<?php echo esc_url($theme_url); ?>">Разработка на WordPress</a></article>
+    <article class="wh-card"><h3>Доработка WordPress и WooCommerce</h3><p>Развитие работающего проекта под новые задачи.</p><ul><li>Исправление ошибок</li><li>Новые сценарии и функции</li><li>Доработка интерфейсов</li></ul><p class="wh-price">Индивидуальная оценка</p><a class="wh-link" href="<?php echo esc_url($improve_url); ?>">Подробнее о доработках</a></article>
+    <article class="wh-card"><h3>Плагины, интеграции и автоматизация</h3><p>Логика и обмен данными под процессы бизнеса.</p><ul><li>Кастомные плагины</li><li>Подключение внешних API</li><li>Импорт и синхронизация</li></ul><p class="wh-price">Индивидуальная оценка</p><a class="wh-link" href="<?php echo esc_url($plugin_url); ?>">Обсудить функционал</a></article>
+  </div><a class="wh-button wh-button-secondary" href="<?php echo esc_url(home_url('/prices/')); ?>">Полный прайс</a>
+</div></section>
+<section class="wh-section wh-dark" aria-labelledby="solutions-title"><div class="wh-container">
+  <p class="wh-kicker">Нестандартные задачи</p><h2 id="solutions-title">Когда стандартных возможностей сайта недостаточно</h2>
+  <div class="wh-grid wh-grid-three">
+  <?php foreach ([
+    ['Корзина и оформление заказа', 'Убираем лишние шаги и адаптируем поля, оплату и доставку под ваш сценарий.', $improve_url],
+    ['Импорт и синхронизация', 'Автоматизируем загрузку товаров, обновление цен и остатков из внешних источников.', $plugin_url],
+    ['Логика скидок и заказов', 'Реализуем правила расчёта и обработки заказов, которых нет в стандартных настройках.', $plugin_url],
+    ['Личные кабинеты', 'Добавляем пользовательские сценарии и доступ к нужным данным.', $plugin_url],
+    ['Редактирование контента', 'Создаём управляемые блоки, чтобы обновлять страницы без правок кода.', $theme_url],
+    ['Перенос сайта', 'Переносим проект на WordPress и WooCommerce с учётом структуры и данных.', $shop_url],
+  ] as $solution) : ?>
+    <article class="wh-solution"><h3><a href="<?php echo esc_url($solution[2]); ?>"><?php echo esc_html($solution[0]); ?></a></h3><p><?php echo esc_html($solution[1]); ?></p></article>
+  <?php endforeach; ?>
+  </div>
+</div></section>
+<section class="wh-section" aria-labelledby="developer-title"><div class="wh-container wh-about">
+  <div><p class="wh-kicker">Павел · WPDevStudio</p><h2 id="developer-title">Почему напрямую со мной</h2><p class="wh-intro">Единый подход к проектам на WordPress, WooCommerce и 1С-Битрикс.</p></div>
+  <div><p>Задачу, варианты решения и результат обсуждаем напрямую. При необходимости подключаю специалистов и заранее согласую их участие.</p><ul class="wh-checks"><li>Заранее согласуем состав работ, этапы и прозрачную смету без агентской наценки.</li><li>Показываю промежуточный результат и проверяю основные сценарии перед запуском.</li><li>Пишу понятный код, который удобно поддерживать и развивать.</li></ul><a class="wh-link" href="<?php echo esc_url(home_url('/about/')); ?>">Подробнее о студии</a></div>
+</div></section>
+<section class="wh-section wh-soft" aria-labelledby="reviews-title"><div class="wh-container"><p class="wh-kicker">Опыт сотрудничества</p><h2 id="reviews-title">Отзывы клиентов</h2><div class="wh-reviews">
+<article class="review-slide">
+              <header class="review-slide__header">
+
+
+                <div class="review-slide__person">
+                  <strong class="review-slide__name">
+                    Ольга К., интернет-магазин косметики
+                  </strong>
+                  <time class="review-slide__date" datetime="2025-11-18">
+                    18 ноября 2025
+                  </time>
+                </div>
+              </header>
+
+              <div class="review-slide__rating" role="img" aria-label="Оценка: 5 из 5">
+                <span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span>
+              </div>
+
+              <blockquote class="review-slide__text">
+                Делали WooCommerce-магазин с нестандартной корзиной и доставкой. Всё сделали аккуратно:
+                скорость, адаптив, микро-правки — без «потом». Понравилось, что всегда объясняет варианты
+                и предлагает решения, а не просто «так нельзя». Рекомендую.
+              </blockquote>
+            </article>
+<article class="review-slide">
+              <header class="review-slide__header">
+
+
+                <div class="review-slide__person">
+                  <strong class="review-slide__name">
+                    Антон С., строительная компания
+                  </strong>
+                  <time class="review-slide__date" datetime="2025-10-29">
+                    29 октября 2025
+                  </time>
+                </div>
+              </header>
+
+              <div class="review-slide__rating" role="img" aria-label="Оценка: 5 из 5">
+                <span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span>
+              </div>
+
+              <blockquote class="review-slide__text">
+                Переносили сайт на WordPress, настраивали формы, интеграцию с почтой и антиспам.
+                Плюс подтянули метрики и ускорили загрузку (Core Web Vitals заметно лучше).
+                Коммуникация быстрая, задачи закрывались по чек-листу.
+              </blockquote>
+            </article>
+<article class="review-slide">
+              <header class="review-slide__header">
+
+
+                <div class="review-slide__person">
+                  <strong class="review-slide__name">
+                    Роман Г., маркетинг-агентство
+                  </strong>
+                  <time class="review-slide__date" datetime="2025-09-07">
+                    7 сентября 2025
+                  </time>
+                </div>
+              </header>
+
+              <div class="review-slide__rating" role="img" aria-label="Оценка: 5 из 5">
+                <span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span><span class="review-slide__star" aria-hidden="true">★</span>
+              </div>
+
+              <blockquote class="review-slide__text">
+                Брали как разработчика на аутстаф под клиентов: правки по теме, ACF-блоки,
+                кастомные шаблоны, мелкие интеграции. Делает быстро и без «магии» — код читаемый,
+                всё в репозитории, правки аккуратно разбиты. Будем продолжать.
+              </blockquote>
+            </article>
+</div></div></section>
+
+<section class="wh-section" aria-labelledby="steps-title"><div class="wh-container"><p class="wh-kicker">Понятный процесс</p><h2 id="steps-title">Как проходит работа</h2><ol class="wh-steps">
+<li><h3>Обсуждение задачи</h3><p>Разбираемся в цели проекта и исходных материалах.</p></li><li><h3>Оценка и согласование</h3><p>Определяем объём, стоимость и этапы.</p></li><li><h3>Разработка с промежуточными показами</h3><p>Показываем результат в процессе и обсуждаем детали.</p></li><li><h3>Проверка, запуск и передача проекта</h3><p>Проверяем согласованный функционал и готовим проект к работе.</p></li>
+</ol></div></section>
 <section class="wh-section" aria-labelledby="faq-title"><div class="wh-container wh-faq"><div><p class="wh-kicker">Перед началом</p><h2 id="faq-title">Частые вопросы</h2></div><div>
 <?php foreach ([
 ['Можно ли заказать отдельную доработку?', 'Да. Можно обратиться с отдельной задачей: исправлением ошибки, новым блоком или доработкой функционала.'],
