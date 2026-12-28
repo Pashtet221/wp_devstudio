@@ -58,9 +58,22 @@ if (!function_exists('wpds_render_service_template')) {
 					</div>
 				</section>
 
+				<?php if (!empty($service['example'])) : ?>
 				<section class="wpds-service-lite__section wpds-service-lite__card">
-					<h2>Нужна услуга «<?php echo esc_html($service['title']); ?>»?</h2>
-					<p class="wpds-service-lite__lead">Опишите задачу, пришлите ссылку на сайт и желаемый результат — подготовлю план работ и оценку реализации.</p>
+					<h2><?php echo esc_html($service['question']); ?></h2>
+					<p class="wpds-service-lite__lead"><?php echo esc_html($service['example']); ?></p>
+					<ul class="wpds-service-lite__list" style="margin-top:16px">
+						<?php foreach ($service['related'] as $path => $label) : ?>
+							<li><a href="<?php echo esc_url(home_url($path)); ?>"><?php echo esc_html($label); ?></a></li>
+						<?php endforeach; ?>
+						<li><a href="<?php echo esc_url(home_url('/prices/')); ?>">Сравнить цены на работы</a></li>
+					</ul>
+				</section>
+				<?php endif; ?>
+
+				<section class="wpds-service-lite__section wpds-service-lite__card">
+					<h2><?php echo isset($service['brief']) ? 'Что прислать для оценки?' : esc_html('Нужна услуга «' . $service['title'] . '»?'); ?></h2>
+					<p class="wpds-service-lite__lead"><?php echo esc_html($service['brief'] ?? 'Опишите задачу, пришлите ссылку на сайт и желаемый результат — подготовлю план работ и оценку реализации.'); ?></p>
 					<p style="margin-top:20px"><a class="wpds-service-lite__btn" href="/contacts/">Получить консультацию</a></p>
 				</section>
 			</div>
