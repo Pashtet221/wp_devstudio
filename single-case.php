@@ -301,9 +301,11 @@ if (!function_exists('wpds_case_terms')) {
 	</section>
 
 	<?php
+	$hivepress_offer = ['razrabotka-doski-obyavlenij-na-hivepress-i-listinghive', 'Разработка доски объявлений на HivePress', 'Настрою рубрики, поиск по карте, кабинеты авторов и платное размещение для вашей площадки.'];
 	$case_offers = [
 		'mitkin-muzhskaya-odezhda-woocommerce' => ['razrabotka-plaginov-dlya-wordpress', 'Разработка плагинов WooCommerce', 'Обсудим правила комплектов, скидок и оформления заказа для вашего магазина.'],
-		'doska-obyavlenij-wordpress-hivepress' => ['razrabotka-lichnogo-kabineta-na-wordpress', 'Личный кабинет на WordPress', 'Спроектируем работу с объявлениями, профилем автора и правами модератора.'],
+		'doska-obyavlenij-wordpress-hivepress' => $hivepress_offer,
+		'dvizhenie-na-vostok' => $hivepress_offer,
 		'redizajn-internet-magazina-gelikon-s-perenosom-s-opencart-na-woocommerce' => ['perenos-internet-magazina-s-opencart-na-wordpress-woocommerce', 'Перенос магазина с OpenCart', 'Проверим каталог, заказы и адреса страниц перед переходом на WooCommerce.'],
 	];
 	$offer = $case_offers[get_post_field('post_name', $post_id)] ?? null;

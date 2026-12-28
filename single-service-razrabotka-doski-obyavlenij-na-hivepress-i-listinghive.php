@@ -84,6 +84,30 @@ require __DIR__ . '/services/service-lite-styles.php';
 	.wpds-hivepress .wpds-hp-edit {
 		--wpds-hp-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23167645' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4'/%3E%3C/svg%3E");
 	}
+	.wpds-hivepress .wpds-hp-projects { margin-top: 20px; }
+	.wpds-hivepress .wpds-hp-project {
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+		border: 1px solid #dfeae4;
+		border-radius: 18px;
+		background: #f8fbf9;
+		text-decoration: none;
+		color: #46534e;
+	}
+	.wpds-hivepress .wpds-hp-project:hover,
+	.wpds-hivepress .wpds-hp-project:focus-visible { border-color: #167645; }
+	.wpds-hivepress .wpds-hp-project img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1.84;
+		object-fit: cover;
+		object-position: top;
+		border-bottom: 1px solid #dfeae4;
+	}
+	.wpds-hivepress .wpds-hp-project h3 { margin: 18px 18px 8px; font-size: 21px; }
+	.wpds-hivepress .wpds-hp-project p { margin: 0 18px 16px; line-height: 1.6; }
+	.wpds-hivepress .wpds-hp-project span { margin: auto 18px 18px; color: #167645; font-weight: 700; }
 	@media (max-width: 600px) {
 		.wpds-hivepress h2.wpds-hp-symbol::before { width: 36px; height: 36px; border-radius: 11px; background-size: 21px; }
 		.wpds-hivepress { padding: 28px 14px 52px; }
