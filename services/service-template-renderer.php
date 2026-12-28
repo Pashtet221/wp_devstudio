@@ -105,8 +105,10 @@ if (!function_exists('wpds_render_service_template')) {
 					<?php if (!empty($service['details'])) : ?>
 						<dl class="wpds-service-lite__details">
 							<?php foreach ($service['details'] as $label => $detail) : ?>
-								<dt><?php echo esc_html($label); ?></dt>
-								<dd><?php echo esc_html($detail); ?></dd>
+								<div>
+									<dt><?php echo esc_html($label); ?></dt>
+									<dd><?php echo esc_html($detail); ?></dd>
+								</div>
 							<?php endforeach; ?>
 						</dl>
 					<?php endif; ?>
